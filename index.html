@@ -1,0 +1,603 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cash App</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cash App">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="https://files.catbox.moe/92y2gz.webmanifest">
+<link rel="apple-touch-icon" href="https://files.catbox.moe/fqo5qp.png">
+<link rel="icon" type="image/png" href="https://files.catbox.moe/1l1l79.png">
+<style>
+:root{
+  --bg:#000; --card:#1C1C1F; --card2:#2B2B2E; --green:#00D632; --pay:#59BF2E;
+  --greenBright:#53E04A; --text:#fff; --text2:#8E8E93; --text3:#66666B;
+  --hairline:#333336; --blue:#3B5AF0; --red:#F23E45;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  color:#fff;-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  touch-action:manipulation;overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;text-align:left}
+i.ic{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;flex:none}
+i.ic svg{width:1em;height:1em;display:block}
+.spacer{flex:1}
+.hidden{display:none!important}
+
+.screen{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;background:#000;z-index:1;
+  padding-top:env(safe-area-inset-top);scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.wrap{padding:0 20px}
+
+/* Header */
+.topbar{display:flex;align-items:center;gap:12px;padding-top:6px}
+.topbar h1{font-size:34px;font-weight:700;margin:0;letter-spacing:-0.4px;line-height:1.15}
+.circle-btn{width:44px;height:44px;border-radius:50%;background:var(--card);display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.circle-btn.darker{background:var(--card2)}
+.avatar{background:var(--blue)}
+
+/* Money */
+.pill-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#213721;font-size:15px;font-weight:600;color:#fff}
+.balance-head{display:flex;align-items:center;gap:6px}
+.balance-label{font-size:17px;font-weight:600}
+.balance-head button{display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.balance-amount{font-size:58px;font-weight:700;letter-spacing:-2px;line-height:1.05;margin-top:8px;white-space:nowrap}
+.action-row{display:flex;gap:14px}
+.action-btn{flex:1;height:58px;border-radius:29px;background:var(--card);font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.action-btn.dim{color:var(--text3)}
+.green-card{display:flex;align-items:center;gap:12px;width:100%;height:96px;padding:0 18px;border-radius:20px;background:var(--card)}
+.green-chip{width:12px;height:26px;border-radius:4px;background:var(--green);flex:none}
+.gc-title{font-size:17px;font-weight:700}
+.gc-earn{font-size:17px;font-weight:600}
+.h2{font-size:28px;font-weight:700;margin:0;letter-spacing:-0.3px}
+
+.order-card{position:relative;display:block;width:100%;height:300px;padding:20px;background:#131313;border-radius:24px;overflow:hidden}
+.oc-eyebrow{font-size:15px;font-weight:600;color:var(--text2)}
+.oc-title{font-size:32px;font-weight:700;line-height:1.08;margin-top:10px;letter-spacing:-0.5px}
+.oc-stack{position:absolute;right:-6px;bottom:-14px;width:270px;height:200px;pointer-events:none}
+.oc-stack div{position:absolute;right:0;bottom:0;width:190px;height:118px;border-radius:14px}
+.oc-c1{background:linear-gradient(135deg,#4d4d4d,#292929);transform:translate(18px,26px) rotate(-8deg)}
+.oc-c2{background:linear-gradient(135deg,#383838,#1a1a1a);transform:translate(4px,40px) rotate(-16deg)}
+
+.products{display:flex;flex-direction:column}
+.product{display:flex;align-items:center;gap:16px;padding:16px 0;width:100%}
+.p-ic{width:44px;height:44px;font-size:30px}
+.p-text{flex:1;min-width:0}
+.p-title{font-size:19px;font-weight:700}
+.p-sub{font-size:16px;color:var(--text2);margin-top:3px}
+.start-pill{height:44px;padding:0 24px;display:inline-flex;align-items:center;border-radius:22px;background:var(--card);font-size:16px;font-weight:600;flex:none}
+
+.divider{height:1px;background:var(--hairline);width:100%}
+
+.list{display:flex;flex-direction:column}
+.list-row{display:flex;align-items:center;gap:16px;padding:14px 0;width:100%}
+.lr-ic{width:32px;height:32px;font-size:22px;color:#fff}
+.lr-title{font-size:19px;font-weight:600;color:#fff}
+.lr-chev{font-size:14px;color:var(--text3)}
+.badge{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+
+.legal{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.34;color:var(--text2);margin:0}
+.legal-block{display:flex;flex-direction:column;gap:14px}
+.legal-block .legal{padding:0}
+.underline{text-decoration:underline}
+.legal-center{text-align:center}
+
+/* Pay */
+#screen-pay{background:var(--pay);overflow:hidden;color:#000}
+.pay-wrap{height:100%;display:flex;flex-direction:column}
+.pay-top{position:relative;display:flex;align-items:center;gap:12px;padding:8px 20px 0}
+.pay-circle{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.10);display:inline-flex;align-items:center;justify-content:center;color:#000;flex:none}
+.pay-circle.avatar{background:var(--blue);color:#fff}
+.pay-grab{position:absolute;left:50%;top:calc(8px + 19.5px);transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:rgba(0,0,0,.18)}
+.pay-amount{font-size:92px;font-weight:700;letter-spacing:-3px;color:#000;text-align:center;line-height:1;margin-top:70px;white-space:nowrap;overflow:hidden}
+.keypad{display:flex;flex-direction:column;gap:10px;padding:0 10px}
+.krow{display:flex}
+.key{flex:1;height:62px;font-size:34px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
+.key.bs{font-size:30px}
+.pay-actions{display:flex;gap:14px;padding:18px 18px 0}
+.pay-actions button{flex:1;height:58px;border-radius:29px;background:rgba(0,0,0,.10);font-size:17px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
+.pay-clear{height:calc(96px + env(safe-area-inset-bottom));flex:none}
+
+/* Activity */
+.fishbowl{display:block;width:240px;height:240px;margin:56px auto 0}
+.act-title{font-size:20px;font-weight:700;text-align:center;margin-top:26px}
+.act-sub{font-size:17px;color:var(--text2);text-align:center;margin:6px auto 0;padding:0 30px}
+.act-invite{display:block;margin:20px auto 0;height:46px;padding:0 22px;border-radius:23px;background:var(--card);font-size:17px;font-weight:600;color:#fff}
+
+/* Bottom bar */
+#bottombar{
+  position:absolute;left:18px;right:18px;bottom:calc(4px + env(safe-area-inset-bottom));
+  height:64px;border-radius:32px;background:#19191B;border:1px solid var(--hairline);
+  display:flex;padding:0 8px;z-index:20;transition:background .15s,border-color .15s;
+}
+#bottombar button{flex:1;display:flex;align-items:center;justify-content:center}
+.tb-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#858585}
+#bottombar button.sel .tb-icon{background:#2A2A2A;color:#fff}
+body[data-tab="pay"] #bottombar{background:rgba(0,0,0,.16);border-color:transparent}
+body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.32)}
+body[data-tab="pay"] #bottombar button.sel .tb-icon{background:rgba(0,0,0,.10);color:#000}
+
+/* Toast */
+#toast{
+  position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:#383838;color:#fff;font-size:13px;font-weight:500;padding:10px 16px;border-radius:20px;
+  border:0.5px solid var(--hairline);white-space:nowrap;z-index:100;opacity:0;pointer-events:none;
+  transition:opacity .15s ease-out;
+}
+#toast.show{opacity:1}
+
+/* Overlays */
+.overlay{
+  position:absolute;inset:0;background:#000;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top);
+  scrollbar-width:none;z-index:40;
+}
+.overlay::-webkit-scrollbar{display:none}
+#settings{z-index:50}
+.ov-top{display:flex;align-items:center;gap:12px;padding-top:8px}
+.profile-avatar{position:relative;width:88px;height:88px;margin-top:10px}
+.pa-circle{width:88px;height:88px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:400;color:#fff}
+.pa-cam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.profile-name{font-size:34px;font-weight:700;margin-top:18px;letter-spacing:-0.4px}
+.profile-handles{display:flex;gap:10px;margin-top:14px}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:22px;background:var(--card);font-size:17px;font-weight:600;color:#fff}
+.chip-btn i.ic{font-size:12px}
+.big-rows{margin-top:28px;display:flex;flex-direction:column}
+.big-row{display:flex;align-items:center;gap:16px;padding:14px 0;width:100%}
+.br-circle{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.br-green{background:var(--greenBright);color:#000}
+.br-neutral{background:var(--card2);color:#fff}
+.br-text{flex:1;min-width:0}
+.br-title{font-size:19px;font-weight:600}
+.br-sub{font-size:16px;color:var(--text2);margin-top:2px}
+.big-row .lr-chev{font-size:14px}
+
+.settings-title{font-size:34px;font-weight:700;margin:18px 0 0;letter-spacing:-0.4px}
+.settings-buttons{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.wide-btn{width:100%;height:56px;border-radius:28px;background:var(--card);font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.wide-btn.signout{color:var(--red)}
+.settings-links{margin-top:26px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;color:var(--text2);text-align:center}
+.socials{margin-top:26px;display:flex;justify-content:center;align-items:center;gap:28px}
+.version{margin-top:22px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--text3);text-align:center}
+
+.back-btn{width:44px;height:44px;margin-top:6px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.am-title{font-size:34px;font-weight:700;margin:14px 0 0;letter-spacing:-0.4px}
+</style>
+</head>
+<body data-tab="money">
+
+<!-- MONEY -->
+<main id="screen-money" class="screen">
+  <div class="wrap">
+    <header class="topbar">
+      <h1>Money</h1>
+      <div class="spacer"></div>
+      <button class="circle-btn" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:18px"></i></button>
+      <button class="circle-btn avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
+    </header>
+
+    <button class="pill-btn" data-toast="The card is a picture." style="margin-top:22px"><i class="ic" data-icon="creditcard.fill" data-fill style="font-size:13px"></i>Get your free card</button>
+
+    <div class="balance" style="margin-top:40px">
+      <div class="balance-head">
+        <span class="balance-label">Cash balance</span>
+        <i class="ic" data-icon="chevron.right" style="font-size:13px"></i>
+        <div class="spacer"></div>
+        <button data-toast="Hiding it does nothing."><i class="ic" data-icon="eye.slash" style="font-size:18px"></i></button>
+      </div>
+      <div class="balance-amount" id="balance-amount">$1,406.00</div>
+    </div>
+
+    <div class="action-row" style="margin-top:28px">
+      <button class="action-btn open-add-money">Add money</button>
+      <button class="action-btn dim" data-toast="Withdrawing nothing returns nothing.">Withdraw</button>
+    </div>
+
+    <button class="green-card" data-toast="Green status is imaginary." style="margin-top:22px">
+      <span class="green-chip"></span><span class="gc-title">Cash App Green</span><span class="spacer"></span><span class="gc-earn">Earn status</span>
+    </button>
+
+    <h2 class="h2" style="margin-top:34px">More for you</h2>
+
+    <button class="order-card" data-toast="Ordering a card does nothing." style="margin-top:14px">
+      <div class="oc-eyebrow">Cards &amp; Tags</div>
+      <div class="oc-title">Order a new card<br>or Tag</div>
+      <div class="oc-stack"><div class="oc-c1"></div><div class="oc-c2"></div></div>
+    </button>
+
+    <div class="products" style="margin-top:18px">
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="iphone" style="color:#59D94D"></i><div class="p-text"><div class="p-title">Cash App Mobile</div><div class="p-sub">Bring your number and get 1 month free</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="chart" style="color:#D9EB33"></i><div class="p-text"><div class="p-title">Stocks</div><div class="p-sub">Invest with $1</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="cube.fill" style="color:#BFBFC7"></i><div class="p-text"><div class="p-title">Pools</div><div class="p-sub">Collect money with anyone</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="leaf.fill" data-fill style="color:#73D959"></i><div class="p-text"><div class="p-title">Savings</div><div class="p-sub">Up to 3.75% interest</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="creditcard.fill" data-fill style="color:#F266BF"></i><div class="p-text"><div class="p-title">Family</div><div class="p-sub">Custom cards for your kids</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="bitcoinsign.circle.fill" data-fill style="color:#CCCCD1"></i><div class="p-text"><div class="p-title">Bitcoin</div><div class="p-sub">Buy, use, and earn</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="banknote" style="color:#59D966"></i><div class="p-text"><div class="p-title">Earnings</div><div class="p-sub">$0.00 this month</div></div><span class="start-pill">Start</span></button>
+      <button class="product" data-toast="Nothing to start."><i class="ic p-ic" data-icon="doc.text" style="color:#E6E0B3"></i><div class="p-text"><div class="p-title">Taxes</div><div class="p-sub">Estimate refund</div></div><span class="start-pill">Start</span></button>
+    </div>
+
+    <div class="divider" style="margin-top:10px"></div>
+    <h2 class="h2" style="margin-top:26px">Add money</h2>
+
+    <div class="list">
+      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="doc.viewfinder"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing reloads."><i class="ic lr-ic" data-icon="arrow.triangle.2.circlepath"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing deposits."><i class="ic lr-ic" data-icon="arrow.down.to.line"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No transfer exists."><i class="ic lr-ic" data-icon="arrow.right"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No crypto here."><i class="ic lr-ic" data-icon="square.grid.2x2"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    </div>
+
+    <div class="divider" style="margin-top:22px"></div>
+
+    <div class="legal-block" style="margin-top:22px">
+      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
+    </div>
+
+    <div style="height:calc(130px + env(safe-area-inset-bottom))"></div>
+  </div>
+</main>
+
+<!-- PAY -->
+<main id="screen-pay" class="screen pay hidden">
+  <div class="pay-wrap">
+    <div class="pay-top">
+      <button class="pay-circle" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
+      <div class="spacer"></div>
+      <button class="pay-circle" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:20px"></i></button>
+      <button class="pay-circle avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
+      <div class="pay-grab"></div>
+    </div>
+
+    <div class="pay-amount" id="pay-amount">$0</div>
+
+    <div class="spacer"></div>
+
+    <div class="keypad" id="keypad">
+      <div class="krow"><button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button></div>
+      <div class="krow"><button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button></div>
+      <div class="krow"><button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button></div>
+      <div class="krow"><button class="key" data-key=".">.</button><button class="key" data-key="0">0</button><button class="key bs" data-key="&#9003;">&#9003;</button></div>
+    </div>
+
+    <div class="pay-actions">
+      <button data-toast="You can't get paid either.">Get paid</button>
+      <button data-toast="Payments are permanently disabled.">Pay</button>
+    </div>
+
+    <div class="pay-clear"></div>
+  </div>
+</main>
+
+<!-- ACTIVITY -->
+<main id="screen-activity" class="screen hidden">
+  <div class="wrap">
+    <header class="topbar">
+      <h1>Activity</h1>
+      <div class="spacer"></div>
+      <button class="circle-btn" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:18px"></i></button>
+      <button class="circle-btn avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
+    </header>
+
+    <svg class="fishbowl" viewBox="0 0 240 240" aria-hidden="true">
+      <defs><clipPath id="bowl"><circle cx="120" cy="120" r="105"/></clipPath></defs>
+      <circle cx="120" cy="120" r="105" fill="#fff"/>
+      <g clip-path="url(#bowl)">
+        <ellipse cx="120" cy="182" rx="107" ry="46" fill="#fff" stroke="#000" stroke-width="3"/>
+        <ellipse cx="164" cy="182" rx="27" ry="12" fill="#fff" stroke="#000" stroke-width="3"/>
+        <ellipse cx="128" cy="194" rx="20" ry="9" fill="#fff" stroke="#000" stroke-width="3"/>
+        <g fill="#5ACA4C" stroke="#000" stroke-width="3">
+          <rect x="105" y="78" width="30" height="108" rx="16"/>
+          <rect x="80" y="93" width="24" height="46" rx="10"/>
+          <rect x="80" y="123" width="42" height="22" rx="10"/>
+          <rect x="137" y="84" width="22" height="40" rx="10"/>
+          <rect x="120" y="111" width="40" height="20" rx="10"/>
+        </g>
+      </g>
+      <ellipse cx="120" cy="16" rx="48" ry="13" fill="#fff" stroke="#000" stroke-width="3"/>
+    </svg>
+
+    <div class="act-title">Nothing here!</div>
+    <div class="act-sub">Your future activity will be organized here.</div>
+    <button class="act-invite" data-toast="No invite. No $5.">Invite friends, get $5!</button>
+
+    <div style="height:calc(130px + env(safe-area-inset-bottom))"></div>
+  </div>
+</main>
+
+<!-- BOTTOM BAR -->
+<nav id="bottombar">
+  <button data-tab="money" class="sel"><span class="tb-icon"><i class="ic" data-icon="house"></i></span></button>
+  <button data-tab="pay"><span class="tb-icon"><i class="ic" data-icon="dollarsign"></i></span></button>
+  <button data-tab="activity"><span class="tb-icon"><i class="ic" data-icon="clock"></i></span></button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- PROFILE -->
+<section id="profile" class="overlay hidden">
+  <div class="wrap">
+    <div class="ov-top">
+      <button class="circle-btn darker" id="close-profile"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <div class="spacer"></div>
+      <button class="circle-btn" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
+      <button class="circle-btn" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+    </div>
+
+    <div class="profile-avatar" data-toast="Changing the photo does nothing.">
+      <div class="pa-circle">D</div>
+      <div class="pa-cam"><i class="ic" data-icon="camera.fill" data-fill></i></div>
+    </div>
+
+    <div class="profile-name">Dakota Nave</div>
+
+    <div class="profile-handles">
+      <button class="chip-btn" data-toast="The cashtag is cosmetic.">$DakotaNave4 <i class="ic" data-icon="chevron.down"></i></button>
+      <button class="chip-btn" data-toast="Editing does nothing.">Edit profile</button>
+    </div>
+
+    <div class="big-rows">
+      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="lock.fill" data-fill style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Verify your identity</span><span class="br-sub" style="display:block">Help prevent fraud</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="camera.fill" data-fill style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Add a profile photo</span><span class="br-sub" style="display:block">Help people find you</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="shield" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Account safety</span><span class="br-sub" style="display:block">Tools and tips to stay in control</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="banknote" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Invite friends</span><span class="br-sub" style="display:block">Get $5</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    </div>
+
+    <div class="divider" style="margin-top:26px"></div>
+    <h2 class="h2" style="margin-top:26px">Account &amp; settings</h2>
+
+    <div class="list" style="margin-top:10px">
+      <button class="list-row open-settings"><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row open-settings"><i class="ic lr-ic" data-icon="house"></i><span class="lr-title">Linked banks</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    </div>
+
+    <div style="height:calc(60px + env(safe-area-inset-bottom))"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="overlay hidden">
+  <div class="wrap">
+    <div class="ov-top">
+      <button class="circle-btn darker" id="close-settings"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <div class="spacer"></div>
+      <button class="circle-btn" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
+      <button class="circle-btn" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+    </div>
+
+    <h1 class="settings-title">Account &amp; settings</h1>
+
+    <div class="list" style="margin-top:12px">
+      <button class="list-row" data-toast="Nothing stored."><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No banks linked."><i class="ic lr-ic" data-icon="house"></i><span class="lr-title">Linked banks</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing to secure."><i class="ic lr-ic" data-icon="shield"></i><span class="lr-title">Security</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing tracked."><i class="ic lr-ic" data-icon="eye.slash"></i><span class="lr-title">Privacy</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No favorites."><i class="ic lr-ic" data-icon="star"></i><span class="lr-title">Favorites</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No family."><i class="ic lr-ic" data-icon="person.2"></i><span class="lr-title">Families</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No promos."><i class="ic lr-ic" data-icon="sparkles"></i><span class="lr-title">Promos &amp; invites</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing to shop."><i class="ic lr-ic" data-icon="shippingbox"></i><span class="lr-title">Shopping</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No limits. No money."><i class="ic lr-ic" data-icon="triangle"></i><span class="lr-title">Limits</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No passkeys."><i class="ic lr-ic" data-icon="key"></i><span class="lr-title">Passkeys</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="This phone only."><i class="ic lr-ic" data-icon="display"></i><span class="lr-title">Your devices</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No notifications."><i class="ic lr-ic" data-icon="bell"></i><span class="lr-title">Notifications</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="One theme. Black."><i class="ic lr-ic" data-icon="paintpalette"></i><span class="lr-title">Themes</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No documents."><i class="ic lr-ic" data-icon="doc.text"></i><span class="lr-title">Documents &amp; statements</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No support. It's a joke."><i class="ic lr-ic" data-icon="questionmark"></i><span class="lr-title">Support</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    </div>
+
+    <div class="divider" style="margin-top:18px"></div>
+
+    <div class="settings-buttons">
+      <button class="wide-btn" data-toast="Nothing to create.">Create a business account</button>
+      <button class="wide-btn" data-toast="Nothing to create.">Create a personal account</button>
+      <button class="wide-btn" data-toast="Nothing to create.">Create a kid or teen account</button>
+      <button class="wide-btn signout" data-toast="Staying signed in forever.">Sign out</button>
+    </div>
+
+    <div class="legal-block legal-center" style="margin-top:30px">
+      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
+    </div>
+
+    <div class="settings-links">Cash App's <span class="underline">Privacy Notice</span>, <span class="underline">Terms of Service</span> and <span class="underline">Open Source Software</span></div>
+
+    <div class="socials" data-toast="No socials. It's a joke.">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="23" height="23" rx="7" stroke="#fff" stroke-width="2"/>
+        <circle cx="13" cy="13" r="5.5" stroke="#fff" stroke-width="2"/>
+        <circle cx="19" cy="7" r="1.8" fill="#fff"/>
+      </svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 4l16 16M20 4 4 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="version">Version 5.82.0 (5820160)</div>
+
+    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+  </div>
+</section>
+
+<!-- ADD MONEY -->
+<section id="addmoney" class="overlay hidden">
+  <div class="wrap">
+    <button class="back-btn" id="close-addmoney"><i class="ic" data-icon="chevron.left"></i></button>
+    <h1 class="am-title">Add money</h1>
+
+    <div class="list" style="margin-top:18px">
+      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="doc.viewfinder"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing reloads."><i class="ic lr-ic" data-icon="arrow.triangle.2.circlepath"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="Nothing deposits."><i class="ic lr-ic" data-icon="arrow.down.to.line"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No transfer exists."><i class="ic lr-ic" data-icon="arrow.right"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row" data-toast="No crypto here."><i class="ic lr-ic" data-icon="square.grid.2x2"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    </div>
+
+    <div class="divider" style="margin-top:14px"></div>
+
+    <div class="legal-block" style="margin-top:26px">
+      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
+    </div>
+
+    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+  </div>
+</section>
+
+<script>
+const ICONS = {
+  'house': '<path d="M3 10.8 12 3l9 7.8V21h-6.2v-6.4H9.2V21H3z"/>',
+  'dollarsign': '<path d="M15.2 6.6c-.8-.9-2-1.4-3.3-1.4-2.1 0-3.6 1.1-3.6 2.8 0 1.6 1.1 2.3 3.6 2.9 2.7.6 3.8 1.4 3.8 3 0 1.9-1.8 3.2-4.1 3.2-1.8 0-3.3-.6-4.3-1.8M12 3.2v17.6"/>',
+  'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/>',
+  'search': '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-3.8-3.8"/>',
+  'person.fill': '<circle cx="12" cy="8" r="4"/><path d="M4.2 21c0-4.1 3.5-7 7.8-7s7.8 2.9 7.8 7z"/>',
+  'person': '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.3-6.7 7.5-6.7s7.5 2.7 7.5 6.7"/>',
+  'creditcard.fill': '<path d="M4.9 5h14.2A2.4 2.4 0 0 1 21.5 7.4V9.5h-19V7.4A2.4 2.4 0 0 1 4.9 5zM2.5 11.5h19v5.1a2.4 2.4 0 0 1-2.4 2.4H4.9a2.4 2.4 0 0 1-2.4-2.4z"/>',
+  'iphone': '<rect x="7" y="2.2" width="10" height="19.6" rx="2.6"/><path d="M10.5 5h3M11 18.6h2"/>',
+  'chart': '<path d="M3 3.5v17h18"/><path d="m6.5 15.5 4-5 3 3 5.5-6.5"/>',
+  'cube.fill': '<path d="M12 2.3 3.2 7v10L12 21.7 20.8 17V7z"/><path d="M3.2 7 12 11.8 20.8 7M12 11.8v9.9"/>',
+  'leaf.fill': '<path d="M4.8 19.2C4.8 10 10 4.8 19.2 4.8c0 9.2-5.2 14.4-14.4 14.4z"/><path d="M4.8 19.2 12.5 11.5" stroke="#1c1c1f" stroke-width="1.5"/>',
+  'bitcoinsign.circle.fill': '<circle cx="12" cy="12" r="9.2"/><path d="M9.4 7.6h3.4c1.6 0 2.7.9 2.7 2.2 0 1-.6 1.7-1.6 2 1.2.3 1.9 1.1 1.9 2.3 0 1.6-1.2 2.5-3 2.5H9.4zM11 6v12M12.8 6v12" stroke="#1c1c1f" stroke-width="1.3" fill="none"/>',
+  'banknote': '<rect x="2.5" y="6" width="19" height="12" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.6v4.8M18 9.6v4.8"/>',
+  'doc.text': '<path d="M6.5 2.8h7.8l4.2 4.2v14.2H6.5z"/><path d="M14.3 2.8v4.2H18.5M9.3 11.5h6M9.3 15h6M9.3 18.4h4"/>',
+  'doc.viewfinder': '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 7.5h5.5l2.5 2.5v6.5H8z"/><path d="M13.5 7.5V10H16"/>',
+  'arrow.triangle.2.circlepath': '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 3.5v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20.5v-5h5"/>',
+  'arrow.down.to.line': '<path d="M12 3.5v12M7.5 11l4.5 4.5 4.5-4.5M5 20.5h14"/>',
+  'arrow.right': '<path d="M4 12h16M14 6l6 6-6 6"/>',
+  'square.grid.2x2': '<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/>',
+  'chevron.right': '<path d="m9 5 7 7-7 7"/>',
+  'chevron.left': '<path d="m15 5-7 7 7 7"/>',
+  'chevron.down': '<path d="m5.5 9 6.5 6.5L18.5 9"/>',
+  'eye.slash': '<path d="M3 3.5 21 20.5"/><path d="M10.6 6.3a9.6 9.6 0 0 1 1.4-.1c5 0 8.4 4.3 9.5 5.8-.5.7-1.5 2.1-3 3.5M6.3 8.3c-1.7 1.2-2.8 2.6-3.5 3.7 1.1 1.5 4.5 5.8 9.2 5.8 1 0 1.9-.2 2.8-.5"/><path d="M9.9 10.2a3 3 0 0 0 4.1 4.2"/>',
+  'qrcode': '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM17.5 14H20M14 18.5h1.2M19 14v1.2" stroke-width="1.7"/>',
+  'xmark': '<path d="M6 6l12 12M18 6 6 18"/>',
+  'share': '<path d="M12 15V3.5M8 7l4-4 4 4M5.5 12v7.2a1.6 1.6 0 0 0 1.6 1.6h9.8a1.6 1.6 0 0 0 1.6-1.6V12"/>',
+  'camera.fill': '<path fill-rule="evenodd" d="M8.6 5.5 7.2 8H4.5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2.7l-1.4-2.5zM12 10.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z"/>',
+  'lock.fill': '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+  'shield': '<path d="M12 2.8 4.5 5.8v5.6c0 4.7 3.1 7.9 7.5 9.8 4.4-1.9 7.5-5.1 7.5-9.8V5.8z"/>',
+  'star': '<path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
+  'person.2': '<circle cx="9" cy="8.5" r="3.4"/><path d="M2.5 20c0-3.3 2.8-5.6 6.5-5.6s6.5 2.3 6.5 5.6"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2M18 14.8c2 .7 3.5 2.4 3.5 5"/>',
+  'sparkles': '<path d="M11 3.5 12.7 8 17.2 9.7 12.7 11.4 11 15.9 9.3 11.4 4.8 9.7 9.3 8zM19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9zM5 15l.6 1.5 1.5.6-1.5.6L5 19.2l-.6-1.5-1.5-.6 1.5-.6z"/>',
+  'shippingbox': '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.2l8.5 4.5v3"/>',
+  'triangle': '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5v5M12 17.2v.4"/>',
+  'key': '<circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7l3 3M13.5 9.5l2.3 2.3"/>',
+  'display': '<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/>',
+  'bell': '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2.2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+  'paintpalette': '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.7 0-1.6-1-2.1-1-3.2 0-.9.7-1.6 1.7-1.6h1.8A4.5 4.5 0 0 0 21 10c0-3.8-4-7-9-7z"/><circle cx="7.8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10.3" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.3" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10.2" r="1" fill="currentColor" stroke="none"/>',
+  'questionmark': '<circle cx="12" cy="12" r="9"/><path d="M9 9.2a3 3 0 0 1 6 .3c0 2-3 2.2-3 4M12 17.2v.3"/>'
+};
+
+function paintIcons(root){
+  (root || document).querySelectorAll('[data-icon]').forEach(function(el){
+    if (el.dataset.painted) return;
+    var raw = ICONS[el.dataset.icon];
+    if (!raw) return;
+    var filled = el.hasAttribute('data-fill');
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="' + (filled ? 'none' : 'currentColor') + '" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + raw + '</svg>';
+    el.dataset.painted = '1';
+  });
+}
+paintIcons();
+
+// Toast
+var toastEl = document.getElementById('toast');
+var toastTimer = null;
+function showToast(text){
+  toastEl.textContent = text;
+  toastEl.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); toastTimer = null; }, 1400);
+}
+
+// Tabs
+var tab = 'money';
+function setTab(next){
+  if (next === tab) { showToast("It's a joke. Nothing happens."); return; }
+  tab = next;
+  document.body.dataset.tab = next;
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.add('hidden'); });
+  document.getElementById('screen-' + next).classList.remove('hidden');
+  document.querySelectorAll('#bottombar button').forEach(function(b){ b.classList.toggle('sel', b.dataset.tab === next); });
+}
+document.querySelectorAll('#bottombar button').forEach(function(b){
+  b.addEventListener('click', function(){ setTab(b.dataset.tab); });
+});
+
+// Generic toast buttons
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-toast]');
+  if (t) showToast(t.dataset.toast);
+});
+
+// Overlays
+function openOverlay(id){
+  var o = document.getElementById(id);
+  o.classList.remove('hidden');
+  o.scrollTop = 0;
+}
+function closeOverlay(id){
+  document.getElementById(id).classList.add('hidden');
+}
+document.querySelectorAll('.open-profile').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('profile'); }); });
+document.querySelectorAll('.open-add-money').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('addmoney'); }); });
+document.querySelectorAll('.open-settings').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('settings'); }); });
+document.getElementById('close-profile').addEventListener('click', function(){ closeOverlay('profile'); });
+document.getElementById('close-addmoney').addEventListener('click', function(){ closeOverlay('addmoney'); });
+document.getElementById('close-settings').addEventListener('click', function(){ closeOverlay('settings'); });
+
+// Balance long-press
+var bal = document.getElementById('balance-amount');
+var pressTimer = null;
+function startPress(e){
+  if (e.type === 'pointerdown' && e.button && e.button !== 0) return;
+  if (pressTimer) clearTimeout(pressTimer);
+  pressTimer = setTimeout(function(){
+    showToast('Still $1,406.00. Still fake.');
+    pressTimer = null;
+  }, 550);
+}
+function cancelPress(){ if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } }
+bal.addEventListener('pointerdown', startPress);
+bal.addEventListener('pointerup', cancelPress);
+bal.addEventListener('pointerleave', cancelPress);
+bal.addEventListener('pointercancel', cancelPress);
+bal.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+// Pay keypad
+var amount = '';
+var payAmountEl = document.getElementById('pay-amount');
+function renderPay(){ payAmountEl.textContent = '$' + (amount === '' ? '0' : amount); }
+function tapKey(key){
+  if (key === '\u232B') {
+    if (amount.length) amount = amount.slice(0, -1);
+  } else if (key === '.') {
+    if (amount.indexOf('.') === -1 && amount.length > 0) amount += '.';
+  } else {
+    var dot = amount.indexOf('.');
+    if (dot >= 0 && amount.length - (dot + 1) >= 2) { renderPay(); return; }
+    if (amount === '0') amount = '';
+    if (amount.length >= 7) { renderPay(); return; }
+    amount += key;
+  }
+  renderPay();
+}
+document.getElementById('keypad').addEventListener('click', function(e){
+  var b = e.target.closest('[data-key]');
+  if (b) tapKey(b.dataset.key);
+});
+
+</script>
+</body>
+</html>
