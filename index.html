@@ -14,9 +14,9 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{
-  --bg:#000; --card:#1C1C1F; --card2:#2B2B2E; --green:#00D632; --pay:#59BF2E;
+  --bg:#000; --card:#1C1C1F; --card2:#2B2B2E; --green:#00D632; --pay:#4DAB33;
   --greenBright:#53E04A; --text:#fff; --text2:#8E8E93; --text3:#66666B;
-  --hairline:#333336; --blue:#3B5AF0; --red:#F23E45;
+  --hairline:#333336; --blue:#4C68F7; --red:#F23E45;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -97,18 +97,18 @@ i.ic svg{width:1em;height:1em;display:block}
 /* Pay */
 #screen-pay{background:var(--pay);overflow:hidden;color:#000}
 .pay-wrap{height:100%;display:flex;flex-direction:column}
-.pay-top{position:relative;display:flex;align-items:center;gap:12px;padding:8px 18px 0}
-.pay-circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.15);display:inline-flex;align-items:center;justify-content:center;color:#000;flex:none}
-.pay-circle.avatar{background:var(--blue);border-color:transparent;color:#fff}
-.pay-grab{position:absolute;left:50%;top:calc(8px + 19.5px);transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.32)}
-.pay-amount{font-size:96px;font-weight:700;letter-spacing:-3.5px;color:#000;text-align:center;line-height:1;margin-top:84px;white-space:nowrap;overflow:hidden}
-.keypad{display:flex;flex-direction:column;gap:10px;padding:0 10px}
+.pay-top{position:relative;display:flex;align-items:center;gap:11px;padding:8px 14px 0 15px}
+.pay-circle{width:46px;height:46px;border-radius:50%;background:#5DC844;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);display:inline-flex;align-items:center;justify-content:center;color:#000;flex:none}
+.pay-circle.avatar{background:var(--blue);border-color:transparent;box-shadow:none;color:#fff}
+.pay-grab{position:absolute;left:50%;top:calc(8px + 20px);transform:translateX(-50%);width:49px;height:6px;border-radius:3px;background:#65D650}
+.pay-amount{font-size:108px;font-weight:700;letter-spacing:-4px;color:#000;text-align:center;line-height:1;margin-top:76px;white-space:nowrap;overflow:hidden}
+.keypad{display:flex;flex-direction:column;gap:10px;padding:0 6px}
 .krow{display:flex}
-.key{flex:1;height:62px;font-size:34px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
-.key.bs svg{width:28px;height:28px;display:block}
-.pay-actions{display:flex;gap:14px;padding:18px 18px 0}
-.pay-actions button{flex:1;height:50px;border-radius:25px;background:rgba(0,0,0,.09);font-size:17px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
-.pay-clear{height:calc(96px + env(safe-area-inset-bottom));flex:none}
+.key{flex:1;height:61px;font-size:26px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
+.key.bs svg{width:26px;height:26px;display:block}
+.pay-actions{display:flex;gap:8px;padding:38px 16px 0}
+.pay-actions button{flex:1;height:52px;border-radius:26px;background:rgba(0,0,0,.075);font-size:20px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
+.pay-clear{height:calc(81px + env(safe-area-inset-bottom));flex:none}
 
 /* Activity */
 .fishbowl{display:block;width:200px;height:200px;margin:52px auto 0}
@@ -123,11 +123,11 @@ i.ic svg{width:1em;height:1em;display:block}
   display:flex;padding:0 6px;z-index:20;transition:background .15s,border-color .15s;
 }
 #bottombar button{flex:1;display:flex;align-items:center;justify-content:center}
-.tb-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;color:#8E8E93}
+.tb-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:31px;color:#8E8E93}
 #bottombar button.sel .tb-icon{background:#2C2C2E;color:#fff}
-body[data-tab="pay"] #bottombar{background:rgba(0,0,0,.08);border-color:transparent}
-body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.40)}
-body[data-tab="pay"] #bottombar button.sel .tb-icon{background:rgba(0,0,0,.11);color:#000}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;bottom:max(6px,calc(env(safe-area-inset-bottom) - 10px))}
+body[data-tab="pay"] #bottombar .tb-icon{color:#115002}
+body[data-tab="pay"] #bottombar button.sel .tb-icon{background:#439A2E;color:#000;width:82px;height:55px;border-radius:28px}
 
 /* Toast */
 #toast{
@@ -461,7 +461,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{background:rgba(0,0,0,.11);c
 <script>
 const ICONS = {
   'house': '<path d="M3 11 12 3.3 21 11"/><path d="M6 12.6v7M12 12.6v7M18 12.6v7"/><path d="M4.2 20.6h15.6"/>',
-  'dollarsign': '<path d="M15.2 6.6c-.8-.9-2-1.4-3.3-1.4-2.1 0-3.6 1.1-3.6 2.8 0 1.6 1.1 2.3 3.6 2.9 2.7.6 3.8 1.4 3.8 3 0 1.9-1.8 3.2-4.1 3.2-1.8 0-3.3-.6-4.3-1.8M12 3.2v17.6"/>',
+  'dollarsign': '<text x="12" y="19.4" text-anchor="middle" font-size="21" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" fill="currentColor" stroke="none">$</text>',
   'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/>',
   'cashbills': '<g transform="rotate(-14 12 12)"><rect x="3.2" y="7" width="17.6" height="10" rx="1.8"/><circle cx="12" cy="12" r="2.3"/><path d="M6.4 9.4v5.2M17.6 9.4v5.2"/></g>',
   'depositcheck': '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="7.6" y="8.4" width="8.8" height="7.2" rx="1.4"/><path d="m9.8 12 1.5 1.5 2.7-2.8"/>',
