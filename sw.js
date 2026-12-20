@@ -1,4 +1,4 @@
-const CACHE = 'cashjoke-pwa-v3';
+const CACHE = 'cashjoke-pwa-v4';
 const ASSETS = [
   './',
   './index.html',

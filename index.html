@@ -181,6 +181,15 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000}
 .am-title{font-size:34px;font-weight:700;margin:8px 0 0;letter-spacing:-0.4px}
 #addmoney{padding-top:env(safe-area-inset-top)}
 #addmoney .list{margin-top:20px}
+
+/* Secret balance */
+#secret-balance .secret-sub{font-size:17px;color:var(--text2);margin:10px 0 0;line-height:1.3}
+#secret-balance .secret-label{display:block;font-size:15px;font-weight:600;color:var(--text2);margin:28px 0 10px}
+.secret-field{display:flex;align-items:center;gap:4px;height:64px;padding:0 18px;border-radius:18px;background:var(--card);font-size:34px;font-weight:700;letter-spacing:-.5px}
+.secret-field input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;letter-spacing:inherit;padding:0;user-select:text;-webkit-user-select:text}
+.secret-field input::placeholder{color:var(--text3)}
+#secret-balance .secret-actions{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+#secret-balance .secret-save{background:var(--green);color:#000}
 </style>
 </head>
 <body data-tab="money">
@@ -241,7 +250,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000}
     <div class="list">
       <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="depositcheck"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing reloads."><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      <button class="list-row open-secret-balance"><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       <button class="list-row" data-toast="Nothing deposits."><i class="ic lr-ic" data-icon="directdeposit"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       <button class="list-row" data-toast="No transfer exists."><i class="ic lr-ic" data-icon="wire"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       <button class="list-row" data-toast="No crypto here."><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
@@ -464,6 +473,27 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000}
   </div>
 </section>
 
+<!-- SECRET BALANCE -->
+<section id="secret-balance" class="overlay hidden">
+  <div class="wrap">
+    <div class="ov-top">
+      <button class="circle-btn darker" id="close-secret-balance"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <div class="spacer"></div>
+    </div>
+    <h1 class="am-title">Secret balance</h1>
+    <p class="secret-sub">Type any Cash balance. It saves and shows up every time you open the app.</p>
+    <form id="secret-balance-form" autocomplete="off">
+      <label class="secret-label" for="secret-balance-input">Cash balance</label>
+      <div class="secret-field"><span>$</span><input id="secret-balance-input" type="text" inputmode="decimal" placeholder="1,406.00" maxlength="16" aria-label="Cash balance"></div>
+      <div class="secret-actions">
+        <button type="submit" class="wide-btn secret-save">Save balance</button>
+        <button type="button" class="wide-btn" id="secret-balance-reset">Reset to $1,406.00</button>
+      </div>
+    </form>
+    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+  </div>
+</section>
+
 <script>
 const ICONS = {
   'house': '<path d="M3 11 12 3.3 21 11"/><path d="M6 12.6v7M12 12.6v7M18 12.6v7"/><path d="M4.2 20.6h15.6"/>',
@@ -577,14 +607,75 @@ document.getElementById('close-profile').addEventListener('click', function(){ c
 document.getElementById('close-addmoney').addEventListener('click', function(){ closeOverlay('addmoney'); });
 document.getElementById('close-settings').addEventListener('click', function(){ closeOverlay('settings'); });
 
-// Balance long-press
+// Balance + secret balance editor
+var BALANCE_KEY = 'cashjoke-balance';
+var DEFAULT_BALANCE = 1406;
+var MAX_BALANCE = 9999999.99;
 var bal = document.getElementById('balance-amount');
+function formatBalance(n){
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function storedBalance(){
+  try {
+    var raw = localStorage.getItem(BALANCE_KEY);
+    if (raw === null) return DEFAULT_BALANCE;
+    var n = parseFloat(raw);
+    return isFinite(n) && n >= 0 ? n : DEFAULT_BALANCE;
+  } catch (e) { return DEFAULT_BALANCE; }
+}
+function applyBalance(){
+  var n = storedBalance();
+  bal.textContent = formatBalance(n);
+  fitBalance();
+  return n;
+}
+function saveBalance(n){
+  try { localStorage.setItem(BALANCE_KEY, String(n)); } catch (e) {}
+  bal.textContent = formatBalance(n);
+  fitBalance();
+}
+function fitBalance(){
+  var len = bal.textContent.length;
+  bal.style.fontSize = len > 12 ? '38px' : (len > 10 ? '46px' : '58px');
+}
+function parseBalanceInput(v){
+  v = (v || '').replace(/[$,\s]/g, '');
+  if (v === '' || v === '.' || !/^\d*(\.\d{0,2})?$/.test(v)) return null;
+  var n = parseFloat(v);
+  if (!isFinite(n) || n < 0 || n > MAX_BALANCE) return null;
+  return Math.round(n * 100) / 100;
+}
+applyBalance();
+
+var secretInput = document.getElementById('secret-balance-input');
+document.querySelectorAll('.open-secret-balance').forEach(function(b){
+  b.addEventListener('click', function(){
+    secretInput.value = formatBalance(storedBalance()).slice(1);
+    openOverlay('secret-balance');
+  });
+});
+document.getElementById('close-secret-balance').addEventListener('click', function(){ closeOverlay('secret-balance'); });
+document.getElementById('secret-balance-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var n = parseBalanceInput(secretInput.value);
+  if (n === null) { showToast('Enter a balance from $0 to $9,999,999.99.'); return; }
+  saveBalance(n);
+  closeOverlay('secret-balance');
+  showToast('Balance saved.');
+});
+document.getElementById('secret-balance-reset').addEventListener('click', function(){
+  try { localStorage.removeItem(BALANCE_KEY); } catch (e) {}
+  applyBalance();
+  secretInput.value = formatBalance(DEFAULT_BALANCE).slice(1);
+  showToast('Balance reset.');
+});
+
 var pressTimer = null;
 function startPress(e){
   if (e.type === 'pointerdown' && e.button && e.button !== 0) return;
   if (pressTimer) clearTimeout(pressTimer);
   pressTimer = setTimeout(function(){
-    showToast('Still $1,406.00. Still fake.');
+    showToast('Still ' + formatBalance(storedBalance()) + '. Still fake.');
     pressTimer = null;
   }, 550);
 }
