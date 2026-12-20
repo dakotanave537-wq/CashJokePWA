@@ -1,4 +1,4 @@
-const CACHE = 'cashjoke-pwa-v9';
+const CACHE = 'cashjoke-pwa-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -30,9 +30,10 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Cache-first for everything local. All app assets (HTML, fonts, icons,
-// manifest) are precached on install, so the app keeps working with no
-// internet connection at all, including cold launches from the Home Screen.
+// Navigations: try the network first so a fresh deploy shows up on the next
+// launch, and fall back to the cached app shell when there is no internet.
+// Everything else local (fonts, icons, manifest): cache-first from the
+// precache, so the app works completely offline, including cold launches.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -44,7 +45,23 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(req, { ignoreSearch: isNav });
+
+    if (isNav) {
+      try {
+        const resp = await fetch(req, { cache: 'no-store' });
+        if (resp && resp.ok) {
+          cache.put('./index.html', resp.clone());
+          return resp;
+        }
+      } catch (err) {}
+      const index = await cache.match('./index.html', { ignoreSearch: true });
+      if (index) return index;
+      const loose = await cache.match(req, { ignoreSearch: true });
+      if (loose) return loose;
+      return new Response('Offline', { status: 504, statusText: 'Offline' });
+    }
+
+    const cached = await cache.match(req);
     if (cached) return cached;
     try {
       const resp = await fetch(req);
@@ -52,16 +69,8 @@ self.addEventListener('fetch', (e) => {
         cache.put(req, resp.clone());
         return resp;
       }
-      if (isNav) {
-        const index = await cache.match('./index.html');
-        if (index) return index;
-      }
       return resp;
     } catch (err) {
-      if (isNav) {
-        const index = await cache.match('./index.html');
-        if (index) return index;
-      }
       const loose = await cache.match(req, { ignoreSearch: true });
       if (loose) return loose;
       return new Response('Offline', { status: 504, statusText: 'Offline' });
