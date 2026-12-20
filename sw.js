@@ -1,16 +1,24 @@
-const CACHE = 'cashjoke-pwa-v6';
+const CACHE = 'cashjoke-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './fonts/CashSans-Regular.woff2',
+  './fonts/CashSans-Medium.woff2',
+  './fonts/CashSans-Semibold.woff2',
+  './fonts/CashSans-Bold.woff2',
+  './fonts/CashSans-Black.woff2',
+  './fonts/CashSansMono-Regular.woff2'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -22,18 +30,41 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Cache-first for everything local. All app assets (HTML, fonts, icons,
+// manifest) are precached on install, so the app keeps working with no
+// internet connection at all, including cold launches from the Home Screen.
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((resp) => {
-        if (resp && resp.ok && new URL(e.request.url).origin === self.location.origin) {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) return;
+
+  const isNav = req.mode === 'navigate';
+
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(req, { ignoreSearch: isNav });
+    if (cached) return cached;
+    try {
+      const resp = await fetch(req);
+      if (resp && resp.ok) {
+        cache.put(req, resp.clone());
         return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+      }
+      if (isNav) {
+        const index = await cache.match('./index.html');
+        if (index) return index;
+      }
+      return resp;
+    } catch (err) {
+      if (isNav) {
+        const index = await cache.match('./index.html');
+        if (index) return index;
+      }
+      const loose = await cache.match(req, { ignoreSearch: true });
+      if (loose) return loose;
+      return new Response('Offline', { status: 504, statusText: 'Offline' });
+    }
+  })());
 });

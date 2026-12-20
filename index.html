@@ -67,12 +67,12 @@ input{font-family:inherit}
   box-shadow:0 6px 22px rgba(0,0,0,.35);
 }
 body.bar-hidden #bottombar{opacity:0;pointer-events:none}
-body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:calc(6px + env(safe-area-inset-bottom))}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px))}
 #bottombar button{flex:1;display:flex;align-items:center;justify-content:center;height:100%}
 .tb-icon{width:58px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:25px;color:#8E8E93;transition:background .22s,color .22s,width .22s}
 .tb-icon i.ic svg{stroke-width:2.1}
 #bottombar button.sel .tb-icon{background:rgba(120,120,128,.36);color:#fff}
-body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:calc(6px + env(safe-area-inset-bottom))}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px))}
 body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.82);width:58px;background:transparent}
 body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--payDark);width:84px;border-radius:26px;height:52px}
 
@@ -851,7 +851,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
           <i class="ic" data-icon="chevron.right" style="font-size:13px"></i>
           <button class="eye-btn" id="eye-btn" aria-label="Hide or show balance"><i class="ic" data-icon="eye.slash" style="font-size:21px"></i><i class="ic hidden" data-icon="eye" style="font-size:21px"></i></button>
         </div>
-        <div class="balance-amount" id="balance-amount" data-balance>$0.00</div>
+        <div class="balance-amount" id="balance-amount" data-balance>$1,406.00</div>
         <div class="balance-dots hidden" id="balance-dots"><span></span><span></span><span></span><span></span></div>
         <button class="balance-hp" id="balance-hp" aria-label="Cash balance"></button>
       </div>
@@ -949,7 +949,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <button class="circle-btn light" data-back><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button>
       <span class="ov-title">Cash balance</span>
     </div>
-    <div class="cb-amount" id="cb-amount" data-balance>$0.00</div>
+    <div class="cb-amount" id="cb-amount" data-balance>$1,406.00</div>
     <button class="cb-row" data-toast="No account or routing number exists.">
       <span class="cb-label">Account &amp; routing</span>
       <span class="cb-right">Set up <i class="ic" data-icon="chevron.right"></i></span>
@@ -984,7 +984,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
     <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
     <div class="af-head">
       <div class="af-title">Add money</div>
-      <div class="af-sub">Cash balance <span data-balance>$0.00</span></div>
+      <div class="af-sub">Cash balance <span data-balance>$1,406.00</span></div>
     </div>
     <div class="af-amount" id="af-amount">$20</div>
     <div class="af-btns">
@@ -1212,7 +1212,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <div class="profile-name">Dakota Nave</div>
 
       <div class="profile-handles">
-        <button class="chip-btn" data-toast="The cashtag is cosmetic.">$dakotanave537 <i class="ic" data-icon="chevron.down"></i></button>
+        <button class="chip-btn" data-toast="The cashtag is cosmetic.">$DakotaNave4 <i class="ic" data-icon="chevron.down"></i></button>
         <button class="chip-btn" data-toast="Editing does nothing.">Edit profile</button>
       </div>
 
@@ -1305,10 +1305,10 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <p class="sb-sub">Type any Cash balance. It saves on this device and shows up everywhere. Long-press the balance or an Auto reload row to reopen this.</p>
       <form id="secret-balance-form" autocomplete="off">
         <label class="sb-label" for="secret-balance-input">Cash balance</label>
-        <div class="sb-field"><span>$</span><input id="secret-balance-input" type="text" inputmode="decimal" placeholder="0.00" maxlength="16" aria-label="Cash balance"></div>
+        <div class="sb-field"><span>$</span><input id="secret-balance-input" type="text" inputmode="decimal" placeholder="1,406.00" maxlength="16" aria-label="Cash balance"></div>
         <div class="sb-actions">
           <button type="submit" class="wide-btn sb-save">Save balance</button>
-          <button type="button" class="wide-btn" id="secret-balance-reset">Reset to $0.00</button>
+          <button type="button" class="wide-btn" id="secret-balance-reset">Reset to $1,406.00</button>
         </div>
       </form>
       <div class="legal-block" style="margin-top:24px">
@@ -1384,7 +1384,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
   <div class="sheet">
     <div class="sheet-grab"></div>
     <div class="as-title">Add money</div>
-    <div class="as-sub">Cash balance <span data-balance>$0.00</span></div>
+    <div class="as-sub">Cash balance <span data-balance>$1,406.00</span></div>
     <div id="as-presets">
       <div class="as-grid" id="as-grid">
         <button class="as-opt" data-amt="10">$10</button>
@@ -1548,7 +1548,7 @@ function fitFont(el, maxPx, minPx, maxWidth){
 
 /* ---------------- balance state ---------------- */
 var BALANCE_KEY = 'cashjoke-balance';
-var DEFAULT_BALANCE = 0;
+var DEFAULT_BALANCE = 1406;
 var MAX_BALANCE = 9999999.99;
 var balanceHidden = false;
 var balanceAmountEl = $('#balance-amount');
