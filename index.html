@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -20,9 +20,8 @@
 @font-face{font-family:"Cash Sans";src:url("fonts/CashSans-Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 @font-face{font-family:"Cash Sans Mono";src:url("fonts/CashSansMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
-  --bg:#000; --card:#1C1C1F; --card2:#2B2B2E; --green:#00D632; --pay:#4DAB33;
-  --greenBright:#53E04A; --text:#fff; --text2:#8E8E93; --text3:#66666B;
-  --hairline:#333336; --blue:#4C68F7; --red:#F23E45;
+  --bg:#000; --card:#1C1C1E; --card2:#2C2C2E; --pill:#252527; --green:#00D632; --pay:#00A410; --payDark:#00920F;
+  --text:#fff; --text2:#8E8E93; --text3:#636366; --hairline:#2B2B2E; --blue:#375EFD; --red:#FF3B30;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -31,470 +30,1408 @@ body{
   color:#fff;-webkit-font-smoothing:antialiased;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   touch-action:manipulation;overscroll-behavior:none;
+  position:fixed;inset:0;
 }
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;text-align:left}
 i.ic{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;flex:none}
 i.ic svg{width:1em;height:1em;display:block}
 .spacer{flex:1}
 .hidden{display:none!important}
+input{font-family:inherit}
 
+/* ============ SCREENS ============ */
 .screen{
   position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;background:#000;z-index:1;
   padding-top:env(safe-area-inset-top);scrollbar-width:none;
 }
 .screen::-webkit-scrollbar{display:none}
-.wrap{padding:0 18px}
+.wrap{padding:0 16px}
 
 /* Header */
-.topbar{display:flex;align-items:center;gap:10px;padding-top:6px}
-.topbar h1{font-size:34px;font-weight:700;margin:0;letter-spacing:-0.4px;line-height:1.15}
-.circle-btn{width:40px;height:40px;border-radius:50%;background:var(--card);display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff}
-.circle-btn.darker{background:var(--card2)}
-.avatar{background:var(--blue)}
+.topbar{display:flex;align-items:center;gap:10px;padding-top:22px}
+.topbar h1{font-size:24px;font-weight:700;margin:0;letter-spacing:-0.4px;line-height:1.15}
+.circle-btn{width:40px;height:40px;border-radius:50%;background:#1B1B1D;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff;transition:transform .12s ease,background .15s}
+.circle-btn:active{transform:scale(.93);background:#2C2C2E}
+.circle-btn.darker{background:#262628}
+.circle-btn.light{background:#2E2E31}
+.avatar{background:var(--blue)!important}
 
-/* Money */
-.pill-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#223a2d;font-size:15px;font-weight:600;color:#fff}
-.balance-head{display:flex;align-items:center;gap:6px}
-.balance-label{font-size:17px;font-weight:600}
-.balance-head button{display:inline-flex;align-items:center;justify-content:center;color:#fff}
-.balance-amount{font-size:58px;font-weight:700;letter-spacing:-2px;line-height:1.05;margin-top:8px;white-space:nowrap}
-.action-row{display:flex;gap:14px}
-.action-btn{flex:1;height:52px;border-radius:26px;background:var(--card);font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
-.action-btn.dim{color:var(--text3);background:transparent}
-.green-card{display:flex;align-items:center;gap:12px;width:100%;height:104px;padding:0 18px;border-radius:24px;background:var(--card)}
-.green-chip{width:11px;height:25px;border-radius:4px;border:2px solid var(--green);background:transparent;flex:none}
-.gc-title{font-size:17px;font-weight:700}
-.gc-earn{font-size:17px;font-weight:600}
-.h2{font-size:28px;font-weight:700;margin:0;letter-spacing:-0.3px}
-
-.order-card{position:relative;display:block;width:100%;height:300px;padding:20px;background:#141415;border-radius:24px;overflow:hidden}
-.oc-eyebrow{font-size:15px;font-weight:600;color:var(--text2)}
-.oc-title{font-size:32px;font-weight:700;line-height:1.08;margin-top:10px;letter-spacing:-0.5px}
-.oc-stack{position:absolute;right:-6px;bottom:-14px;width:270px;height:200px;pointer-events:none}
-.oc-stack div{position:absolute;right:0;bottom:0;width:190px;height:118px;border-radius:14px}
-.oc-c1{background:linear-gradient(135deg,#4d4d4d,#292929);transform:translate(18px,26px) rotate(-8deg)}
-.oc-c2{background:linear-gradient(135deg,#383838,#1a1a1a);transform:translate(4px,40px) rotate(-16deg)}
-
-.products{display:flex;flex-direction:column}
-.product{display:flex;align-items:center;gap:14px;padding:15px 0;width:100%}
-.p-ic{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.p-ic svg{width:44px;height:44px;display:block}
-.p-text{flex:1;min-width:0}
-.p-title{font-size:20px;font-weight:700;letter-spacing:-0.2px}
-.p-sub{font-size:17px;color:var(--text2);margin-top:2px;line-height:1.25}
-.start-pill{height:40px;padding:0 21px;display:inline-flex;align-items:center;border-radius:20px;background:var(--card2);font-size:16px;font-weight:600;flex:none}
-
-.divider{height:1px;background:var(--hairline);width:100%}
-
-.list{display:flex;flex-direction:column}
-.list-row{display:flex;align-items:center;gap:16px;padding:15px 0;width:100%}
-.lr-ic{width:32px;height:32px;font-size:24px;color:#fff}
-.lr-title{font-size:20px;font-weight:600;color:#fff;letter-spacing:-0.1px}
-.lr-chev{font-size:14px;color:#9A9AA0}
-.badge{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
-
-.legal{font-family:"Cash Sans Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.34;color:var(--text2);margin:0}
-.legal-block{display:flex;flex-direction:column;gap:14px}
-.legal-block .legal{padding:0}
-.underline{text-decoration:underline}
-.legal-center{text-align:center}
-
-/* Pay */
-#screen-pay{background:var(--pay);overflow:hidden;color:#000}
-.pay-wrap{height:100%;display:flex;flex-direction:column}
-.pay-top{position:relative;display:flex;align-items:center;gap:11px;padding:10px 10px 0 15.5px}
-.pay-circle{width:46px;height:46px;border-radius:50%;background:#5DC844;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);display:inline-flex;align-items:center;justify-content:center;color:#000;flex:none}
-.pay-circle.avatar{background:var(--blue);border-color:transparent;box-shadow:none;color:#fff}
-.pay-grab{position:absolute;left:50%;top:29px;transform:translateX(-50%);width:49px;height:6px;border-radius:3px;background:#65D650}
-.pay-amount{font-size:97px;font-weight:700;letter-spacing:-4px;color:#000;text-align:center;line-height:1;margin-top:90px;white-space:nowrap;overflow:hidden}
-.keypad{display:flex;flex-direction:column;gap:10px;padding:0 2px}
-.krow{display:flex}
-.key{flex:1;height:61px;font-size:26px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
-.key.bs svg{width:26px;height:26px;display:block}
-.pay-actions{display:flex;gap:8px;padding:38px 13px 0 16px}
-.pay-actions button{flex:1;height:52px;border-radius:26px;background:#47A032;font-size:20px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center}
-.pay-clear{height:calc(68px + env(safe-area-inset-bottom));flex:none}
-
-/* Activity */
-.fishbowl{display:block;width:200px;height:200px;margin:52px auto 0}
-.act-title{font-size:20px;font-weight:700;text-align:center;margin-top:22px}
-.act-sub{font-size:17px;color:var(--text2);text-align:center;margin:6px auto 0;padding:0 30px;line-height:1.3}
-.act-invite{display:block;margin:18px auto 0;height:40px;padding:0 20px;border-radius:20px;background:#242426;font-size:16px;font-weight:600;color:#fff}
-
-/* Bottom bar */
+/* ============ BOTTOM BAR ============ */
 #bottombar{
-  position:absolute;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));transform:translateX(-50%);
-  width:270px;height:64px;border-radius:32px;background:#161618;border:1px solid rgba(255,255,255,.08);
-  display:flex;padding:0 6px;z-index:20;transition:background .15s,border-color .15s;
+  position:absolute;left:50%;bottom:calc(5px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:272px;height:62px;border-radius:31px;
+  background:rgba(30,30,32,.82);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  border:.5px solid rgba(255,255,255,.10);
+  display:flex;padding:0 7px;z-index:20;transition:background .25s,border-color .25s,opacity .18s ease;
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
 }
-#bottombar button{flex:1;display:flex;align-items:center;justify-content:center}
-.tb-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;color:#8E8E93}
-#bottombar button.sel .tb-icon{background:#2C2C2E;color:#fff}
-body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px));width:290px;left:calc(50% + 1px)}
-body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.5);background:#439A2E;width:80px;height:54px;border-radius:27px}
-body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000}
+body.bar-hidden #bottombar{opacity:0;pointer-events:none}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:calc(6px + env(safe-area-inset-bottom))}
+#bottombar button{flex:1;display:flex;align-items:center;justify-content:center;height:100%}
+.tb-icon{width:58px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:25px;color:#8E8E93;transition:background .22s,color .22s,width .22s}
+.tb-icon i.ic svg{stroke-width:2.1}
+#bottombar button.sel .tb-icon{background:rgba(120,120,128,.36);color:#fff}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:calc(6px + env(safe-area-inset-bottom))}
+body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.82);width:58px;background:transparent}
+body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--payDark);width:84px;border-radius:26px;height:52px}
 
 /* Toast */
 #toast{
-  position:absolute;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);
-  background:#383838;color:#fff;font-size:13px;font-weight:500;padding:10px 16px;border-radius:20px;
-  border:0.5px solid var(--hairline);white-space:nowrap;z-index:100;opacity:0;pointer-events:none;
-  transition:opacity .15s ease-out;
+  position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  background:#2E2E31;color:#fff;font-size:14px;font-weight:500;padding:11px 18px;border-radius:22px;
+  border:.5px solid rgba(255,255,255,.1);white-space:nowrap;z-index:220;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;max-width:86%;overflow:hidden;text-overflow:ellipsis;
 }
-#toast.show{opacity:1}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Overlays */
-.overlay{
-  position:absolute;inset:0;background:#000;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top);
-  scrollbar-width:none;z-index:40;
+/* Generic helpers */
+.h-sec{font-size:25px;font-weight:700;margin:0;letter-spacing:-0.4px;line-height:1.2}
+.pill-shadow{box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.divider{height:1px;background:var(--hairline);width:100%;flex:none}
+.legal{font-family:"Cash Sans Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;line-height:1.5;color:#77777C;margin:0;letter-spacing:-0.1px}
+.legal-block{display:flex;flex-direction:column;gap:12px}
+.underline{text-decoration:underline}
+.cta-pill{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:27px;background:#fff;color:#000;font-size:19px;font-weight:600;letter-spacing:-.2px;transition:transform .12s ease,filter .15s}
+.cta-pill:active{transform:scale(.98);filter:brightness(.92)}
+
+/* ============ ACTIVITY ============ */
+.act-top{gap:10px}
+.act-spinner-wrap{display:flex;justify-content:center;margin-top:168px}
+.dots-spinner{width:46px;height:46px;animation:spin 1s linear infinite}
+.dots-spinner circle{fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+#act-content{animation:contentIn .35s ease both}
+@keyframes contentIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fishbowl{display:block;width:106px;height:106px;margin:118px auto 0}
+.act-title{font-size:17px;font-weight:700;text-align:center;margin-top:24px;letter-spacing:-.2px}
+.act-sub{font-size:15px;color:#9A9AA0;text-align:center;margin:5px auto 0;padding:0 26px;line-height:1.3}
+.act-invite{display:block;margin:14px auto 0;height:34px;padding:0 15px;border-radius:17px;background:#262628;font-size:15px;font-weight:600;color:#fff}
+.act-invite:active{background:#333336}
+
+/* Search mode */
+.search-head{display:flex;align-items:center;gap:10px;padding-top:14px}
+.search-field{flex:1;display:flex;align-items:center;gap:9px;height:42px;border-radius:21px;background:#1C1C1E;padding:0 14px;font-size:18px;min-width:0}
+.search-field .ic{font-size:18px;color:#8E8E93}
+.search-ph{color:#8E8E93;font-size:18px;font-weight:400}
+.search-txt{color:#fff;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.caret{display:inline-block;width:2px;height:21px;background:#fff;border-radius:1px;margin-left:-4px;vertical-align:middle;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.search-hint{font-size:15px;line-height:1.36;color:#8E8E93;text-align:center;margin:22px auto 0;padding:0 46px}
+.search-empty{font-size:16px;color:#8E8E93;text-align:center;margin-top:26px;padding:0 30px;line-height:1.4}
+.kbd{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#1C1C1E;padding:0 3px 0;transform:translateY(104%);transition:transform .34s cubic-bezier(.22,.85,.24,1);padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+.kbd.up{transform:none}
+.kbd-suggest{height:46px;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.kbd-row{display:flex;justify-content:center;gap:6px;margin-bottom:12px;padding:0 3px}
+.kbd-row.r2{padding:0 21px}
+.kbd-row.r3{padding:0 3px}
+.kbd-row.r4{padding:0 3px;margin-bottom:6px}
+.kbd-key{flex:1;max-width:none;height:43px;border-radius:5px;background:#3A3A3D;box-shadow:0 1px 0 rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:22.5px;font-weight:400;color:#fff;text-transform:uppercase;padding:0;min-width:0}
+.kbd-key.wide{flex:1.5;background:#2C2C2E;font-size:15px;text-transform:none}
+.kbd-key.space{flex:4.9;max-width:none;background:#3A3A3D}
+.kbd-key.fn{flex:1.35;max-width:none;background:#2C2C2E;font-size:15px}
+.kbd-key:active,.kbd-key.locked{background:#5B5B5F}
+.kbd-key svg{width:25px;height:24px;display:block}
+.kbd-foot{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 26px;color:#fff}
+.kbd-foot button{width:54px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
+.kbd-foot button:active{opacity:.55}
+.kbd-foot svg{width:27px;height:27px;display:block}
+
+/* ============ PAY ============ */
+#screen-pay{background:var(--pay);overflow:hidden;color:#000;touch-action:none}
+.pay-wrap{height:100%;display:flex;flex-direction:column}
+.pay-top{position:relative;display:flex;align-items:center;gap:11px;padding:9px 18px 0 16px}
+.pay-circle{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;color:#000;flex:none}
+.pay-circle:active{background:rgba(0,0,0,.14)}
+.pay-circle.avatar{background:var(--blue)!important;box-shadow:none;color:#0A1F5C}
+.pay-grab{position:absolute;left:50%;top:29px;transform:translateX(-50%);width:46px;height:5px;border-radius:3px;background:#0E9E1C;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.pay-amount{font-size:97px;font-weight:700;letter-spacing:-4px;color:#000;text-align:center;line-height:1;margin-top:94px;white-space:nowrap;overflow:visible;flex:none;transition:font-size .12s ease}
+.pay-amount.pop{animation:amtPop .22s cubic-bezier(.3,1.4,.5,1)}
+@keyframes amtPop{0%{transform:scale(.93);filter:blur(2.5px);opacity:.65}55%{transform:scale(1.035);filter:blur(0);opacity:1}100%{transform:scale(1)}}
+.keypad{display:flex;flex-direction:column;gap:0;padding:0 8px;margin-bottom:6px}
+.krow{display:flex}
+.key{position:relative;flex:1;height:78px;font-size:26px;font-weight:400;color:#000;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.key::before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.10);z-index:-1;opacity:0;transform:scale(.5);transition:opacity .14s ease,transform .16s ease}
+.key.tap::before{opacity:1;transform:scale(1)}
+.key.bs svg{width:25px;height:25px;display:block}
+.pay-actions{display:flex;gap:9px;padding:10px 16px 0}
+.pay-actions button{flex:1;height:55px;border-radius:28px;background:var(--payDark);font-size:19px;font-weight:600;color:#000;display:flex;align-items:center;justify-content:center;letter-spacing:-.2px;transition:transform .12s ease,filter .15s}
+.pay-actions button:active{transform:scale(.975);filter:brightness(.93)}
+.pay-clear{height:calc(78px + env(safe-area-inset-bottom));flex:none}
+
+/* ============ MONEY ============ */
+.money-head{padding-top:22px}
+.money-head .topbar{padding-top:0}
+.mskel{position:relative;margin:34px -16px 0;background:#0A0A0B;border-radius:28px 28px 0 0;min-height:calc(100vh - 150px);padding:34px 22px 0;overflow:hidden}
+.mskel-ph{background:#171719;border-radius:14px;position:relative;overflow:hidden}
+.mskel-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.055) 45%,transparent 70%);transform:translateX(-100%);animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.mskel-pill{width:118px;height:15px;border-radius:8px;margin-left:2px}
+.mskel-big{width:160px;height:55px;border-radius:14px;margin-top:16px;margin-left:-6px}
+.mskel-btnrow{display:flex;gap:11px;margin-top:108px}
+.mskel-btnrow div{flex:1;height:50px;border-radius:25px}
+.mskel-wide{height:82px;border-radius:22px;margin-top:18px}
+.mskel-tall{height:330px;border-radius:24px;margin-top:18px;margin-bottom:-20px}
+#money-loaded.reveal{animation:moneyIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes moneyIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m-banner{position:relative;height:64px;margin-top:22px;border-radius:22px 22px 0 0;
+  background:linear-gradient(100deg,#1F5B78 0%,#2B7B66 10%,#3F8C4E 18%,#4D9A34 24%,#DB0E6F 36%,#D4147E 44%,#8C2CE8 54%,#5B3BF0 60%,#9BCB2B 72%,#6FBF35 80%,#E8722C 90%,#DB0E6F 100%);
+  background-size:700% 100%;animation:bannerShift 34s linear infinite alternate;
+  overflow:hidden;isolation:isolate;transition:height .35s cubic-bezier(.2,.8,.2,1);display:block;width:100%;text-align:left;padding:0;
 }
-.overlay::-webkit-scrollbar{display:none}
-#settings{z-index:50}
-.ov-top{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:6px;position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:5;background:transparent}
-.profile-avatar{position:relative;width:80px;height:80px;margin-top:10px}
-.pa-circle{width:80px;height:80px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:400;color:#fff}
-.pa-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
-.profile-name{font-size:34px;font-weight:700;margin-top:18px;letter-spacing:-0.4px}
+@keyframes bannerShift{from{background-position:0% 0}to{background-position:86% 0}}
+.m-banner.pill-only{background:#113A3B;animation:none}
+.m-banner.pill-only .b-specks,.m-banner.pill-only .b-lines{opacity:0}
+.b-specks{position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.42) 1px,transparent 1.4px),radial-gradient(rgba(255,225,170,.36) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:13px 17px,23px 29px,31px 23px;background-position:4px 6px,11px 13px,19px 3px;opacity:.55;transition:opacity .3s}
+.b-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;transition:opacity .3s}
+.b-pill{position:absolute;left:14px;top:11px;height:40px;padding:0 16px 0 13px;border-radius:20px;background:rgba(0,0,0,.34);display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#fff;letter-spacing:-.1px;z-index:2;white-space:nowrap}
+.b-pill i.ic{font-size:16px}
+.b-chip{position:absolute;left:36px;bottom:12px;width:54px;height:42px;border-radius:9px;z-index:1;display:none}
+.b-curve{height:18px;margin:0 -16px;background:#000;border-radius:50% 50% 0 0/20px 20px 0 0;position:relative;z-index:3;margin-top:-18px;pointer-events:none}
+.m-banner.tall{height:128px}
+.m-banner.tall .b-chip{display:block}
+
+.balance{margin-top:22px;position:relative}
+.balance-head{display:flex;align-items:center;gap:7px}
+.balance-head .balance-label{font-size:17px;font-weight:600;letter-spacing:-.1px}
+.balance-head .ic{font-size:13px}
+.balance-head .eye-btn{margin-left:auto;padding:6px 0 6px 12px;display:inline-flex;color:#fff}
+.balance-head .eye-btn i.ic{font-size:21px}
+.balance-amount{font-size:58px;font-weight:700;letter-spacing:-2.2px;line-height:1.05;margin-top:4px;white-space:nowrap;transform-origin:left center}
+.balance-amount.pop{animation:balPop .28s cubic-bezier(.3,1.3,.5,1)}
+@keyframes balPop{0%{transform:scale(.96);filter:blur(1.5px);opacity:.6}100%{transform:scale(1);filter:blur(0);opacity:1}}
+.balance-dots{display:flex;gap:9px;align-items:center;height:61px;margin-top:4px}
+.balance-dots span{width:20px;height:20px;border-radius:50%;background:#fff;animation:dotPop .34s cubic-bezier(.3,1.5,.5,1) both}
+.balance-dots span:nth-child(2){animation-delay:.04s}
+.balance-dots span:nth-child(3){animation-delay:.08s}
+.balance-dots span:nth-child(4){animation-delay:.12s}
+@keyframes dotPop{0%{transform:scale(.2);opacity:0;filter:blur(3px)}100%{transform:scale(1);opacity:1;filter:blur(0)}}
+.balance-hp{position:absolute;left:0;right:80px;top:20px;height:76px;z-index:3}
+
+.action-row{display:flex;gap:12px;margin-top:40px}
+.action-btn{flex:1;height:52px;border-radius:26px;background:#222224;font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;letter-spacing:-.1px;transition:transform .12s ease,filter .15s}
+.action-btn:active{transform:scale(.975);filter:brightness(1.15)}
+.action-btn.dim{color:#6E6E73;background:transparent}
+.action-btn.dim:active{filter:none;background:#141416}
+.green-card{display:flex;align-items:center;gap:10px;width:100%;height:84px;margin-top:20px;padding:0 20px;border-radius:22px;background:#191919;transition:transform .12s ease}
+.green-card:active{transform:scale(.99)}
+.green-chip{width:10px;height:24px;border-radius:4px;border:2.5px solid #12C81E;background:transparent;flex:none}
+.gc-title{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.gc-earn{font-size:17px;font-weight:400;color:#F2F2F4}
+.more-head{margin-top:32px}
+.order-card{position:relative;display:block;width:100%;height:300px;margin-top:12px;padding:22px 20px;background:linear-gradient(165deg,#202022 0%,#141415 55%,#0F0F10 100%);border-radius:26px;overflow:hidden;text-align:left;transition:transform .14s ease}
+.order-card:active{transform:scale(.99)}
+.oc-eyebrow{font-size:15px;font-weight:600;color:#E9E9EC;letter-spacing:-.1px;position:relative;z-index:2}
+.oc-title{font-size:30px;font-weight:400;line-height:1.07;margin-top:8px;letter-spacing:-.6px;position:relative;z-index:2}
+.oc-art{position:absolute;inset:0;pointer-events:none}
+.oc-art svg{position:absolute;display:block}
+.oc-wand{left:34px;bottom:-28px;width:80px;height:150px;transform:rotate(-6deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.oc-key{right:72px;bottom:-16px;width:74px;height:158px;transform:rotate(7deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.oc-tag{right:2px;bottom:44px;width:72px;height:88px;transform:rotate(-22deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.oc-heart{left:-22px;bottom:14px;width:86px;height:84px;transform:rotate(8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+
+.products{display:flex;flex-direction:column;margin-top:10px}
+.product{display:flex;align-items:center;gap:6px;width:100%;min-height:78px}
+.p-main{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left;padding:10px 0}
+.p-ic{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.p-ic svg{width:44px;height:44px;display:block}
+.p-text{flex:1;min-width:0}
+.p-title{font-size:19px;font-weight:600;letter-spacing:-.25px;line-height:1.2}
+.p-sub{font-size:16px;color:#D9D9DE;margin-top:2px;line-height:1.26;font-weight:400}
+.start-pill{height:40px;min-width:76px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;border-radius:20px;background:#232325;font-size:16px;font-weight:600;flex:none;letter-spacing:-.1px;transition:transform .12s ease,background .15s}
+.start-pill:active{transform:scale(.94);background:#333336}
+
+.mlist{display:flex;flex-direction:column;margin-top:8px}
+.mrow{display:flex;align-items:center;gap:18px;width:100%;min-height:62px;padding:0 20px;text-align:left}
+.mrow:active .lr-title{opacity:.6}
+.mrow .lr-ic{width:28px;height:28px;font-size:26px;color:#fff}
+.mrow .lr-title{font-size:19px;font-weight:600;color:#fff;letter-spacing:-.2px}
+.lr-chev{font-size:15px;color:#9A9AA0}
+.more-pad{height:calc(122px + env(safe-area-inset-bottom))}
+
+/* generic pushed screens */
+.push{position:absolute;inset:0;background:#000;z-index:12;transform:translateX(100%);opacity:.4;transition:transform .36s cubic-bezier(.25,.8,.25,1),opacity .3s ease;overflow:hidden;visibility:hidden}
+.push.open{transform:translateX(0);opacity:1;visibility:visible}
+.flow-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-top:env(safe-area-inset-top);-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.flow-scroll::-webkit-scrollbar{display:none}
+.ov-top{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.ov-top.center{justify-content:center}
+.ov-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;pointer-events:none}
+.ov-top.rel{position:relative}
+.ov-pad{padding:0 16px}
+.flow-pad-b{height:calc(112px + env(safe-area-inset-bottom))}
+.flow-cta{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:26px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#000 62%,rgba(0,0,0,.85) 80%,rgba(0,0,0,0));pointer-events:none}
+.flow-cta .cta-pill{pointer-events:auto}
+.flow-cta.above-bar{bottom:calc(74px + env(safe-area-inset-bottom));padding-bottom:10px}
+
+/* Cash balance detail */
+.cb-amount{font-size:58px;font-weight:700;letter-spacing:-2.2px;text-align:center;line-height:1.05;margin-top:24px;white-space:nowrap;transition:font-size .1s}
+.cb-row{display:flex;align-items:center;width:100%;padding:22px 16px 0;gap:8px}
+.cb-row .cb-label{font-size:20px;font-weight:600;letter-spacing:-.25px}
+.cb-row .cb-right{margin-left:auto;display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:400;letter-spacing:-.2px}
+.cb-row .cb-right .ic{font-size:15px;color:#B8B8BE}
+.cb-div{height:1px;background:#242426;margin:26px 16px 0}
+.cb-h{font-size:27px;font-weight:700;letter-spacing:-.5px;margin:28px 16px 8px;line-height:1.16}
+.dlist{display:flex;flex-direction:column;padding:0 8px}
+.drow{display:flex;align-items:center;gap:14px;width:100%;padding:15px 8px;text-align:left}
+.drow:active .dr-title{opacity:.6}
+.dr-ic{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:27px;flex:none;color:#fff}
+.dr-text{flex:1;min-width:0}
+.dr-title{display:block;font-size:20px;font-weight:600;letter-spacing:-.3px;line-height:1.22}
+.dr-sub{display:block;font-size:16.5px;font-weight:400;color:#F0F0F2;margin-top:2px;line-height:1.25;letter-spacing:-.1px}
+.dr-chev{font-size:15px;color:#C7C7CC;flex:none}
+.cb-legal{margin:26px 16px 0}
+.cb-end{height:calc(56px + env(safe-area-inset-bottom))}
+
+/* Add money full flow */
+.af-head{padding-top:12px;text-align:center;position:relative}
+.af-title{font-size:17px;font-weight:600}
+.af-sub{font-size:15px;color:#8E8E93;margin-top:6px}
+.af-amount{font-size:62px;font-weight:700;letter-spacing:-2px;text-align:center;margin-top:26px;line-height:1.1;white-space:nowrap}
+.af-amount.pop{animation:amtPop .2s ease}
+.af-btns{display:flex;flex-direction:column;gap:10px;padding:32px 20px 0}
+.af-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:54px;border-radius:27px;font-size:17px;font-weight:600;letter-spacing:-.15px;transition:transform .12s ease,filter .15s,opacity .2s}
+.af-btn:active{transform:scale(.98);filter:brightness(1.05)}
+.af-btn.dark{background:#1E1E20;color:#fff}
+.af-btn.white{background:#fff;color:#000}
+.af-btn.working{opacity:.6;pointer-events:none}
+.af-btn svg{width:19px;height:22px;display:block;margin-top:-2px}
+.af-kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:30px 14px 0}
+.af-key{height:58px;border-radius:8px;background:#1B1B1D;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:background .1s;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.af-key:active{background:#343438}
+.af-key b{font-size:24px;font-weight:500;letter-spacing:.2px}
+.af-key span{font-size:9px;font-weight:600;letter-spacing:1.1px;color:#A0A0A6;margin-top:4px;height:9px}
+.af-key svg{width:25px;height:25px}
+.af-bottom-pad{height:calc(30px + env(safe-area-inset-bottom))}
+
+/* Start Banking */
+.bk-hero{height:250px;position:relative;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.bk-eye{position:absolute;width:106px;height:86px;opacity:0;animation:heroSwap 5.4s ease-in-out infinite}
+.bk-card{position:absolute;width:330px;height:170px;opacity:0;animation:heroSwap 5.4s ease-in-out infinite;animation-delay:2.7s}
+@keyframes heroSwap{0%{opacity:0;transform:scale(.94)}6%{opacity:1;transform:scale(1)}44%{opacity:1;transform:scale(1)}50%{opacity:0;transform:scale(1.03)}100%{opacity:0}}
+.bk-title{font-size:42px;font-weight:400;text-align:center;line-height:1.08;letter-spacing:-1px;margin-top:8px}
+.bk-sub{font-size:19px;color:#8E8E93;text-align:center;line-height:1.36;margin:20px auto 0;padding:0 30px;letter-spacing:-.2px}
+.bk-feats{margin-top:30px;padding:0 20px;display:flex;flex-direction:column;gap:26px}
+.bk-feat{display:flex;gap:22px;align-items:flex-start}
+.bk-feat .ic{font-size:27px;width:28px;height:30px;color:#fff;margin-top:-1px}
+.bk-feat i.ic svg{stroke-width:1.9}
+.bk-ft{font-size:20px;font-weight:600;letter-spacing:-.25px;line-height:1.2}
+.bk-fb{font-size:18.5px;line-height:1.32;margin-top:2px;letter-spacing:-.15px;color:#FAFAFC}
+.bk-note{font-size:15px;margin:26px 20px 0;color:#EDEDF0}
+.bk-pad{height:calc(112px + env(safe-area-inset-bottom))}
+
+/* Transfers */
+.tr-seg{display:flex;margin:18px 16px 0;background:#1C1C1E;border-radius:24px;padding:3px;height:46px}
+.tr-seg button{flex:1;display:flex;align-items:center;justify-content:center;border-radius:21px;font-size:16px;font-weight:600;color:#fff;transition:background .2s,color .2s,box-shadow .2s}
+.tr-seg button.on{background:#000;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),0 1px 3px rgba(0,0,0,.5)}
+.tr-body{padding:28px 16px 0}
+.tr-h{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:0}
+.tr-p{font-size:17px;margin:8px 0 0;line-height:1.3}
+.tr-g{color:#8E8E93}
+.tr-btn{margin-top:22px}
+
+/* Verify */
+.vf-circle{width:46px;height:46px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#000;font-size:24px;margin:26px 16px 0}
+.vf-h{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.17;margin:16px 16px 0}
+.vf-p{font-size:18px;line-height:1.31;margin:14px 16px 0;color:#F4F4F6;letter-spacing:-.1px}
+.vf-legal{margin:18px 16px 0;font-size:9.5px;line-height:1.55;color:#A9A9AE}
+.vf-pad{height:calc(110px + env(safe-area-inset-bottom))}
+
+/* Auto reload promo */
+.ar-hero{height:250px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.ar-hero svg{width:190px;height:250px;display:block}
+.ar-inner{padding:0 16px}
+.ar-title{font-size:40px;font-weight:400;letter-spacing:-1.1px;line-height:1.06;margin:6px 0 0}
+.ar-p{font-size:19px;line-height:1.33;margin:16px 0 0;letter-spacing:-.2px;color:#F2F2F5}
+.ar-rows{margin-top:30px;display:flex;flex-direction:column;gap:26px}
+.ar-row{display:flex;gap:20px;align-items:flex-start}
+.ar-row > .ic{font-size:25px;width:26px;height:28px;margin-top:0}
+.ar-row i.ic svg{stroke-width:1.9}
+.ar-rt{font-size:20px;font-weight:600;letter-spacing:-.25px;line-height:1.22}
+.ar-rb{font-size:18.5px;line-height:1.32;margin-top:3px;color:#EDEDF0;letter-spacing:-.1px}
+
+/* Auto reload settings */
+.ars-title{font-size:34px;font-weight:700;letter-spacing:-.6px;margin:36px 16px 0}
+.ars-sub{font-size:19px;line-height:1.32;margin:10px 16px 0;letter-spacing:-.2px}
+.ars-list{padding:0 8px;margin-top:28px}
+.ars-row{display:flex;align-items:flex-start;gap:14px;padding:14px 8px;width:100%;text-align:left}
+.ars-row > .ic{width:34px;height:34px;font-size:26px;margin-top:1px}
+.ars-row i.ic svg{stroke-width:1.9}
+.ars-rtext{flex:1;min-width:0;padding-right:6px}
+.ars-rt{display:block;font-size:20px;font-weight:600;letter-spacing:-.25px;line-height:1.22}
+.ars-rb{display:block;font-size:16.5px;line-height:1.3;margin-top:2px;color:#F0F0F2}
+.ars-set{display:inline-flex;align-items:center;gap:8px;font-size:18px;color:#F2F2F5;flex:none;margin-top:1px}
+.ars-set .ic{font-size:14px}
+
+/* Cards & Tags listing */
+.cards-hero{display:block;width:100%;text-align:left;position:relative;margin-top:12px;padding:0 0 26px}
+.ch-eyebrow{font-size:15px;color:#D9D9DE;font-weight:600;padding:0 4px}
+.ch-title{font-size:30px;font-weight:400;letter-spacing:-.6px;line-height:1.07;margin-top:8px;padding:0 4px}
+.ch-art{position:relative;height:356px;margin-top:10px}
+.ch-art svg{position:absolute;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.ch-teal{right:-18px;top:-40px;width:150px;height:196px;transform:rotate(36deg)}
+.ch-pink{right:-16px;top:112px;width:118px;height:156px;transform:rotate(16deg)}
+.ch-lime{left:-22px;top:178px;width:120px;height:156px;transform:rotate(-34deg)}
+.ch-wand{left:92px;top:80px;width:130px;height:236px;transform:rotate(-42deg)}
+.ch-heart{left:-26px;top:8px;width:104px;height:100px;transform:rotate(10deg)}
+.ch-dark{right:36px;bottom:-46px;width:104px;height:88px;transform:rotate(22deg)}
+.ch-hint{font-size:13px;color:#8E8E93;padding:0 4px;margin-top:-6px}
+
+/* Order screen */
+.ord-art{position:relative;height:500px;margin-top:-8px;overflow:hidden}
+.ord-art svg{position:absolute;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.oa-teal{right:-8px;top:-60px;width:190px;height:250px;transform:rotate(36deg)}
+.oa-heart{left:-36px;top:14px;width:132px;height:124px;transform:rotate(8deg)}
+.oa-wand{left:88px;top:80px;width:190px;height:340px;transform:rotate(-24deg)}
+.oa-pink{right:-30px;top:164px;width:140px;height:190px;transform:rotate(16deg)}
+.oa-lime{left:-44px;top:318px;width:148px;height:192px;transform:rotate(-34deg)}
+.oa-dark{right:28px;top:356px;width:130px;height:112px;transform:rotate(20deg)}
+.ord-h{font-size:38px;font-weight:400;letter-spacing:-1px;line-height:1.06;margin:-46px 16px 0;position:relative;z-index:2;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.ord-feats{padding:6px 16px 0;display:flex;flex-direction:column;gap:14px;margin-top:8px;position:relative;z-index:2}
+.ord-feat{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;letter-spacing:-.2px;line-height:1.22}
+.ord-feat .ic{width:26px;height:26px;border-radius:50%;border:1.7px solid #fff;font-size:14px;flex:none}
+
+/* Family */
+.fam-hero{height:270px;display:flex;align-items:center;justify-content:center;margin-top:22px}
+.fam-hero svg{width:345px;height:240px;display:block}
+.fam-h{font-size:31px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:10px 16px 0}
+.fam-rows{padding:0 16px;margin-top:26px;display:flex;flex-direction:column;gap:24px}
+.fam-row{display:flex;align-items:flex-start;gap:16px}
+.fam-row .fr-ic{width:34px;height:34px;border-radius:50%;border:2px solid #fff;font-size:17px;flex:none;display:flex;align-items:center;justify-content:center;border-color:rgba(255,255,255,.85)}
+.fam-rt{font-size:19px;font-weight:600;letter-spacing:-.25px;line-height:1.28}
+.fam-rb{font-size:16px;color:#9A9AA0;line-height:1.32;margin-top:2px}
+
+/* Profile & settings */
+.ov-top.prof{padding-top:14px}
+.profile-avatar{position:relative;width:80px;height:80px;margin-top:20px}
+.pa-circle{width:80px;height:80px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500;color:#fff;letter-spacing:-.5px}
+.pa-cam{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:#2C2C2E;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;border:2px solid #000}
+.profile-name{font-size:34px;font-weight:700;margin-top:16px;letter-spacing:-.7px}
 .profile-handles{display:flex;gap:10px;margin-top:14px}
-.chip-btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 17px;border-radius:21px;background:var(--card2);font-size:17px;font-weight:600;color:#fff}
-.chip-btn i.ic{font-size:12px}
-.big-rows{margin-top:26px;display:flex;flex-direction:column}
-.big-row{display:flex;align-items:center;gap:16px;padding:14px 0;width:100%}
-.br-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
-.br-green{background:var(--greenBright);color:#000}
-.br-neutral{background:var(--card2);color:#fff}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:19px;background:#232325;font-size:16px;font-weight:600;color:#fff;letter-spacing:-.15px}
+.chip-btn:active{background:#323235}
+.chip-btn i.ic{font-size:11px}
+.big-rows{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.big-row{display:flex;align-items:center;gap:14px;padding:10px 0;width:100%;text-align:left}
+.big-row:active .br-title{opacity:.6}
+.br-circle{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.br-green{background:#18E02A;color:#000}
+.br-neutral{background:#1C1C1E;color:#fff}
 .br-text{flex:1;min-width:0}
-.br-title{font-size:20px;font-weight:600;letter-spacing:-0.1px}
-.br-sub{font-size:16px;color:var(--text2);margin-top:2px}
-.big-row .lr-chev{font-size:14px}
+.br-title{display:block;font-size:19px;font-weight:600;letter-spacing:-.2px;line-height:1.25}
+.br-sub{display:block;font-size:15px;color:#E2E2E6;margin-top:1px;line-height:1.25}
+.big-row .lr-chev{font-size:16px;color:#D1D1D6}
+.prof-div{height:1px;background:#262628;margin-top:18px}
+.prof-h{font-size:24px;font-weight:700;letter-spacing:-.4px;margin:24px 0 4px}
+.plist{display:flex;flex-direction:column}
+.plist-row{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;text-align:left}
+.plist-row .lr-ic{width:26px;height:26px;font-size:21px}
+.plist-row .lr-title{font-size:18px;font-weight:600;letter-spacing:-.15px}
+.badge{width:8px;height:8px;border-radius:50%;background:#FF453A;flex:none;margin-left:auto}
+.plist-row .lr-chev{margin-left:10px;font-size:15px}
+.settings-title{font-size:32px;font-weight:700;margin:26px 0 0;letter-spacing:-.6px}
+.settings-buttons{margin-top:22px;display:flex;flex-direction:column;gap:11px}
+.wide-btn{width:100%;height:54px;border-radius:27px;background:#222224;font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
+.wide-btn:active{filter:brightness(1.2)}
+.wide-btn.signout{color:#FF453A}
+.settings-links{margin-top:24px;font-family:"Cash Sans Mono",monospace;font-size:11px;color:#8E8E93;text-align:center;line-height:1.5}
+.socials{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:28px}
+.version{margin-top:18px;font-family:"Cash Sans Mono",monospace;font-size:11px;color:#636366;text-align:center}
 
-.settings-title{font-size:34px;font-weight:700;margin:18px 0 0;letter-spacing:-0.4px}
-.settings-buttons{margin-top:26px;display:flex;flex-direction:column;gap:12px}
-.wide-btn{width:100%;height:56px;border-radius:28px;background:var(--card2);font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center}
-.wide-btn.signout{color:var(--red)}
-.settings-links{margin-top:26px;font-family:"Cash Sans Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;color:var(--text2);text-align:center}
-.socials{margin-top:26px;display:flex;justify-content:center;align-items:center;gap:28px}
-.version{margin-top:22px;font-family:"Cash Sans Mono",ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--text3);text-align:center}
+/* Secret editor */
+.sb-sub{font-size:16px;color:#8E8E93;margin:10px 0 0;line-height:1.35}
+.sb-label{display:block;font-size:14px;font-weight:600;color:#8E8E93;margin:24px 0 8px}
+.sb-field{display:flex;align-items:center;gap:4px;height:62px;padding:0 18px;border-radius:18px;background:#1C1C1E;font-size:32px;font-weight:700;letter-spacing:-.5px}
+.sb-field input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;letter-spacing:inherit;padding:0;user-select:text;-webkit-user-select:text}
+.sb-field input::placeholder{color:#636366}
+.sb-actions{display:flex;flex-direction:column;gap:11px;margin-top:20px}
+.sb-save{background:#00D632;color:#000}
 
-.am-title{font-size:34px;font-weight:700;margin:8px 0 0;letter-spacing:-0.4px}
-#addmoney{padding-top:env(safe-area-inset-top)}
-#addmoney .list{margin-top:20px}
+/* ============ SHEETS ============ */
+.sheet-ov{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.62);opacity:0;transition:opacity .3s ease;visibility:hidden}
+.sheet-ov.open{opacity:1;visibility:visible}
+.sheet{width:100%;background:#000;border-radius:28px 28px 0 0;transform:translateY(103%);transition:transform .42s cubic-bezier(.22,.9,.24,1);max-height:94%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet::-webkit-scrollbar{display:none}
+.sheet-ov.open .sheet{transform:none}
+.sheet-grab{width:38px;height:5px;border-radius:3px;background:#5A5A5E;margin:9px auto 0}
+.sheet-body{padding:0 16px}
 
-/* Secret balance */
-#secret-balance .secret-sub{font-size:17px;color:var(--text2);margin:10px 0 0;line-height:1.3}
-#secret-balance .secret-label{display:block;font-size:15px;font-weight:600;color:var(--text2);margin:28px 0 10px}
-.secret-field{display:flex;align-items:center;gap:4px;height:64px;padding:0 18px;border-radius:18px;background:var(--card);font-size:34px;font-weight:700;letter-spacing:-.5px}
-.secret-field input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;letter-spacing:inherit;padding:0;user-select:text;-webkit-user-select:text}
-.secret-field input::placeholder{color:var(--text3)}
-#secret-balance .secret-actions{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-#secret-balance .secret-save{background:var(--green);color:#000}
+/* get paid sheet */
+.gp-row{display:flex;align-items:center;gap:16px;width:100%;padding:10px 22px;min-height:68px;text-align:left}
+.gp-row:active{background:#111113}
+.gp-circle{width:48px;height:48px;border-radius:50%;background:#1F1F21;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex:none}
+.gp-title{font-size:20px;font-weight:600;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gp-chev{margin-left:auto;font-size:16px;color:#D1D1D6}
+.gp-div{height:1px;background:#222224;margin:8px 22px}
+.badge-store{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px;border-radius:6px;background:#fff;color:#000;font-size:12px;font-weight:600;letter-spacing:-.2px}
+.badge-store svg{height:14px;display:block}
+.gp-pad{height:34px}
+
+/* pay sheet */
+#paysheet .sheet{padding-bottom:0}
+.ps-x{display:inline-flex;padding:14px 0 4px 20px;color:#fff}
+.ps-x i.ic{font-size:22px}
+.ps-title{font-size:28px;font-weight:700;letter-spacing:-.5px;padding:8px 20px 0;line-height:1.15}
+.ps-title span{color:#7A7A80}
+.ps-searchrow{display:flex;align-items:center;gap:12px;padding:16px 18px 0 20px}
+.ps-field{flex:1;display:flex;align-items:center;gap:8px;height:42px;border-radius:21px;background:#1C1C1E;padding:0 14px;min-width:0}
+.ps-field .ic{font-size:19px;color:#8E8E93}
+.ps-field input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:17px;padding:0;height:100%;user-select:text;-webkit-user-select:text}
+.ps-field input::placeholder{color:#8E8E93}
+.ps-qr{font-size:24px;color:#fff;flex:none;display:inline-flex;padding:4px}
+.ps-near{display:flex;align-items:center;gap:14px;padding:22px 20px 0}
+.ps-nearic{width:48px;height:48px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.ps-neartext{flex:1;min-width:0}
+.ps-neart{font-size:19px;font-weight:600;letter-spacing:-.2px}
+.ps-nears{font-size:17px;color:#E6E6EA;margin-top:1px}
+.ps-turn{height:38px;padding:0 17px;border-radius:19px;background:#2A2A2C;font-size:16px;font-weight:600;flex:none}
+.ps-turn:active{background:#3A3A3D}
+.ps-card{margin:24px 16px 0;border:1.5px solid #333336;border-radius:24px;padding:16px 16px 18px}
+.ps-pluses{display:flex;padding-left:2px}
+.ps-plus{width:45px;height:45px;border-radius:50%;border:1.5px solid #9B9BA1;display:flex;align-items:center;justify-content:center;font-size:22px;color:#B8B8BE;margin-left:-10px;font-weight:300}
+.ps-plus:first-child{margin-left:0}
+.ps-ct{font-size:19px;font-weight:600;letter-spacing:-.25px;margin-top:14px;line-height:1.25}
+.ps-cb{font-size:17px;line-height:1.32;color:#8E8E93;margin-top:8px;letter-spacing:-.1px}
+.ps-sync{width:100%;height:50px;border-radius:25px;background:#fff;color:#000;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:16px}
+.ps-sync:active{filter:brightness(.9)}
+.ps-pad{height:28px}
+
+/* add money sheet */
+.as-title{font-size:28px;font-weight:700;text-align:center;letter-spacing:-.4px;margin-top:18px}
+.as-sub{font-size:16px;color:#8E8E93;text-align:center;margin-top:4px}
+.as-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 16px 0}
+.as-opt{height:62px;border-radius:22px;border:1.5px solid #3A3A3D;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;letter-spacing:-.2px;color:#fff;background:transparent;transition:border-color .15s,background .15s,transform .1s}
+.as-opt:active{transform:scale(.97)}
+.as-opt.sel{border-color:#fff;background:#1F1F22}
+.as-opt svg{width:24px;height:24px}
+.as-amount{font-size:58px;font-weight:700;letter-spacing:-2px;text-align:center;margin-top:16px;line-height:1.05;min-height:62px}
+.as-kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px 0}
+.as-key{height:52px;border-radius:9px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:500;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.as-key:active{background:#343438}
+.as-key svg{width:25px;height:25px}
+.as-back{display:block;margin:10px auto 0;font-size:14px;color:#8E8E93;padding:6px 10px}
+.as-btns{display:flex;flex-direction:column;gap:9px;padding:16px 16px 0}
+.as-pay{display:flex;align-items:center;justify-content:center;gap:7px;height:52px;border-radius:26px;font-size:17px;font-weight:600;letter-spacing:-.15px;transition:opacity .2s,transform .1s,filter .15s;width:100%}
+.as-pay:active{transform:scale(.985)}
+.as-pay.apple{background:#1E1E20;color:#fff}
+.as-pay.debit{background:#fff;color:#000}
+.as-pay.off{opacity:.32;pointer-events:none}
+.as-pay.working{opacity:.55;pointer-events:none}
+.as-pay svg{width:18px;height:21px;display:block;margin-top:-2px}
+.as-note{text-align:center;font-size:12px;color:#636366;margin:12px 0 0}
+
+/* loading overlay */
+#loading{position:absolute;inset:0;z-index:95;background:#000;opacity:0;transition:opacity .18s ease;visibility:hidden}
+#loading.open{opacity:1;visibility:visible}
+#loading .dots-spinner{position:absolute;left:50%;top:46%;width:46px;height:46px;margin:-23px 0 0 -23px}
+#loading .ld-x{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px}
+
+/* misc anims */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
-<body data-tab="money">
+<body data-tab="activity">
 
-<!-- MONEY -->
-<main id="screen-money" class="screen">
-  <div class="wrap">
-    <header class="topbar">
-      <h1>Money</h1>
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wandStick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EFEFEC"/><stop offset="1" stop-color="#B7B7B2"/></linearGradient>
+    <linearGradient id="wandStar" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F4F4F0"/><stop offset="1" stop-color="#C4C4BF"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset=".45" stop-color="#9A9AA0"/><stop offset=".7" stop-color="#E3E3E7"/><stop offset="1" stop-color="#6E6E74"/></linearGradient>
+    <radialGradient id="redCord" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#E8564A"/><stop offset=".55" stop-color="#B02A20"/><stop offset="1" stop-color="#6E130D"/></radialGradient>
+    <radialGradient id="discDark" cx=".35" cy=".28" r=".95"><stop offset="0" stop-color="#5B5B60"/><stop offset=".45" stop-color="#303034"/><stop offset="1" stop-color="#0E0E10"/></radialGradient>
+    <linearGradient id="tagLime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6F66A"/><stop offset=".5" stop-color="#B4EA46"/><stop offset="1" stop-color="#7FC22B"/></linearGradient>
+    <radialGradient id="heartDark" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#5A5A5F"/><stop offset=".4" stop-color="#26262A"/><stop offset="1" stop-color="#060607"/></radialGradient>
+    <linearGradient id="cardTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C6C86"/><stop offset=".45" stop-color="#128477"/><stop offset=".8" stop-color="#3FA54B"/><stop offset="1" stop-color="#6CC53A"/></linearGradient>
+    <linearGradient id="cardPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F41E8C"/><stop offset=".5" stop-color="#E3117A"/><stop offset="1" stop-color="#C40C64"/></linearGradient>
+    <linearGradient id="cardLime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2F45C"/><stop offset=".55" stop-color="#B5EB45"/><stop offset="1" stop-color="#86C92F"/></linearGradient>
+    <linearGradient id="cardDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3D"/><stop offset=".6" stop-color="#18181A"/><stop offset="1" stop-color="#0A0A0B"/></linearGradient>
+    <radialGradient id="pgGreen" cx=".35" cy=".22" r=".92"><stop offset="0" stop-color="#6BEF62"/><stop offset=".42" stop-color="#1FC22A"/><stop offset="1" stop-color="#077A10"/></radialGradient>
+    <radialGradient id="pgBlack" cx=".32" cy=".2" r=".98"><stop offset="0" stop-color="#616166"/><stop offset=".36" stop-color="#252528"/><stop offset=".78" stop-color="#0C0C0D"/><stop offset="1" stop-color="#000000"/></radialGradient>
+    <linearGradient id="pgLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2816"/><stop offset="1" stop-color="#6A5B24"/></linearGradient>
+    <linearGradient id="canSilver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E6E75"/><stop offset=".22" stop-color="#F4F4F6"/><stop offset=".5" stop-color="#B9B9C0"/><stop offset=".78" stop-color="#F0F0F3"/><stop offset="1" stop-color="#7F7F86"/></linearGradient>
+    <linearGradient id="canGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23E22F"/><stop offset="1" stop-color="#06A612"/></linearGradient>
+    <linearGradient id="chipSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9E9EC"/><stop offset=".5" stop-color="#BDBDC3"/><stop offset="1" stop-color="#8C8C93"/></linearGradient>
+  </defs>
+
+  <!-- star wand -->
+  <symbol id="sym-wand" viewBox="0 0 120 210">
+    <path d="M58 76 L73 192" stroke="url(#wandStick)" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <circle cx="73" cy="193" r="13" fill="#ECECE9"/><circle cx="73" cy="193" r="5.4" fill="#131314"/>
+    <path d="M55 8 L67 34 L96 38 L74 58 L80 87 L55 73 L30 87 L36 58 L14 38 L43 34 Z" fill="url(#wandStar)" stroke="url(#wandStar)" stroke-width="15" stroke-linejoin="round"/>
+    <polygon points="55,40 67,47 67,61 55,68 43,61 43,47" fill="#B9E6CF"/>
+    <polygon points="55,40 67,47 55,53 43,47" fill="#F3EBD3"/>
+    <polygon points="67,47 67,61 55,68 55,53" fill="#8CCFB0"/>
+    <polygon points="43,47 55,53 55,68" fill="#DCD6C2" opacity=".85"/>
+  </symbol>
+
+  <!-- red cord keychain -->
+  <symbol id="sym-key" viewBox="0 0 110 220">
+    <rect x="60" y="4" width="33" height="56" rx="15" fill="none" stroke="url(#silver)" stroke-width="5.5" transform="rotate(20 76 32)"/>
+    <path d="M70 24 L88 36" stroke="#6A6A70" stroke-width="3" transform="rotate(20 76 32)"/>
+    <g fill="url(#redCord)">
+      <ellipse cx="76" cy="70" rx="13" ry="7.5" transform="rotate(-66 76 70)"/>
+      <ellipse cx="73" cy="80" rx="13" ry="7.5" transform="rotate(-66 73 80)"/>
+      <ellipse cx="70" cy="90" rx="13" ry="7.5" transform="rotate(-66 70 90)"/>
+      <ellipse cx="67" cy="100" rx="13" ry="7.5" transform="rotate(-66 67 100)"/>
+      <ellipse cx="64" cy="110" rx="13" ry="7.5" transform="rotate(-66 64 110)"/>
+      <ellipse cx="62" cy="120" rx="13" ry="7.5" transform="rotate(-66 62 120)"/>
+      <ellipse cx="60" cy="130" rx="13" ry="7.5" transform="rotate(-66 60 130)"/>
+      <ellipse cx="58" cy="140" rx="13" ry="7.5" transform="rotate(-66 58 140)"/>
+      <ellipse cx="56" cy="150" rx="13" ry="7.5" transform="rotate(-66 56 150)"/>
+      <ellipse cx="55" cy="160" rx="13" ry="7.5" transform="rotate(-66 55 160)"/>
+    </g>
+    <circle cx="48" cy="180" r="39" fill="url(#discDark)" stroke="#55555B" stroke-width="1.5"/>
+    <circle cx="48" cy="180" r="31" fill="none" stroke="#77777E" stroke-width="1" opacity=".55"/>
+    <path d="M34 160 L64 184 L34 198 Z" fill="none" stroke="#9A9AA2" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M42 186 L61 176 M40 178 L55 190" stroke="#B8B8BF" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M26 166 A30 30 0 0 1 52 152" fill="none" stroke="#fff" stroke-width="2" opacity=".28" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- lime tag -->
+  <symbol id="sym-tag" viewBox="0 0 120 130">
+    <rect x="10" y="12" width="98" height="104" rx="21" fill="url(#tagLime)"/>
+    <rect x="17" y="19" width="84" height="90" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2"/>
+    <circle cx="90" cy="30" r="7.5" fill="#131314"/>
+    <circle cx="90" cy="30" r="10.5" fill="none" stroke="#6C9A22" stroke-width="2.5" opacity=".55"/>
+    <circle cx="40" cy="66" r="17" fill="#D9DCDF"/>
+    <path d="M40 57v18M45.5 60.5c-1.2-1.6-3.2-2.4-5.3-2.4-2.8 0-5 1.5-5 3.8 0 2.2 1.8 3.1 5.3 3.9 3.7.8 5.3 1.9 5.3 4.1 0 2.4-2.4 4.1-5.6 4.1-2.4 0-4.4-.8-5.8-2.4" fill="none" stroke="#9A9DA2" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- black heart charm -->
+  <symbol id="sym-heart" viewBox="0 0 120 110">
+    <circle cx="26" cy="20" r="13" fill="none" stroke="url(#silver)" stroke-width="5"/>
+    <path d="M60 30 C48 8 14 10 12 44 C10 70 40 90 60 106 C80 90 110 70 108 44 C106 10 72 8 60 30 Z" fill="url(#heartDark)" stroke="#3C3C40" stroke-width="1.6"/>
+    <path d="M38 74 C42 62 48 60 48 50 C53 58 55 64 53 72 C57 64 62 60 63 50 C67 60 66 68 62 78 C68 72 74 70 78 76 C70 84 62 88 54 84 C48 82 42 80 38 74 Z" fill="#050506"/>
+    <path d="M46 34 A24 24 0 0 1 72 24" fill="none" stroke="#fff" stroke-width="2.4" opacity=".22" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- cards -->
+  <symbol id="sym-card-teal" viewBox="0 0 180 240">
+    <rect x="2" y="2" width="176" height="236" rx="18" fill="url(#cardTeal)"/>
+    <g fill="none" stroke="#D9A34A" stroke-opacity=".5" stroke-width="1.4">
+      <rect x="-16" y="-20" width="150" height="200" rx="26"/><rect x="-2" y="-4" width="122" height="168" rx="20"/><rect x="12" y="12" width="94" height="136" rx="14"/>
+    </g>
+    <g fill="#F5E3B0" opacity=".45">
+      <circle cx="30" cy="34" r="1.4"/><circle cx="58" cy="22" r="1.2"/><circle cx="90" cy="40" r="1.4"/><circle cx="122" cy="26" r="1.1"/><circle cx="42" cy="70" r="1.2"/><circle cx="112" cy="78" r="1.4"/><circle cx="142" cy="58" r="1.2"/><circle cx="66" cy="108" r="1.3"/><circle cx="134" cy="120" r="1.2"/><circle cx="150" cy="170" r="1.3"/><circle cx="44" cy="150" r="1.1"/>
+    </g>
+    <rect x="26" y="20" width="32" height="24" rx="5" fill="url(#chipSilver)" opacity=".9"/>
+  </symbol>
+  <symbol id="sym-card-pink" viewBox="0 0 160 220">
+    <rect x="2" y="2" width="156" height="216" rx="15" fill="url(#cardPink)"/>
+    <rect x="2" y="2" width="156" height="216" rx="15" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+    <rect x="102" y="34" width="30" height="24" rx="5" fill="url(#chipSilver)"/>
+    <path d="M110 34v24M117 34v24M124 34v24M102 43h30M102 50h30" stroke="#8E8E95" stroke-width="1.1" opacity=".8"/>
+    <path d="M14 176 Q60 150 148 152" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  </symbol>
+  <symbol id="sym-card-lime" viewBox="0 0 160 210">
+    <rect x="2" y="2" width="156" height="206" rx="16" fill="url(#cardLime)"/>
+    <rect x="2" y="2" width="156" height="206" rx="16" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M22 168 C58 148 100 150 140 132" fill="none" stroke="#5E9A1E" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M22 178 C60 158 102 160 142 142" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </symbol>
+  <symbol id="sym-card-dark" viewBox="0 0 160 120">
+    <rect x="2" y="2" width="156" height="116" rx="14" fill="url(#cardDark)"/>
+    <ellipse cx="80" cy="60" rx="52" ry="34" fill="none" stroke="#D9A34A" stroke-opacity=".55" stroke-width="1.6"/>
+    <ellipse cx="80" cy="60" rx="38" ry="23" fill="none" stroke="#D9A34A" stroke-opacity=".4" stroke-width="1.3"/>
+    <g fill="#F5E3B0" opacity=".45"><circle cx="24" cy="24" r="1.5"/><circle cx="52" cy="16" r="1.2"/><circle cx="120" cy="20" r="1.4"/><circle cx="138" cy="44" r="1.2"/><circle cx="106" cy="98" r="1.3"/><circle cx="30" cy="92" r="1.2"/><circle cx="78" cy="106" r="1.1"/></g>
+  </symbol>
+
+  <!-- piggy banks -->
+  <symbol id="sym-piggy" viewBox="0 0 365 250">
+    <ellipse cx="182" cy="238" rx="160" ry="9" fill="#000" opacity=".55"/>
+    <!-- green piggy behind -->
+    <g>
+      <path d="M118 128 L128 96 L152 124 Z" fill="#16A61F"/>
+      <ellipse cx="90" cy="180" rx="80" ry="58" fill="url(#pgGreen)"/>
+      <rect x="52" y="214" width="25" height="30" rx="10" fill="#0F9A17"/>
+      <rect x="104" y="212" width="25" height="32" rx="10" fill="#0B8713"/>
+      <ellipse cx="26" cy="190" rx="26" ry="24" fill="#25C72D"/>
+      <ellipse cx="19" cy="190" rx="4.2" ry="7" fill="#0A7A10"/><ellipse cx="33" cy="190" rx="4.2" ry="7" fill="#0A7A10"/>
+      <ellipse cx="72" cy="140" rx="44" ry="16" fill="#fff" opacity=".16"/>
+      <g transform="rotate(-6 78 170)">
+        <rect x="32" y="154" width="38" height="27" rx="11" fill="url(#pgLens)" stroke="#FFD21F" stroke-width="5"/>
+        <rect x="77" y="150" width="38" height="27" rx="11" fill="url(#pgLens)" stroke="#FFD21F" stroke-width="5"/>
+        <path d="M70 165 H77" stroke="#FFD21F" stroke-width="5"/>
+        <path d="M115 157 L140 136" stroke="#FFD21F" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- black piggy front -->
+    <g>
+      <path d="M206 100 C214 66 234 54 248 52 C254 66 250 94 240 112 Z" fill="#28282B"/>
+      <path d="M164 112 C164 84 182 70 196 68 C202 82 202 100 196 116 Z" fill="#303034"/>
+      <ellipse cx="235" cy="166" rx="112" ry="82" fill="url(#pgBlack)"/>
+      <ellipse cx="130" cy="182" rx="31" ry="28" fill="#2C2C30"/>
+      <ellipse cx="123" cy="182" rx="5.2" ry="8.4" fill="#070708"/><ellipse cx="140" cy="182" rx="5.2" ry="8.4" fill="#070708"/>
+      <rect x="166" y="226" width="36" height="25" rx="11" fill="#101012"/>
+      <rect x="252" y="224" width="36" height="26" rx="11" fill="#0A0A0B"/>
+      <rect x="306" y="208" width="31" height="25" rx="11" fill="#0D0D0F"/>
+      <ellipse cx="238" cy="104" rx="68" ry="20" fill="#fff" opacity=".11" transform="rotate(-8 238 104)"/>
+      <!-- alien sticker -->
+      <g transform="rotate(-14 208 118)">
+        <ellipse cx="208" cy="118" rx="22" ry="27" fill="#7CE08A" stroke="#E9F7EA" stroke-width="2.5"/>
+        <ellipse cx="200" cy="112" rx="6" ry="9.5" fill="#0D1510" transform="rotate(-22 200 112)"/>
+        <ellipse cx="217" cy="114" rx="6" ry="9.5" fill="#0D1510" transform="rotate(22 217 114)"/>
+        <path d="M202 132 Q209 138 216 133" stroke="#0D1510" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- smiley sticker -->
+      <g transform="rotate(16 312 132)">
+        <circle cx="312" cy="132" r="24" fill="#F2CE2B" stroke="#FFF2B0" stroke-width="2.5"/>
+        <ellipse cx="304" cy="126" rx="3" ry="5" fill="#1B1608"/><ellipse cx="320" cy="126" rx="3" ry="5" fill="#1B1608"/>
+        <path d="M300 138 Q312 150 324 138" stroke="#1B1608" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- skateboard sticker -->
+      <g transform="rotate(-38 236 196)">
+        <rect x="196" y="182" width="82" height="27" rx="13.5" fill="#F2CE2B" stroke="#FFF4C2" stroke-width="2.5"/>
+        <rect x="208" y="179" width="10" height="33" rx="3.5" fill="#4A90D9"/><rect x="256" y="179" width="10" height="33" rx="3.5" fill="#4A90D9"/>
+        <path d="M224 197 q6 -15 14 -2 q5 -13 12 2 q5 -11 13 3" stroke="#E8552A" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- pixel heart -->
+      <g transform="translate(304 188) rotate(8) scale(2.1)" fill="#E8433A" stroke="#F7E9E7" stroke-width="1.1" stroke-linejoin="miter">
+        <path d="M1 3h2V2h2v1h2V2h2v1h1v3h-1v2h-1v2H7v1H5v-1H4V9H3V7H2V6H1z"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- auto reload canister -->
+  <symbol id="sym-canister" viewBox="0 0 200 260">
+    <ellipse cx="100" cy="252" rx="60" ry="6" fill="#000" opacity=".6"/>
+    <rect x="62" y="192" width="62" height="62" rx="15" fill="url(#canGreen)"/>
+    <path d="M84 228 L146 116" stroke="#10C81D" stroke-width="12" stroke-linecap="round"/>
+    <path d="M86 226 L146 118" stroke="#5BF065" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <circle cx="93" cy="226" r="15" fill="#1D1D20" stroke="#DFDFE3" stroke-width="3"/>
+    <circle cx="93" cy="226" r="5" fill="#9A9AA0"/>
+    <g transform="rotate(22 148 84)">
+      <rect x="118" y="30" width="60" height="108" rx="13" fill="url(#canSilver)"/>
+      <ellipse cx="148" cy="36" rx="30" ry="9" fill="#E9E9EC"/>
+      <ellipse cx="148" cy="36" rx="21" ry="5.5" fill="#A9A9B0"/>
+      <ellipse cx="148" cy="132" rx="30" ry="9" fill="#8E8E95"/>
+      <g stroke="#5E5E65" stroke-width="1.3" fill="none" opacity=".65">
+        <path d="M124 48 h48M124 54 h48"/>
+        <ellipse cx="147" cy="84" rx="15" ry="18"/>
+        <path d="M128 104 q20 8 40 0M126 112 q22 8 44 0M132 68 q6 -10 14 -12"/>
+      </g>
+      <rect x="117" y="80" width="62" height="15" fill="#12C41E"/>
+      <rect x="117" y="80" width="62" height="4" fill="#6BF073" opacity=".65"/>
+      <path d="M128 44 V124" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ ACTIVITY ============ -->
+<main id="screen-activity" class="screen">
+  <div class="wrap" id="act-normal">
+    <header class="topbar act-top">
+      <h1>Activity</h1>
       <div class="spacer"></div>
-      <button class="circle-btn" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:18px"></i></button>
+      <button class="circle-btn" id="act-search-btn"><i class="ic" data-icon="search" style="font-size:18px"></i></button>
       <button class="circle-btn avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
     </header>
 
-    <button class="pill-btn" data-toast="The card is a picture." style="margin-top:22px"><i class="ic" data-icon="creditcard.fill" data-fill style="font-size:13px"></i>Get your free card</button>
+    <div id="act-loading" class="act-spinner-wrap">
+      <svg class="dots-spinner" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="41" cy="23" r="2.3" opacity="1"/><circle cx="38.6" cy="32" r="2.3" opacity=".92"/><circle cx="32" cy="38.6" r="2.3" opacity=".84"/>
+        <circle cx="23" cy="41" r="2.3" opacity=".76"/><circle cx="14" cy="38.6" r="2.3" opacity=".68"/><circle cx="7.4" cy="32" r="2.3" opacity=".6"/>
+        <circle cx="5" cy="23" r="2.3" opacity=".5"/><circle cx="7.4" cy="14" r="2.3" opacity=".4"/><circle cx="14" cy="7.4" r="2.3" opacity=".3"/>
+        <circle cx="23" cy="5" r="2.3" opacity=".22"/><circle cx="32" cy="7.4" r="2.3" opacity=".14"/><circle cx="38.6" cy="14" r="2.3" opacity=".08"/>
+      </svg>
+    </div>
 
-    <div class="balance" style="margin-top:40px">
-      <div class="balance-head">
-        <span class="balance-label">Cash balance</span>
-        <i class="ic" data-icon="chevron.right" style="font-size:13px"></i>
-        <div class="spacer"></div>
-        <button data-toast="Hiding it does nothing."><i class="ic" data-icon="eye.slash" style="font-size:18px"></i></button>
+    <div id="act-content" class="hidden">
+      <svg class="fishbowl" viewBox="0 0 240 240" aria-hidden="true">
+        <defs><clipPath id="bowlClip"><circle cx="120" cy="132" r="102"/></clipPath></defs>
+        <circle cx="120" cy="132" r="102" fill="#fff"/>
+        <g clip-path="url(#bowlClip)">
+          <g fill="#59D64A" stroke="#050505" stroke-width="3.2" stroke-linejoin="round">
+            <rect x="82" y="138" width="34" height="22" rx="8"/>
+            <rect x="78" y="108" width="24" height="44" rx="12"/>
+            <rect x="120" y="112" width="36" height="22" rx="8"/>
+            <rect x="140" y="92" width="22" height="44" rx="11"/>
+            <rect x="104" y="74" width="32" height="112" rx="16"/>
+          </g>
+          <path d="M6 168c36 13 78 19 114 19 39 0 80-8 114-23v65H6z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M150 184c0-8 6-13 14-13 5-7 12-11 20-11 11 0 20 7 24 16 8 2 12 5 12 8z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M130 190c0-5 4-8 10-8 6 0 10 3 11 8 4 1 6 3 6 5h-33c0-2 3-4 6-5z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
+        </g>
+        <ellipse cx="120" cy="30" rx="49" ry="14" fill="#fff" stroke="#050505" stroke-width="3.2"/>
+        <ellipse cx="120" cy="30" rx="35" ry="8" fill="#fff" stroke="#050505" stroke-width="2.2"/>
+      </svg>
+      <div class="act-title">Nothing here!</div>
+      <div class="act-sub">Your future activity will be organized here.</div>
+      <button class="act-invite" data-toast="No invite. No $5. It's a joke.">Invite friends, get $5!</button>
+      <div style="height:calc(120px + env(safe-area-inset-bottom))"></div>
+    </div>
+  </div>
+
+  <div id="act-search" class="hidden">
+    <div class="search-head wrap">
+      <button class="circle-btn" id="search-close"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <div class="search-field">
+        <i class="ic" data-icon="search"></i>
+        <span id="search-ph" class="search-ph">Search</span><span id="search-txt" class="search-txt hidden"></span><span id="search-caret" class="caret hidden"></span>
       </div>
-      <div class="balance-amount" id="balance-amount">$1,406.00</div>
     </div>
-
-    <div class="action-row" style="margin-top:28px">
-      <button class="action-btn open-add-money">Add money</button>
-      <button class="action-btn dim" data-toast="Withdrawing nothing returns nothing.">Withdraw</button>
-    </div>
-
-    <button class="green-card" data-toast="Green status is imaginary." style="margin-top:22px">
-      <span class="green-chip"></span><span class="gc-title">Cash App Green</span><span class="spacer"></span><span class="gc-earn">Earn status</span>
-    </button>
-
-    <h2 class="h2" style="margin-top:34px">More for you</h2>
-
-    <button class="order-card" data-toast="Ordering a card does nothing." style="margin-top:14px">
-      <div class="oc-eyebrow">Cards &amp; Tags</div>
-      <div class="oc-title">Order a new card<br>or Tag</div>
-      <div class="oc-stack"><div class="oc-c1"></div><div class="oc-c2"></div></div>
-    </button>
-
-    <div class="products" style="margin-top:18px">
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48EA66"/><stop offset="1" stop-color="#00C93B"/></linearGradient></defs><rect x="14" y="4" width="22" height="40" rx="5" fill="url(#phGrad)"/><path d="M14 18c4 3 9-2 14 0s5 2 8 1v12c-5 2-8-2-13 0s-7 1-9 0z" fill="#B9F58A" opacity=".72"/><rect x="20" y="7" width="10" height="3.4" rx="1.7" fill="#0B2E16"/><circle cx="25" cy="39" r="1.5" fill="#0B2E16" opacity=".55"/></svg></span><div class="p-text"><div class="p-title">Cash App Mobile</div><div class="p-sub">Bring your number and get 1 month free</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(24 24 24)"><rect x="10" y="15" width="28" height="14" rx="2.5" fill="#B7E62F"/><circle cx="33" cy="22" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M15 19h11M15 22h11M15 25h7" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 24 24)"><rect x="9" y="16" width="28" height="14" rx="2.5" fill="#D2F441"/><circle cx="15" cy="23" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M21 20h10M21 23h10M21 26h6" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g></svg></span><div class="p-text"><div class="p-title">Stocks</div><div class="p-sub">Invest with $1</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 42 15v17.5L24 43 6 32.5V15z" fill="#1B1D1E" stroke="#A9AEB4" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 15l18 10 18-10M24 25v18" stroke="#A9AEB4" stroke-width="1.4" fill="none"/><g fill="#E9F2E4" stroke="#9AA39A" stroke-width=".8"><rect x="13" y="22" width="15" height="7" rx="1.4" transform="rotate(-10 20 25)"/><rect x="15" y="26" width="15" height="7" rx="1.4" transform="rotate(8 22 29)"/><rect x="18" y="19" width="14" height="7" rx="1.4" transform="rotate(22 25 22)"/></g><circle cx="27" cy="29" r="7.2" fill="#5FD44A"/><path d="M27 24.8v8.4M29.3 26.7c-.5-.8-1.4-1.2-2.4-1.2-1.2 0-2.2.7-2.2 1.7 0 1 .8 1.4 2.4 1.8 1.7.4 2.4.9 2.4 1.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.3-2.7-1.1" stroke="#0E3A12" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><div class="p-text"><div class="p-title">Pools</div><div class="p-sub">Collect money with anyone</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 43c4-9 10-18 19-29" stroke="#6FD05C" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23 31c-5 0-8-2-9-6 4-.5 8 1 9 6z" fill="#4FBF4A"/><path d="M29 22c4 0 7-2 8-5-4-.4-7 1-8 5z" fill="#4FBF4A"/><path d="M31 6c-5 0-9 3-9 7.5 0 4.5 4 8 9 8s9-4 9-8.5c0-4-4-7-9-7z" fill="#F7F7F2"/><path d="M31 9.5c-3 0-5.2 1.7-5.2 4.3 0 2.8 2.4 4.8 5.4 4.8 3 0 5.4-2 5.4-4.8 0-2.4-2-4.3-4.8-4.3-2.4 0-4 1.4-4 3.2 0 1.8 1.5 3 3.4 3 1.7 0 2.9-1 2.9-2.3 0-1.1-.8-1.9-2-1.9" fill="none" stroke="#B7B7AE" stroke-width="1.3" stroke-linecap="round"/></svg></span><div class="p-text"><div class="p-title">Savings</div><div class="p-sub">Up to 3.75% interest</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="22" height="30" rx="3.2" fill="#EEF23A" transform="rotate(-16 17 28)"/><path d="M10 22h10M10 26h7" stroke="#C7CA22" stroke-width="1.6" stroke-linecap="round"/><rect x="21" y="9" width="22" height="31" rx="3.2" fill="#F456B8" transform="rotate(12 32 24)"/><path d="M27 18c2-3 4 3 6 0s4 3 6 0M28 24c2-3 4 3 6 0s4 3 6 0" stroke="#FFD5F0" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><div class="p-text"><div class="p-title">Family</div><div class="p-sub">Custom cards for your kids</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="btcSilver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F5F5F7"/><stop offset=".55" stop-color="#C9C9CE"/><stop offset="1" stop-color="#8E8E93"/></radialGradient></defs><circle cx="24" cy="24" r="19" fill="url(#btcSilver)" stroke="#A4A4AA" stroke-width="1"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#E3E3E7" stroke-width="1" opacity=".7"/><path d="M19.5 14h6.3c2.4 0 4 1.3 4 3.3 0 1.8-1.2 2.9-3 3.2 2.4.3 3.8 1.6 3.8 3.7 0 2.4-1.8 3.8-4.7 3.8h-6.4zM22 11.5V14M26 11.5V14M22 28v2.5M26 28v2.5M19.5 18.8h6.8M19.5 22.4h8" stroke="#6A6A70" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></span><div class="p-text"><div class="p-title">Bitcoin</div><div class="p-sub">Buy, use, and earn</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9AA09A" stroke-width=".9"><rect x="5" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="30" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="32" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="11.8" y="19" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="25.2" y="19" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="8" width="11" height="12" rx="1.6" fill="#F7F9F5"/></g><g fill="#B9C1B7"><ellipse cx="10.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="24" cy="36" rx="2.3" ry="4.6"/><ellipse cx="37.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="17.3" cy="25" rx="2.3" ry="4.6"/><ellipse cx="30.7" cy="25" rx="2.3" ry="4.6"/><ellipse cx="24" cy="14" rx="2.3" ry="4.6"/></g><g fill="#6B726A"><circle cx="24" cy="14" r="1.6"/><circle cx="17.3" cy="25" r="1.6"/><circle cx="30.7" cy="25" r="1.6"/></g></svg></span><div class="p-text"><div class="p-title">Earnings</div><div class="p-sub">$0.00 this month</div></div><span class="start-pill">Start</span></button>
-      <button class="product" data-toast="Nothing to start."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="7" y="13" width="28" height="19" rx="2" fill="#F7F4E8" stroke="#C9C5B2" stroke-width="1"/><path d="M11 18h13M11 22h20M11 26h9" stroke="#8F8C7A" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(15 24 24)"><rect x="14" y="13" width="27" height="19" rx="2" fill="#E5E1D1" stroke="#B9B5A2" stroke-width="1"/><path d="M19 19h10M19 23h15M19 27h7" stroke="#7F7C6A" stroke-width="1.4" stroke-linecap="round"/><path d="M32 25.5l2 2 3.5-4" stroke="#4DBE49" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><div class="p-text"><div class="p-title">Taxes</div><div class="p-sub">Estimate refund</div></div><span class="start-pill">Start</span></button>
-    </div>
-
-    <div class="divider" style="margin-top:10px"></div>
-    <h2 class="h2" style="margin-top:26px">Add money</h2>
-
-    <div class="list">
-      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="depositcheck"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row open-secret-balance"><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing deposits."><i class="ic lr-ic" data-icon="directdeposit"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No transfer exists."><i class="ic lr-ic" data-icon="wire"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No crypto here."><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-    </div>
-
-    <div class="divider" style="margin-top:22px"></div>
-
-    <div class="legal-block" style="margin-top:22px">
-      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
-      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
-    </div>
-
-    <div style="height:calc(130px + env(safe-area-inset-bottom))"></div>
+    <div id="search-hint" class="search-hint">Try searching people, businesses, stocks, app features, or transactions</div>
+    <div id="search-empty" class="search-empty hidden"></div>
+    <div style="height:calc(330px + env(safe-area-inset-bottom))"></div>
   </div>
 </main>
 
-<!-- PAY -->
-<main id="screen-pay" class="screen pay hidden">
+<!-- ============ PAY ============ -->
+<main id="screen-pay" class="screen hidden">
   <div class="pay-wrap">
     <div class="pay-top">
       <button class="pay-circle" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
       <div class="spacer"></div>
-      <button class="pay-circle" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:20px"></i></button>
+      <button class="pay-circle" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:21px"></i></button>
       <button class="pay-circle avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
       <div class="pay-grab"></div>
     </div>
 
     <div class="pay-amount" id="pay-amount">$0</div>
-
     <div class="spacer"></div>
 
     <div class="keypad" id="keypad">
       <div class="krow"><button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button></div>
       <div class="krow"><button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button></div>
       <div class="krow"><button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button></div>
-      <div class="krow"><button class="key" data-key=".">.</button><button class="key" data-key="0">0</button><button class="key bs" data-key="&#9003;"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4.5 7 12l8 7.5" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="krow"><button class="key" data-key=".">.</button><button class="key" data-key="0">0</button><button class="key bs" data-key="&#9003;"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 5 8 12l7.5 7" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
 
     <div class="pay-actions">
-      <button data-toast="You can't get paid either.">Get paid</button>
-      <button data-toast="Payments are permanently disabled.">Pay</button>
+      <button id="btn-getpaid">Get paid</button>
+      <button id="btn-pay">Pay</button>
     </div>
-
     <div class="pay-clear"></div>
   </div>
 </main>
-
-<!-- ACTIVITY -->
-<main id="screen-activity" class="screen hidden">
-  <div class="wrap">
+<!-- ============ MONEY ============ -->
+<main id="screen-money" class="screen hidden">
+  <div class="wrap money-head">
     <header class="topbar">
-      <h1>Activity</h1>
+      <h1>Money</h1>
       <div class="spacer"></div>
       <button class="circle-btn" data-toast="No search. It's a joke."><i class="ic" data-icon="search" style="font-size:18px"></i></button>
       <button class="circle-btn avatar open-profile"><i class="ic" data-icon="person.fill" data-fill style="font-size:20px"></i></button>
     </header>
+  </div>
 
-    <svg class="fishbowl" viewBox="0 0 240 240" aria-hidden="true">
-      <defs><clipPath id="bowlClip"><circle cx="120" cy="132" r="102"/></clipPath></defs>
-      <circle cx="120" cy="132" r="102" fill="#fff"/>
-      <g clip-path="url(#bowlClip)">
-        <g fill="#59D64A" stroke="#050505" stroke-width="3.2" stroke-linejoin="round">
-          <rect x="82" y="138" width="34" height="22" rx="8"/>
-          <rect x="78" y="108" width="24" height="44" rx="12"/>
-          <rect x="120" y="112" width="36" height="22" rx="8"/>
-          <rect x="140" y="92" width="22" height="44" rx="11"/>
-          <rect x="104" y="74" width="32" height="112" rx="16"/>
-        </g>
-        <path d="M6 168c36 13 78 19 114 19 39 0 80-8 114-23v65H6z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M150 184c0-8 6-13 14-13 5-7 12-11 20-11 11 0 20 7 24 16 8 2 12 5 12 8z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M130 190c0-5 4-8 10-8 6 0 10 3 11 8 4 1 6 3 6 5h-33c0-2 3-4 6-5z" fill="#fff" stroke="#050505" stroke-width="3.2" stroke-linejoin="round"/>
-      </g>
-      <ellipse cx="120" cy="30" rx="49" ry="14" fill="#fff" stroke="#050505" stroke-width="3.2"/>
-      <ellipse cx="120" cy="30" rx="35" ry="8" fill="#fff" stroke="#050505" stroke-width="2.2"/>
-    </svg>
+  <!-- skeleton -->
+  <div id="money-skel" class="mskel">
+    <div class="mskel-ph mskel-pill"></div>
+    <div class="mskel-ph mskel-big"></div>
+    <div class="mskel-btnrow"><div class="mskel-ph"></div><div class="mskel-ph"></div></div>
+    <div class="mskel-ph mskel-wide"></div>
+    <div class="mskel-ph mskel-tall"></div>
+  </div>
 
-    <div class="act-title">Nothing here!</div>
-    <div class="act-sub">Your future activity will be organized here.</div>
-    <button class="act-invite" data-toast="No invite. No $5.">Invite friends, get $5!</button>
+  <!-- loaded -->
+  <div id="money-loaded" class="hidden">
+    <div class="wrap">
+      <div class="m-banner" id="m-banner">
+        <svg class="b-lines" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#E9B055" stroke-opacity=".5" stroke-width="1.1" vector-effect="non-scaling-stroke">
+            <rect x="-34" y="-30" width="146" height="150" rx="30"/><rect x="-18" y="-13" width="116" height="118" rx="24"/><rect x="-2" y="4" width="86" height="86" rx="18"/>
+            <rect x="368" y="-30" width="146" height="150" rx="30"/><rect x="338" y="-13" width="116" height="118" rx="24"/><rect x="306" y="4" width="86" height="86" rx="18"/>
+          </g>
+        </svg>
+        <div class="b-specks"></div>
+        <svg class="b-chip" viewBox="0 0 54 42" aria-hidden="true">
+          <rect x="1" y="1" width="52" height="40" rx="8" fill="url(#chipSilver)" stroke="#707077" stroke-width="1"/>
+          <path d="M1 14h52M1 28h52M18 1v40M36 1v40" stroke="#7C7C84" stroke-width="1.2" fill="none"/>
+          <path d="M18 14q9 7 0 14M36 14q-9 7 0 14" stroke="#6E6E76" stroke-width="1.3" fill="none"/>
+        </svg>
+        <button class="b-pill" id="banner-btn"><i class="ic" data-icon="creditcard.fill" data-fill style="font-size:16px"></i>Get your free card</button>
+      </div>
+      <div class="b-curve"></div>
 
-    <div style="height:calc(130px + env(safe-area-inset-bottom))"></div>
+      <div class="balance">
+        <div class="balance-head">
+          <span class="balance-label">Cash balance</span>
+          <i class="ic" data-icon="chevron.right" style="font-size:13px"></i>
+          <button class="eye-btn" id="eye-btn" aria-label="Hide or show balance"><i class="ic" data-icon="eye.slash" style="font-size:21px"></i><i class="ic hidden" data-icon="eye" style="font-size:21px"></i></button>
+        </div>
+        <div class="balance-amount" id="balance-amount" data-balance>$0.00</div>
+        <div class="balance-dots hidden" id="balance-dots"><span></span><span></span><span></span><span></span></div>
+        <button class="balance-hp" id="balance-hp" aria-label="Cash balance"></button>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn" id="btn-addmoney">Add money</button>
+        <button class="action-btn dim" data-toast="Nothing to withdraw. No money exists.">Withdraw</button>
+      </div>
+
+      <button class="green-card" data-toast="Green status is purely decorative.">
+        <span class="green-chip"></span><span class="gc-title">Cash App Green</span><span class="spacer"></span><span class="gc-earn">Earn status</span>
+      </button>
+
+      <h2 class="h-sec more-head">More for you</h2>
+
+      <button class="order-card" id="order-card-btn">
+        <div class="oc-eyebrow">Cards &amp; Tags</div>
+        <div class="oc-title">Order a new card<br>or Tag</div>
+        <div class="oc-art">
+          <svg class="oc-heart" viewBox="0 0 120 110"><use href="#sym-heart"/></svg>
+          <svg class="oc-wand" viewBox="0 0 120 210"><use href="#sym-wand"/></svg>
+          <svg class="oc-key" viewBox="0 0 110 220"><use href="#sym-key"/></svg>
+          <svg class="oc-tag" viewBox="0 0 120 130"><use href="#sym-tag"/></svg>
+        </div>
+      </button>
+
+      <div class="products">
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48EA66"/><stop offset="1" stop-color="#00C93B"/></linearGradient></defs><rect x="14" y="4" width="22" height="40" rx="5" fill="url(#phGrad)"/><path d="M14 18c4 3 9-2 14 0s5 2 8 1v12c-5 2-8-2-13 0s-7 1-9 0z" fill="#B9F58A" opacity=".72"/><rect x="20" y="7" width="10" height="3.4" rx="1.7" fill="#0B2E16"/><circle cx="25" cy="39" r="1.5" fill="#0B2E16" opacity=".55"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Cash App Mobile</span><span class="p-sub" style="display:block">Bring your number and get 1 month free</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(24 24 24)"><rect x="10" y="15" width="28" height="14" rx="2.5" fill="#B7E62F"/><circle cx="33" cy="22" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M15 19h11M15 22h11M15 25h7" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 24 24)"><rect x="9" y="16" width="28" height="14" rx="2.5" fill="#D2F441"/><circle cx="15" cy="23" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M21 20h10M21 23h10M21 26h6" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Stocks</span><span class="p-sub" style="display:block">Invest with $1</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 42 15v17.5L24 43 6 32.5V15z" fill="#1B1D1E" stroke="#A9AEB4" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 15l18 10 18-10M24 25v18" stroke="#A9AEB4" stroke-width="1.4" fill="none"/><g fill="#E9F2E4" stroke="#9AA39A" stroke-width=".8"><rect x="13" y="22" width="15" height="7" rx="1.4" transform="rotate(-10 20 25)"/><rect x="15" y="26" width="15" height="7" rx="1.4" transform="rotate(8 22 29)"/><rect x="18" y="19" width="14" height="7" rx="1.4" transform="rotate(22 25 22)"/></g><circle cx="27" cy="29" r="7.2" fill="#5FD44A"/><path d="M27 24.8v8.4M29.3 26.7c-.5-.8-1.4-1.2-2.4-1.2-1.2 0-2.2.7-2.2 1.7 0 1 .8 1.4 2.4 1.8 1.7.4 2.4.9 2.4 1.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.3-2.7-1.1" stroke="#0E3A12" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Pools</span><span class="p-sub" style="display:block">Collect money with anyone</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 43c4-9 10-18 19-29" stroke="#6FD05C" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23 31c-5 0-8-2-9-6 4-.5 8 1 9 6z" fill="#4FBF4A"/><path d="M29 22c4 0 7-2 8-5-4-.4-7 1-8 5z" fill="#4FBF4A"/><path d="M31 6c-5 0-9 3-9 7.5 0 4.5 4 8 9 8s9-4 9-8.5c0-4-4-7-9-7z" fill="#F7F7F2"/><path d="M31 9.5c-3 0-5.2 1.7-5.2 4.3 0 2.8 2.4 4.8 5.4 4.8 3 0 5.4-2 5.4-4.8 0-2.4-2-4.3-4.8-4.3-2.4 0-4 1.4-4 3.2 0 1.8 1.5 3 3.4 3 1.7 0 2.9-1 2.9-2.3 0-1.1-.8-1.9-2-1.9" fill="none" stroke="#B7B7AE" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Savings</span><span class="p-sub" style="display:block">Up to 3.75% interest</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-open="family"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="22" height="30" rx="3.2" fill="#EEF23A" transform="rotate(-16 17 28)"/><path d="M10 22h10M10 26h7" stroke="#C7CA22" stroke-width="1.6" stroke-linecap="round"/><rect x="21" y="9" width="22" height="31" rx="3.2" fill="#F456B8" transform="rotate(12 32 24)"/><path d="M27 18c2-3 4 3 6 0s4 3 6 0M28 24c2-3 4 3 6 0s4 3 6 0" stroke="#FFD5F0" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Family</span><span class="p-sub" style="display:block">Custom cards for your kids</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="btcSilver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F5F5F7"/><stop offset=".55" stop-color="#C9C9CE"/><stop offset="1" stop-color="#8E8E93"/></radialGradient></defs><circle cx="24" cy="24" r="19" fill="url(#btcSilver)" stroke="#A4A4AA" stroke-width="1"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#E3E3E7" stroke-width="1" opacity=".7"/><path d="M19.5 14h6.3c2.4 0 4 1.3 4 3.3 0 1.8-1.2 2.9-3 3.2 2.4.3 3.8 1.6 3.8 3.7 0 2.4-1.8 3.8-4.7 3.8h-6.4zM22 11.5V14M26 11.5V14M22 28v2.5M26 28v2.5M19.5 18.8h6.8M19.5 22.4h8" stroke="#6A6A70" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Bitcoin</span><span class="p-sub" style="display:block">Buy, use, and earn</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9AA09A" stroke-width=".9"><rect x="5" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="30" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="32" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="11.8" y="19" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="25.2" y="19" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="8" width="11" height="12" rx="1.6" fill="#F7F9F5"/></g><g fill="#B9C1B7"><ellipse cx="10.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="24" cy="36" rx="2.3" ry="4.6"/><ellipse cx="37.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="17.3" cy="25" rx="2.3" ry="4.6"/><ellipse cx="30.7" cy="25" rx="2.3" ry="4.6"/><ellipse cx="24" cy="14" rx="2.3" ry="4.6"/></g><g fill="#6B726A"><circle cx="24" cy="14" r="1.6"/><circle cx="17.3" cy="25" r="1.6"/><circle cx="30.7" cy="25" r="1.6"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Earnings</span><span class="p-sub" style="display:block">$0.00 this month</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+        <div class="product">
+          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="7" y="13" width="28" height="19" rx="2" fill="#F7F4E8" stroke="#C9C5B2" stroke-width="1"/><path d="M11 18h13M11 22h20M11 26h9" stroke="#8F8C7A" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(15 24 24)"><rect x="14" y="13" width="27" height="19" rx="2" fill="#E5E1D1" stroke="#B9B5A2" stroke-width="1"/><path d="M19 19h10M19 23h15M19 27h7" stroke="#7F7C6A" stroke-width="1.4" stroke-linecap="round"/><path d="M32 25.5l2 2 3.5-4" stroke="#4DBE49" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Taxes</span><span class="p-sub" style="display:block">Estimate refund</span></span></button>
+          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-top:14px"></div>
+      <h2 class="h-sec" style="margin-top:24px">Add money</h2>
+
+      <div class="mlist">
+        <button class="mrow" data-open="verify" data-load="1"><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow" data-open="verify" data-load="1"><i class="ic lr-ic" data-icon="depositcheck"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow autoreload-secret" data-open="autoreload" data-load="1"><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow" data-open="banking" data-load="1"><i class="ic lr-ic" data-icon="directdeposit"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow" data-open="transfers"><i class="ic lr-ic" data-icon="wire"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow" data-open="verify" data-load="1"><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      </div>
+
+      <div class="legal-block" style="margin-top:24px;padding-bottom:6px">
+        <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+        <p class="legal">Brokerage services by Cash App Investing LLC, member FINRA/SIPC, a subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. Banking services provided by Cash App's bank partner(s). <span class="underline">Disclosures</span></p>
+      </div>
+      <div class="more-pad"></div>
+    </div>
   </div>
 </main>
-
-<!-- BOTTOM BAR -->
+<!-- ============ BOTTOM BAR ============ -->
 <nav id="bottombar">
-  <button data-tab="money" class="sel"><span class="tb-icon"><i class="ic" data-icon="house"></i></span></button>
+  <button data-tab="money"><span class="tb-icon"><i class="ic" data-icon="house"></i></span></button>
   <button data-tab="pay"><span class="tb-icon"><i class="ic" data-icon="dollarsign"></i></span></button>
-  <button data-tab="activity"><span class="tb-icon"><i class="ic" data-icon="clock"></i></span></button>
+  <button data-tab="activity" class="sel"><span class="tb-icon"><i class="ic" data-icon="clock"></i></span></button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- PROFILE -->
-<section id="profile" class="overlay hidden">
-  <div class="wrap">
-    <div class="ov-top">
-      <button class="circle-btn darker" id="close-profile"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
-      <div class="spacer"></div>
-      <button class="circle-btn" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
-      <button class="circle-btn" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+<!-- ============ CASH BALANCE DETAIL ============ -->
+<section id="cashbal" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="ov-top rel">
+      <button class="circle-btn light" data-back><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button>
+      <span class="ov-title">Cash balance</span>
     </div>
-
-    <div class="profile-avatar" data-toast="Changing the photo does nothing.">
-      <div class="pa-circle">D</div>
-      <div class="pa-cam"><i class="ic" data-icon="camera.fill" data-fill></i></div>
+    <div class="cb-amount" id="cb-amount" data-balance>$0.00</div>
+    <button class="cb-row" data-toast="No account or routing number exists.">
+      <span class="cb-label">Account &amp; routing</span>
+      <span class="cb-right">Set up <i class="ic" data-icon="chevron.right"></i></span>
+    </button>
+    <div class="cb-div"></div>
+    <h2 class="cb-h">Add money to your balance</h2>
+    <div class="dlist">
+      <button class="drow" data-open="addflow"><span class="dr-ic"><i class="ic" data-icon="bank"></i></span><span class="dr-text"><span class="dr-title">Add instantly</span><span class="dr-sub">Transfer from linked bank</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="banking" data-load="1"><span class="dr-ic"><i class="ic" data-icon="directdeposit"></i></span><span class="dr-text"><span class="dr-title">Direct deposit</span><span class="dr-sub">Get paid up to 2 days faster</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="transfers"><span class="dr-ic"><i class="ic" data-icon="wire"></i></span><span class="dr-text"><span class="dr-title">Get bank or wire transfer</span><span class="dr-sub">Send from another account</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="banknote"></i></span><span class="dr-text"><span class="dr-title">Deposit paper money</span><span class="dr-sub">Find a nearby retailer</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="depositcheck"></i></span><span class="dr-text"><span class="dr-title">Deposit check</span><span class="dr-sub">Scan with your phone</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow autoreload-secret" data-open="autoreload" data-load="1"><span class="dr-ic"><i class="ic" data-icon="reload"></i></span><span class="dr-text"><span class="dr-title">Auto reload</span><span class="dr-sub">Add money automatically</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="usdc"></i></span><span class="dr-text"><span class="dr-title">Deposit USDC</span><span class="dr-sub">Add stablecoins, fast and free</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
     </div>
-
-    <div class="profile-name">Dakota Nave</div>
-
-    <div class="profile-handles">
-      <button class="chip-btn" data-toast="The cashtag is cosmetic.">$DakotaNave4 <i class="ic" data-icon="chevron.down"></i></button>
-      <button class="chip-btn" data-toast="Editing does nothing.">Edit profile</button>
+    <div class="cb-div"></div>
+    <h2 class="cb-h">Withdraw from your balance</h2>
+    <div class="dlist">
+      <button class="drow" data-toast="Transfer to linked bank? There are no banks and no money."><span class="dr-ic"><i class="ic" data-icon="bank"></i></span><span class="dr-text"><span class="dr-title">Withdraw</span><span class="dr-sub">Transfer to linked bank</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
     </div>
-
-    <div class="big-rows">
-      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="lock.fill" data-fill style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Verify your identity</span><span class="br-sub" style="display:block">Help prevent fraud</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="camera.fill" data-fill style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Add a profile photo</span><span class="br-sub" style="display:block">Help people find you</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="shield" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Account safety</span><span class="br-sub" style="display:block">Tools and tips to stay in control</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="cashbills" style="font-size:23px"></i></span><span class="br-text"><span class="br-title">Invite friends</span><span class="br-sub" style="display:block">Get $5</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    <div class="legal-block cb-legal">
+      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA/SIPC, a subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
     </div>
-
-    <div class="divider" style="margin-top:26px"></div>
-    <h2 class="h2" style="margin-top:26px">Account &amp; settings</h2>
-
-    <div class="list" style="margin-top:10px">
-      <button class="list-row open-settings"><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row open-settings"><i class="ic lr-ic" data-icon="house"></i><span class="lr-title">Linked banks</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-    </div>
-
-    <div style="height:calc(60px + env(safe-area-inset-bottom))"></div>
+    <div class="cb-end"></div>
   </div>
 </section>
 
-<!-- SETTINGS -->
-<section id="settings" class="overlay hidden">
-  <div class="wrap">
-    <div class="ov-top">
-      <button class="circle-btn darker" id="close-settings"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
-      <div class="spacer"></div>
-      <button class="circle-btn" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
-      <button class="circle-btn" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+<!-- ============ ADD MONEY FULL FLOW ============ -->
+<section id="addflow" class="push hidden">
+  <div class="flow-scroll" style="display:flex;flex-direction:column">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="af-head">
+      <div class="af-title">Add money</div>
+      <div class="af-sub">Cash balance <span data-balance>$0.00</span></div>
     </div>
-
-    <h1 class="settings-title">Account &amp; settings</h1>
-
-    <div class="list" style="margin-top:12px">
-      <button class="list-row" data-toast="Nothing stored."><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No banks linked."><i class="ic lr-ic" data-icon="house"></i><span class="lr-title">Linked banks</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing to secure."><i class="ic lr-ic" data-icon="shield"></i><span class="lr-title">Security</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing tracked."><i class="ic lr-ic" data-icon="eye.slash"></i><span class="lr-title">Privacy</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No favorites."><i class="ic lr-ic" data-icon="star"></i><span class="lr-title">Favorites</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No family."><i class="ic lr-ic" data-icon="person.2"></i><span class="lr-title">Families</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No promos."><i class="ic lr-ic" data-icon="sparkles"></i><span class="lr-title">Promos &amp; invites</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing to shop."><i class="ic lr-ic" data-icon="shippingbox"></i><span class="lr-title">Shopping</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No limits. No money."><i class="ic lr-ic" data-icon="triangle"></i><span class="lr-title">Limits</span><span class="spacer"></span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No passkeys."><i class="ic lr-ic" data-icon="key"></i><span class="lr-title">Passkeys</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="This phone only."><i class="ic lr-ic" data-icon="display"></i><span class="lr-title">Your devices</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No notifications."><i class="ic lr-ic" data-icon="bell"></i><span class="lr-title">Notifications</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="One theme. Black."><i class="ic lr-ic" data-icon="paintpalette"></i><span class="lr-title">Themes</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No documents."><i class="ic lr-ic" data-icon="doc.text"></i><span class="lr-title">Documents &amp; statements</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No support. It's a joke."><i class="ic lr-ic" data-icon="questionmark"></i><span class="lr-title">Support</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+    <div class="af-amount" id="af-amount">$20</div>
+    <div class="af-btns">
+      <button class="af-btn dark" id="af-apple"><svg viewBox="0 0 19 22" fill="currentColor" aria-hidden="true"><path d="M15.9 11.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-1.9-1.6-.1-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.4 4.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.2-.6 3-1.5z"/></svg>Add money with Apple Pay</button>
+      <button class="af-btn white" id="af-debit">Add money from debit card</button>
     </div>
-
-    <div class="divider" style="margin-top:18px"></div>
-
-    <div class="settings-buttons">
-      <button class="wide-btn" data-toast="Nothing to create.">Create a business account</button>
-      <button class="wide-btn" data-toast="Nothing to create.">Create a personal account</button>
-      <button class="wide-btn" data-toast="Nothing to create.">Create a kid or teen account</button>
-      <button class="wide-btn signout" data-toast="Staying signed in forever.">Sign out</button>
+    <div style="flex:1;min-height:16px"></div>
+    <div class="af-kpad" id="af-kpad">
+      <button class="af-key" data-af="1"><b>1</b><span></span></button>
+      <button class="af-key" data-af="2"><b>2</b><span>ABC</span></button>
+      <button class="af-key" data-af="3"><b>3</b><span>DEF</span></button>
+      <button class="af-key" data-af="4"><b>4</b><span>GHI</span></button>
+      <button class="af-key" data-af="5"><b>5</b><span>JKL</span></button>
+      <button class="af-key" data-af="6"><b>6</b><span>MNO</span></button>
+      <button class="af-key" data-af="7"><b>7</b><span>PQRS</span></button>
+      <button class="af-key" data-af="8"><b>8</b><span>TUV</span></button>
+      <button class="af-key" data-af="9"><b>9</b><span>WXYZ</span></button>
+      <button class="af-key" data-af="."><b>.</b><span></span></button>
+      <button class="af-key" data-af="0"><b>0</b><span>+</span></button>
+      <button class="af-key" data-af="bs"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 5 8 12l7.5 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="af-bottom-pad"></div>
+  </div>
+</section>
 
-    <div class="legal-block legal-center" style="margin-top:30px">
-      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
-      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
-    </div>
-
-    <div class="settings-links">Cash App's <span class="underline">Privacy Notice</span>, <span class="underline">Terms of Service</span> and <span class="underline">Open Source Software</span></div>
-
-    <div class="socials" data-toast="No socials. It's a joke.">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="23" height="23" rx="7" stroke="#fff" stroke-width="2"/>
-        <circle cx="13" cy="13" r="5.5" stroke="#fff" stroke-width="2"/>
-        <circle cx="19" cy="7" r="1.8" fill="#fff"/>
+<!-- ============ START BANKING NOW ============ -->
+<section id="banking" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="bk-hero">
+      <svg class="bk-eye" viewBox="0 0 120 100" aria-hidden="true">
+        <circle cx="10" cy="14" r="2" fill="#fff"/><circle cx="110" cy="12" r="2" fill="#fff"/><circle cx="20" cy="92" r="2" fill="#fff"/><circle cx="102" cy="90" r="2" fill="#fff"/>
+        <path d="M62 8 L115 84 L9 78 Z" fill="#fff" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="64" cy="59" rx="25" ry="14" fill="none" stroke="#0A0A0A" stroke-width="6"/>
+        <circle cx="67" cy="59" r="8.5" fill="#0A0A0A"/>
       </svg>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 4l16 16M20 4 4 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <svg class="bk-card" viewBox="0 0 330 170" aria-hidden="true">
+        <path d="M4 60 C10 44 40 50 56 42 C82 28 132 36 166 34 C200 30 240 16 278 18 C308 20 326 30 326 42 C326 54 302 58 278 60 C302 64 318 72 312 86 C304 98 272 90 246 92 C260 100 284 108 280 118 C276 130 240 122 214 118 C180 112 140 104 104 108 C72 112 46 126 26 120 C8 114 2 96 14 84 C26 74 48 78 62 74 C40 70 14 74 6 66 Z" fill="#00E832"/>
+        <g stroke="#0A0A0A" stroke-width="3.4" stroke-linejoin="round">
+          <rect x="94" y="54" width="15" height="80" fill="#fff" transform="rotate(-4 101 94)"/>
+          <rect x="116" y="52" width="17" height="82" fill="#fff" transform="rotate(-4 124 94)"/>
+          <rect x="139" y="52" width="12" height="82" fill="#fff" transform="rotate(-4 145 94)"/>
+          <rect x="158" y="50" width="15" height="84" fill="#fff" transform="rotate(-4 165 94)"/>
+          <rect x="180" y="48" width="16" height="86" fill="#fff" transform="rotate(-4 188 94)"/>
+          <rect x="203" y="48" width="12" height="86" fill="#fff" transform="rotate(-4 209 94)"/>
+          <rect x="72" y="136" width="180" height="11" rx="3" fill="#fff"/>
+          <rect x="84" y="148" width="156" height="11" rx="3" fill="#fff"/>
+        </g>
       </svg>
     </div>
+    <h1 class="bk-title">Start<br>Banking Now</h1>
+    <p class="bk-sub">To access Cash App's banking features, you'll need to get your free Cash App Card.</p>
+    <div class="bk-feats">
+      <div class="bk-feat"><i class="ic" data-icon="arrow.down.to.line"></i><div><div class="bk-ft">Direct Deposit</div><div class="bk-fb">Get paychecks and other payments up to two days early</div></div></div>
+      <div class="bk-feat"><i class="ic" data-icon="creditcard"></i><div><div class="bk-ft">Cash App Card</div><div class="bk-fb">Spend your balance anywhere, save with offers, and withdraw money from ATMs</div></div></div>
+      <div class="bk-feat"><i class="ic" data-icon="shield"></i><div><div class="bk-ft">FDIC insurance*</div><div class="bk-fb">Your balance is eligible for coverage</div></div></div>
+    </div>
+    <p class="bk-note">*With a Cash App Card, your balance is eligible for FDIC insurance up to $250,000 through Cash App's bank partner(s).</p>
+    <div class="bk-pad"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="bk-cta">Get your free card</button></div>
+</section>
 
-    <div class="version">Version 5.82.0 (5820160)</div>
-
-    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+<!-- ============ TRANSFERS ============ -->
+<section id="transfers" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top rel">
+      <button class="circle-btn light" data-back><i class="ic" data-icon="chevron.left" style="font-size:18px"></i></button>
+      <span class="ov-title">Transfers</span>
+    </div>
+    <div class="tr-seg" id="tr-seg">
+      <button class="on" data-tr="bank">Bank transfer</button>
+      <button data-tr="wire">Wire transfer</button>
+    </div>
+    <div class="tr-body">
+      <h2 class="tr-h" id="tr-h">Bank transfer</h2>
+      <p class="tr-p" id="tr-p1">Received in 2-3 business days.</p>
+      <p class="tr-p tr-g" id="tr-p2">Order your Cash App Card to get your bank transfer details.</p>
+      <button class="cta-pill tr-btn" id="tr-cta">Order Cash App Card</button>
+    </div>
+    <div class="bk-pad"></div>
   </div>
 </section>
 
-<!-- ADD MONEY -->
-<section id="addmoney" class="overlay hidden">
-  <div class="wrap">
-    <h1 class="am-title" id="close-addmoney">Add money</h1>
-
-    <div class="list" style="margin-top:20px">
-      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="banknote"></i><span class="lr-title">Deposit paper money</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No deposit happens."><i class="ic lr-ic" data-icon="depositcheck"></i><span class="lr-title">Deposit check</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row open-secret-balance"><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="Nothing deposits."><i class="ic lr-ic" data-icon="directdeposit"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No transfer exists."><i class="ic lr-ic" data-icon="wire"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      <button class="list-row" data-toast="No crypto here."><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-    </div>
-
-    <div class="divider" style="margin-top:14px"></div>
-
-    <div class="legal-block" style="margin-top:26px">
-      <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
-      <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA, subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
-    </div>
-
-    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+<!-- ============ VERIFY IDENTITY ============ -->
+<section id="verify" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="vf-circle"><i class="ic" data-icon="shield" style="font-size:25px"></i></div>
+    <h1 class="vf-h">You need to verify your identity to continue</h1>
+    <p class="vf-p">We need to make sure you're really you. It should only take a few minutes and helps keep Cash App and your account safe.</p>
+    <p class="vf-p">All personal information you provide is encrypted for your protection.</p>
+    <p class="vf-legal">AUTHORIZATION FOR SOCIAL SECURITY ADMINISTRATION AND INTERNAL REVENUE SERVICE PURPOSES: I authorize the Social Security Administration (SSA) to release my personal information (as described below) to Cash App's identity verification partner and its affiliates, and to verify my identity. I understand that this authorization is voluntary and that I may revoke it at any time by written notice to the SSA. I authorize the SSA to verify my identity to the above-named company, and I understand that the SSA may charge a fee for this service. I understand that I am not required to sign this authorization, and that my ability to receive services will not be affected if I do not sign it.</p>
+    <p class="vf-legal">By selecting Continue, you agree to the <span class="underline">Terms of Service</span> and consent to the <span class="underline">Privacy Policy</span>, and you agree to receive communications from Cash App. This is a joke. No identity is verified, no account is opened, and no money exists.</p>
+    <div class="vf-pad"></div>
   </div>
+  <div class="flow-cta"><button class="cta-pill" id="vf-continue">Continue</button></div>
 </section>
-
-<!-- SECRET BALANCE -->
-<section id="secret-balance" class="overlay hidden">
-  <div class="wrap">
-    <div class="ov-top">
-      <button class="circle-btn darker" id="close-secret-balance"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
-      <div class="spacer"></div>
-    </div>
-    <h1 class="am-title">Secret balance</h1>
-    <p class="secret-sub">Type any Cash balance. It saves and shows up every time you open the app.</p>
-    <form id="secret-balance-form" autocomplete="off">
-      <label class="secret-label" for="secret-balance-input">Cash balance</label>
-      <div class="secret-field"><span>$</span><input id="secret-balance-input" type="text" inputmode="decimal" placeholder="1,406.00" maxlength="16" aria-label="Cash balance"></div>
-      <div class="secret-actions">
-        <button type="submit" class="wide-btn secret-save">Save balance</button>
-        <button type="button" class="wide-btn" id="secret-balance-reset">Reset to $1,406.00</button>
+<!-- ============ AUTO RELOAD PROMO ============ -->
+<section id="autoreload" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="ar-hero"><svg viewBox="0 0 200 260" aria-hidden="true"><use href="#sym-canister"/></svg></div>
+    <div class="ar-inner">
+      <h1 class="ar-title">Auto reload your<br>Cash balance</h1>
+      <p class="ar-p">Get money automatically added to your balance so it's there whenever you need it.</p>
+      <div class="ar-rows">
+        <div class="ar-row"><i class="ic" data-icon="reload"></i><div><div class="ar-rt">Funded by your default payment method</div><div class="ar-rb">We'll use your debit card to automatically add money according to your settings</div></div></div>
+        <div class="ar-row"><i class="ic" data-icon="pencil"></i><div><div class="ar-rt">Update your settings any time</div><div class="ar-rb">You can always change the amount you add or turn it off anytime.</div></div></div>
       </div>
-    </form>
-    <div style="height:calc(40px + env(safe-area-inset-bottom))"></div>
+    </div>
+    <div class="flow-pad-b"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="ar-start">Get started</button></div>
+</section>
+
+<!-- ============ AUTO RELOAD SETTINGS ============ -->
+<section id="autoreloadset" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="ov-top rel">
+      <button class="circle-btn light" data-back><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button>
+      <div class="spacer"></div>
+      <button class="circle-btn light" data-toast="No help exists. It's a joke."><i class="ic" data-icon="questionmark" style="font-size:21px"></i></button>
+    </div>
+    <h1 class="ars-title">Auto reload</h1>
+    <p class="ars-sub">Automatically add money to your Cash balance from your default payment method.</p>
+    <div class="ars-list">
+      <button class="ars-row" data-toast="No auto reload. No money exists.">
+        <i class="ic" data-icon="gauge"></i>
+        <span class="ars-rtext"><span class="ars-rt">Balance-based</span><span class="ars-rb">Add money when your balance falls below an amount you set</span></span>
+        <span class="ars-set">Set up <i class="ic" data-icon="chevron.right"></i></span>
+      </button>
+      <button class="ars-row" data-toast="No schedule. No money exists.">
+        <i class="ic" data-icon="calendar"></i>
+        <span class="ars-rtext"><span class="ars-rt">Scheduled</span><span class="ars-rb">Add money daily, weekly, or monthly</span></span>
+        <span class="ars-set">Set up <i class="ic" data-icon="chevron.right"></i></span>
+      </button>
+    </div>
+    <div class="more-pad"></div>
   </div>
 </section>
 
+<!-- ============ CARDS & TAGS LISTING ============ -->
+<section id="cards" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div style="padding:0 16px">
+      <button class="cards-hero" id="cards-hero-btn">
+        <div class="ch-eyebrow">Cards &amp; Tags</div>
+        <div class="ch-title">Order a new card<br>or Tag</div>
+        <div class="ch-art">
+          <svg class="ch-heart" viewBox="0 0 120 110"><use href="#sym-heart"/></svg>
+          <svg class="ch-teal" viewBox="0 0 180 240"><use href="#sym-card-teal"/></svg>
+          <svg class="ch-pink" viewBox="0 0 160 220"><use href="#sym-card-pink"/></svg>
+          <svg class="ch-wand" viewBox="0 0 120 210"><use href="#sym-wand"/></svg>
+          <svg class="ch-lime" viewBox="0 0 160 210"><use href="#sym-card-lime"/></svg>
+          <svg class="ch-dark" viewBox="0 0 160 120"><use href="#sym-card-dark"/></svg>
+        </div>
+        <div class="ch-hint">Tap to see the Cash App Card and Tags</div>
+      </button>
+    </div>
+    <div class="cards-products" style="padding:0 16px"></div>
+    <div class="legal-block" style="padding:6px 16px 0">
+      <p class="legal">The Cash App Card is issued by Cash App's bank partner(s). Cash App Green is a joke status, not a real rewards program. No card, Tag, or money exists.</p>
+    </div>
+    <div class="more-pad"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER CARD SCREEN ============ -->
+<section id="order" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="ov-top" style="position:relative;z-index:5"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="ord-art">
+      <svg class="oa-heart" viewBox="0 0 120 110"><use href="#sym-heart"/></svg>
+      <svg class="oa-teal" viewBox="0 0 180 240"><use href="#sym-card-teal"/></svg>
+      <svg class="oa-wand" viewBox="0 0 120 210"><use href="#sym-wand"/></svg>
+      <svg class="oa-pink" viewBox="0 0 160 220"><use href="#sym-card-pink"/></svg>
+      <svg class="oa-lime" viewBox="0 0 160 210"><use href="#sym-card-lime"/></svg>
+      <svg class="oa-dark" viewBox="0 0 160 120"><use href="#sym-card-dark"/></svg>
+    </div>
+    <h1 class="ord-h">Tap to pay with<br>Cash App Card and<br>Tags</h1>
+    <div class="ord-feats">
+      <div class="ord-feat"><i class="ic" data-icon="dollarsign" style="font-weight:600;font-size:13px"></i>No hidden fees and built-in security</div>
+      <div class="ord-feat"><i class="ic" data-icon="sparkles" style="font-size:14px"></i>New custom cash back offers every Friday</div>
+      <div class="ord-feat"><i class="ic" data-icon="star" style="font-size:13px"></i>Earn benefits from everyday spending</div>
+    </div>
+    <div style="height:calc(160px + env(safe-area-inset-bottom))"></div>
+  </div>
+  <div class="flow-cta above-bar"><button class="cta-pill" id="ord-cta">Order your card or tag</button></div>
+</section>
+
+<!-- ============ FAMILY DETAIL ============ -->
+<section id="family" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button></div>
+    <div class="fam-hero"><svg viewBox="0 0 365 250" aria-hidden="true"><use href="#sym-piggy"/></svg></div>
+    <h1 class="fam-h">Safe spending and saving for kids</h1>
+    <div class="fam-rows">
+      <div class="fam-row"><span class="fr-ic"><i class="ic" data-icon="dollarsign" style="font-weight:600;font-size:16px"></i></span><div><div class="fam-rt">Money skills that grow with your child</div><div class="fam-rb">Kids learn to save, spend, and give with their own Cash App Card and app.</div></div></div>
+      <div class="fam-row"><span class="fr-ic"><i class="ic" data-icon="wand" style="font-size:17px"></i></span><div><div class="fam-rt">Two age-specific account options</div><div class="fam-rb">Pick the account that fits your kid's age and stage.</div></div></div>
+      <div class="fam-row"><span class="fr-ic"><i class="ic" data-icon="person.2" style="font-size:16px"></i></span><div><div class="fam-rt">Parental guidance with built-in oversight</div><div class="fam-rb">Review activity and set limits anytime from your app.</div></div></div>
+    </div>
+    <div class="flow-pad-b"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="fam-cta">Create a family account</button></div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section id="profile" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="wrap">
+      <div class="ov-top prof" style="padding-left:0;padding-right:0">
+        <button class="circle-btn light" id="close-profile"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+        <div class="spacer"></div>
+        <button class="circle-btn light" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
+        <button class="circle-btn light" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+      </div>
+
+      <div class="profile-avatar" data-toast="Changing the photo does nothing.">
+        <div class="pa-circle">D</div>
+        <div class="pa-cam"><i class="ic" data-icon="camera.fill" data-fill></i></div>
+      </div>
+
+      <div class="profile-name">Dakota Nave</div>
+
+      <div class="profile-handles">
+        <button class="chip-btn" data-toast="The cashtag is cosmetic.">$dakotanave537 <i class="ic" data-icon="chevron.down"></i></button>
+        <button class="chip-btn" data-toast="Editing does nothing.">Edit profile</button>
+      </div>
+
+      <div class="big-rows">
+        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="lock.fill" data-fill style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Verify your identity</span><span class="br-sub">Help prevent fraud</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="camera.fill" data-fill style="font-size:20px"></i></span><span class="br-text"><span class="br-title">Add a profile photo</span><span class="br-sub">Help people find you</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="shield" style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Account safety</span><span class="br-sub">Tools and tips to stay in control</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="cashbills" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Invite friends</span><span class="br-sub">Get $5</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      </div>
+
+      <div class="prof-div"></div>
+      <h2 class="prof-h">Account &amp; settings</h2>
+
+      <div class="plist">
+        <button class="plist-row open-settings"><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row open-settings"><i class="ic lr-ic" data-icon="bank"></i><span class="lr-title">Linked banks</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      </div>
+
+      <div style="height:calc(100px + env(safe-area-inset-bottom))"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCOUNT & SETTINGS ============ -->
+<section id="settings" class="push with-bar hidden">
+  <div class="flow-scroll">
+    <div class="wrap">
+      <div class="ov-top" style="padding-left:0;padding-right:0">
+        <button class="circle-btn light" id="close-settings"><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button>
+        <div class="spacer"></div>
+        <button class="circle-btn light" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
+        <button class="circle-btn light" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
+      </div>
+
+      <h1 class="settings-title">Account &amp; settings</h1>
+
+      <div class="plist" style="margin-top:10px">
+        <button class="plist-row" data-toast="Nothing stored."><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No banks linked."><i class="ic lr-ic" data-icon="bank"></i><span class="lr-title">Linked banks</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="Nothing to secure."><i class="ic lr-ic" data-icon="shield"></i><span class="lr-title">Security</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="Nothing tracked."><i class="ic lr-ic" data-icon="eye.slash"></i><span class="lr-title">Privacy</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No favorites."><i class="ic lr-ic" data-icon="star"></i><span class="lr-title">Favorites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No family. It's a joke."><i class="ic lr-ic" data-icon="person.2"></i><span class="lr-title">Families</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No promos."><i class="ic lr-ic" data-icon="sparkles"></i><span class="lr-title">Promos &amp; invites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="Nothing to shop."><i class="ic lr-ic" data-icon="shippingbox"></i><span class="lr-title">Shopping</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No limits. No money."><i class="ic lr-ic" data-icon="triangle"></i><span class="lr-title">Limits</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No passkeys."><i class="ic lr-ic" data-icon="key"></i><span class="lr-title">Passkeys</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="This phone only."><i class="ic lr-ic" data-icon="display"></i><span class="lr-title">Your devices</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No notifications."><i class="ic lr-ic" data-icon="bell"></i><span class="lr-title">Notifications</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="One theme. Black."><i class="ic lr-ic" data-icon="paintpalette"></i><span class="lr-title">Themes</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No documents."><i class="ic lr-ic" data-icon="doc.text"></i><span class="lr-title">Documents &amp; statements</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-toast="No support. It's a joke."><i class="ic lr-ic" data-icon="questionmark"></i><span class="lr-title">Support</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      </div>
+
+      <div class="divider" style="margin-top:14px"></div>
+
+      <div class="settings-buttons">
+        <button class="wide-btn" data-toast="Nothing to create.">Create a business account</button>
+        <button class="wide-btn" data-toast="Nothing to create.">Create a personal account</button>
+        <button class="wide-btn" data-toast="Nothing to create.">Create a kid or teen account</button>
+        <button class="wide-btn signout" data-toast="Staying signed in forever.">Sign out</button>
+      </div>
+
+      <div class="legal-block" style="margin-top:26px;text-align:center">
+        <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
+        <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA/SIPC, a subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
+      </div>
+
+      <div class="settings-links">Cash App's <span class="underline">Privacy Notice</span>, <span class="underline">Terms of Service</span> and <span class="underline">Open Source Software</span></div>
+
+      <div class="socials" data-toast="No socials. It's a joke.">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="7" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="5.5" stroke="#fff" stroke-width="2"/><circle cx="19" cy="7" r="1.8" fill="#fff"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="version">Version 5.82.0 (5820160)</div>
+      <div style="height:calc(100px + env(safe-area-inset-bottom))"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECRET BALANCE ============ -->
+<section id="secret-balance" class="push hidden">
+  <div class="flow-scroll">
+    <div class="wrap">
+      <div class="ov-top" style="padding-left:0;padding-right:0">
+        <button class="circle-btn light" id="close-secret-balance"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      </div>
+      <h1 class="settings-title">Secret balance</h1>
+      <p class="sb-sub">Type any Cash balance. It saves on this device and shows up everywhere. Long-press the balance or an Auto reload row to reopen this.</p>
+      <form id="secret-balance-form" autocomplete="off">
+        <label class="sb-label" for="secret-balance-input">Cash balance</label>
+        <div class="sb-field"><span>$</span><input id="secret-balance-input" type="text" inputmode="decimal" placeholder="0.00" maxlength="16" aria-label="Cash balance"></div>
+        <div class="sb-actions">
+          <button type="submit" class="wide-btn sb-save">Save balance</button>
+          <button type="button" class="wide-btn" id="secret-balance-reset">Reset to $0.00</button>
+        </div>
+      </form>
+      <div class="legal-block" style="margin-top:24px">
+        <p class="legal">This balance is local to this browser and is only cosmetic. No money exists.</p>
+      </div>
+      <div style="height:60px"></div>
+    </div>
+  </div>
+</section>
+<!-- ============ GET PAID SHEET ============ -->
+<div id="getpaid" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Get paid">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div style="height:16px"></div>
+    <button class="gp-row" data-sheettoast="Requesting money does nothing. There's no money.">
+      <span class="gp-circle"><i class="ic" data-icon="dollarsign" style="font-size:22px"></i></span>
+      <span class="gp-title">Request on Cash App</span>
+      <i class="ic gp-chev" data-icon="chevron.right"></i>
+    </button>
+    <button class="gp-row" data-sheettoast="No link. No money. It's a joke.">
+      <span class="gp-circle"><i class="ic" data-icon="link" style="font-size:22px"></i></span>
+      <span class="gp-title">Share a link
+        <span class="badge-store"><svg viewBox="0 0 13 16" fill="#000" aria-hidden="true"><path d="M10.9 8.4c0-1.8 1.5-2.7 1.6-2.7-.9-1.2-2.2-1.4-2.7-1.4-1.2-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.4-.7-1.3 0-2.4.7-3 1.8-1.3 2.3-.3 5.6 1 7.4.6.9 1.4 1.9 2.3 1.8.9-.1 1.3-.6 2.5-.6s1.5.6 2.4.6c1 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1-.1 0-2.1-.8-2.1-3zM9.1 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.2-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.2-1.1z"/></svg>Pay</span>
+        <span class="badge-store"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15.5 8.2c0-.5 0-1-.1-1.5H8v2.9h4.2a3.6 3.6 0 0 1-1.6 2.4v2h2.6c1.5-1.4 2.3-3.4 2.3-5.8z" fill="#4285F4"/><path d="M8 16c2.2 0 4-.7 5.3-1.9l-2.6-2c-.7.5-1.6.8-2.7.8-2.1 0-3.9-1.4-4.5-3.3H.8v2.1A8 8 0 0 0 8 16z" fill="#34A853"/><path d="M3.5 9.6a4.8 4.8 0 0 1 0-3.1V4.4H.8a8 8 0 0 0 0 7.2z" fill="#FBBC05"/><path d="M8 3.2c1.2 0 2.3.4 3.1 1.2l2.3-2.3A8 8 0 0 0 .8 4.4l2.7 2.1C4.1 4.6 5.9 3.2 8 3.2z" fill="#EA4335"/></svg>Pay</span>
+      </span>
+      <i class="ic gp-chev" data-icon="chevron.right"></i>
+    </button>
+    <button class="gp-row" data-sheettoast="No QR code exists.">
+      <span class="gp-circle"><i class="ic" data-icon="qrcode" style="font-size:22px"></i></span>
+      <span class="gp-title">Show QR</span>
+      <i class="ic gp-chev" data-icon="chevron.right"></i>
+    </button>
+    <div class="gp-div"></div>
+    <button class="gp-row" data-sheettoast="No pool. No group. No money.">
+      <span class="gp-circle"><i class="ic" data-icon="pool" style="font-size:23px"></i></span>
+      <span class="gp-title">Start a pool with a group</span>
+      <i class="ic gp-chev" data-icon="chevron.right"></i>
+    </button>
+    <div class="gp-pad"></div>
+  </div>
+</div>
+
+<!-- ============ PAY SHEET ============ -->
+<div id="paysheet" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Pay">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <button class="ps-x" id="paysheet-x" aria-label="Close"><i class="ic" data-icon="xmark"></i></button>
+    <div class="ps-title">Pay <span id="ps-amt" style="color:#fff">$0</span> <span>to</span></div>
+    <div class="ps-searchrow">
+      <div class="ps-field">
+        <i class="ic" data-icon="search"></i>
+        <input id="ps-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, $cashtag, email, phone, USDC" aria-label="Pay to">
+      </div>
+      <button class="ps-qr" data-sheettoast="No QR code exists." aria-label="QR code"><i class="ic" data-icon="qrcode"></i></button>
+    </div>
+    <div class="ps-near">
+      <div class="ps-nearic"><i class="ic" data-icon="contactless"></i></div>
+      <div class="ps-neartext"><div class="ps-neart">See who's nearby</div><div class="ps-nears" id="ps-bt">Turn on Bluetooth</div></div>
+      <button class="ps-turn" id="ps-turn">Turn on</button>
+    </div>
+    <div class="ps-card">
+      <div class="ps-pluses"><span class="ps-plus">+</span><span class="ps-plus">+</span><span class="ps-plus">+</span></div>
+      <div class="ps-ct">Find people you know on Cash App</div>
+      <div class="ps-cb">Allow access to your contacts to find friends and make sure you're paying the right person. This won't notify anyone.</div>
+      <button class="ps-sync" id="ps-sync">Sync contacts</button>
+    </div>
+    <div class="ps-pad"></div>
+  </div>
+</div>
+
+<!-- ============ ADD MONEY SHEET ============ -->
+<div id="addsheet" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Add money">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="as-title">Add money</div>
+    <div class="as-sub">Cash balance <span data-balance>$0.00</span></div>
+    <div id="as-presets">
+      <div class="as-grid" id="as-grid">
+        <button class="as-opt" data-amt="10">$10</button>
+        <button class="as-opt" data-amt="25">$25</button>
+        <button class="as-opt" data-amt="50">$50</button>
+        <button class="as-opt" data-amt="100">$100</button>
+        <button class="as-opt" data-amt="200">$200</button>
+        <button class="as-opt" data-amt="custom" aria-label="Custom amount">•••</button>
+      </div>
+    </div>
+    <div id="as-custom" class="hidden">
+      <div class="as-amount" id="as-amount">$0</div>
+      <div class="as-kpad" id="as-kpad">
+        <button class="as-key" data-ask="1">1</button><button class="as-key" data-ask="2">2</button><button class="as-key" data-ask="3">3</button>
+        <button class="as-key" data-ask="4">4</button><button class="as-key" data-ask="5">5</button><button class="as-key" data-ask="6">6</button>
+        <button class="as-key" data-ask="7">7</button><button class="as-key" data-ask="8">8</button><button class="as-key" data-ask="9">9</button>
+        <button class="as-key" data-ask=".">.</button><button class="as-key" data-ask="0">0</button>
+        <button class="as-key" data-ask="bs" aria-label="Backspace"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 5 8 12l7.5 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <button class="as-back" id="as-back">Preset amounts</button>
+    </div>
+    <div class="as-btns">
+      <button class="as-pay apple off" id="as-apple"><svg viewBox="0 0 19 22" fill="currentColor" aria-hidden="true"><path d="M15.9 11.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-1.9-1.6-.1-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.4 4.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.2-.6 3-1.5z"/></svg>Add money with Apple Pay</button>
+      <button class="as-pay debit off" id="as-debit">Add money from debit card</button>
+    </div>
+    <div class="as-note">No money exists. Nothing will actually be added.</div>
+  </div>
+</div>
+
+<!-- ============ LOADING OVERLAY ============ -->
+<div id="loading" class="hidden">
+  <button class="circle-btn light ld-x" id="loading-x" aria-label="Cancel"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+  <svg class="dots-spinner" viewBox="0 0 46 46" aria-hidden="true">
+    <circle cx="41" cy="23" r="2.3" opacity="1"/><circle cx="38.6" cy="32" r="2.3" opacity=".92"/><circle cx="32" cy="38.6" r="2.3" opacity=".84"/>
+    <circle cx="23" cy="41" r="2.3" opacity=".76"/><circle cx="14" cy="38.6" r="2.3" opacity=".68"/><circle cx="7.4" cy="32" r="2.3" opacity=".6"/>
+    <circle cx="5" cy="23" r="2.3" opacity=".5"/><circle cx="7.4" cy="14" r="2.3" opacity=".4"/><circle cx="14" cy="7.4" r="2.3" opacity=".3"/>
+    <circle cx="23" cy="5" r="2.3" opacity=".22"/><circle cx="32" cy="7.4" r="2.3" opacity=".14"/><circle cx="38.6" cy="14" r="2.3" opacity=".08"/>
+  </svg>
+</div>
+
+<!-- ============ CUSTOM KEYBOARD ============ -->
+<div id="kbd" class="kbd" aria-hidden="true"></div>
 <script>
+/* =====================================================================
+   CashJoke PWA — fake Cash App replica. Every button responds.
+   No money, no accounts, no banks, no cards, no real payments exist.
+   ===================================================================== */
 const ICONS = {
   'house': '<path d="M3 11 12 3.3 21 11"/><path d="M6 12.6v7M12 12.6v7M18 12.6v7"/><path d="M4.2 20.6h15.6"/>',
   'dollarsign': '<text x="12" y="19.4" text-anchor="middle" font-size="21" font-weight="600" font-family="Cash Sans, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" fill="currentColor" stroke="none">$</text>',
@@ -542,7 +1479,18 @@ const ICONS = {
   'paintpalette': '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.7 0-1.6-1-2.1-1-3.2 0-.9.7-1.6 1.7-1.6h1.8A4.5 4.5 0 0 0 21 10c0-3.8-4-7-9-7z"/><circle cx="7.8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10.3" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.3" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10.2" r="1" fill="currentColor" stroke="none"/>',
   'questionmark': '<circle cx="12" cy="12" r="9"/><path d="M9 9.2a3 3 0 0 1 6 .3c0 2-3 2.2-3 4M12 17.2v.3"/>'
 };
-
+Object.assign(ICONS, {
+  'eye': '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.1"/>',
+  'arrow.left': '<path d="M20 12H4M10.5 5.5 4 12l6.5 6.5"/>',
+  'bank': '<path d="M3.5 9.5 12 4.2l8.5 5.3"/><path d="M5.2 10v8.2M9.2 10v8.2M14.8 10v8.2M18.8 10v8.2"/><path d="M3 20.5h18M4.5 18.4h15"/>',
+  'pencil': '<path d="M4 20l1-4.4L16.4 4.2a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.4 19z"/><path d="m14.8 5.8 3.4 3.4M5 15.6l3.4 3.4"/>',
+  'gauge': '<path d="M4 17.5a8.5 8.5 0 1 1 16 0"/><path d="m12 14 4.2-4.4"/><circle cx="12" cy="14.2" r="1.5" fill="currentColor" stroke="none"/><path d="M5.2 15.8h1.4M17.4 15.8h1.4M12 6.8v1.3"/>',
+  'calendar': '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8 3.2v3.6M16 3.2v3.6"/>',
+  'link': '<path d="M10.2 13.8a4 4 0 0 0 5.8 0l3.2-3.2a4.1 4.1 0 0 0-5.8-5.8L11.6 6.5"/><path d="M13.8 10.2a4 4 0 0 0-5.8 0l-3.2 3.2a4.1 4.1 0 0 0 5.8 5.8l1.8-1.7"/>',
+  'pool': '<circle cx="12" cy="6.2" r="2.3"/><circle cx="8.2" cy="11" r="2.3"/><circle cx="15.8" cy="11" r="2.3"/><circle cx="4.6" cy="16" r="2.3"/><circle cx="12" cy="16" r="2.3"/><circle cx="19.4" cy="16" r="2.3"/>',
+  'contactless': '<path d="M7.2 8.8a4.6 4.6 0 0 1 0 6.4M11 6.6a8.2 8.2 0 0 1 0 10.8M14.8 4.4a11.8 11.8 0 0 1 0 15.2"/><circle cx="4.3" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  'wand': '<path d="m4.5 19.5 9.2-9.2M15.4 4.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9zM18.4 13.2l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6zM7.6 3.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z"/>'
+});
 function paintIcons(root){
   (root || document).querySelectorAll('[data-icon]').forEach(function(el){
     if (el.dataset.painted) return;
@@ -556,87 +1504,80 @@ function paintIcons(root){
 }
 paintIcons();
 
-// Toast
-var toastEl = document.getElementById('toast');
+/* ---------------- small utilities ---------------- */
+var $ = function(sel, root){ return (root || document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+var toastEl = $('#toast');
 var toastTimer = null;
 function showToast(text){
   toastEl.textContent = text;
   toastEl.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); toastTimer = null; }, 1400);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); toastTimer = null; }, 1700);
+}
+function restartAnim(el, cls){
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+function fitFont(el, maxPx, minPx, maxWidth){
+  if (!el) return;
+  el.style.fontSize = maxPx + 'px';
+  if (el.offsetParent === null && el.getClientRects().length === 0) return;
+  var avail = maxWidth || el.clientWidth || (window.innerWidth - 32);
+  var prevWidth = el.style.width;
+  el.style.width = 'max-content';
+  var size = maxPx;
+  while (size > minPx && el.getBoundingClientRect().width > avail) {
+    size -= 1;
+    el.style.fontSize = size + 'px';
+  }
+  el.style.width = prevWidth;
 }
 
-// Tabs
-var tab = 'money';
-function setTab(next){
-  if (next === tab) { showToast("It's a joke. Nothing happens."); return; }
-  tab = next;
-  document.body.dataset.tab = next;
-  var appBg = next === 'pay' ? '#4DAB33' : '#000000';
-  document.documentElement.style.background = appBg;
-  document.body.style.background = appBg;
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.setAttribute('content', appBg);
-  document.querySelectorAll('.screen').forEach(function(s){ s.classList.add('hidden'); });
-  document.getElementById('screen-' + next).classList.remove('hidden');
-  document.querySelectorAll('#bottombar button').forEach(function(b){ b.classList.toggle('sel', b.dataset.tab === next); });
-}
-document.querySelectorAll('#bottombar button').forEach(function(b){
-  b.addEventListener('click', function(){ setTab(b.dataset.tab); });
-});
+/* ---------------- copy products into Cards & Tags listing ---------------- */
+(function(){
+  var src = $('#screen-money .products');
+  var dst = $('.cards-products');
+  if (src && dst) {
+    dst.classList.add('products');
+    dst.innerHTML = src.innerHTML.replace(/phGrad/g, 'phGrad2').replace(/btcSilver/g, 'btcSilver2');
+  }
+})();
 
-// Generic toast buttons
-document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-toast]');
-  if (t) showToast(t.dataset.toast);
-});
-
-// Overlays
-function openOverlay(id){
-  var o = document.getElementById(id);
-  o.classList.remove('hidden');
-  o.scrollTop = 0;
-}
-function closeOverlay(id){
-  document.getElementById(id).classList.add('hidden');
-}
-document.querySelectorAll('.open-profile').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('profile'); }); });
-document.querySelectorAll('.open-add-money').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('addmoney'); }); });
-document.querySelectorAll('.open-settings').forEach(function(b){ b.addEventListener('click', function(){ openOverlay('settings'); }); });
-document.getElementById('close-profile').addEventListener('click', function(){ closeOverlay('profile'); });
-document.getElementById('close-addmoney').addEventListener('click', function(){ closeOverlay('addmoney'); });
-document.getElementById('close-settings').addEventListener('click', function(){ closeOverlay('settings'); });
-
-// Balance + secret balance editor
+/* ---------------- balance state ---------------- */
 var BALANCE_KEY = 'cashjoke-balance';
-var DEFAULT_BALANCE = 1406;
+var DEFAULT_BALANCE = 0;
 var MAX_BALANCE = 9999999.99;
-var bal = document.getElementById('balance-amount');
-function formatBalance(n){
-  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
-}
+var balanceHidden = false;
+var balanceAmountEl = $('#balance-amount');
+var balanceDotsEl = $('#balance-dots');
+var cbAmountEl = $('#cb-amount');
+
 function storedBalance(){
   try {
     var raw = localStorage.getItem(BALANCE_KEY);
     if (raw === null) return DEFAULT_BALANCE;
     var n = parseFloat(raw);
-    return isFinite(n) && n >= 0 ? n : DEFAULT_BALANCE;
+    return isFinite(n) && n >= 0 && n <= MAX_BALANCE ? Math.round(n * 100) / 100 : DEFAULT_BALANCE;
   } catch (e) { return DEFAULT_BALANCE; }
 }
-function applyBalance(){
-  var n = storedBalance();
-  bal.textContent = formatBalance(n);
-  fitBalance();
-  return n;
+function formatBalance(n){
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
-function saveBalance(n){
-  try { localStorage.setItem(BALANCE_KEY, String(n)); } catch (e) {}
-  bal.textContent = formatBalance(n);
-  fitBalance();
+function fitBalanceAmounts(){
+  if (balanceAmountEl && balanceAmountEl.offsetParent !== null) fitFont(balanceAmountEl, 58, 28, balanceAmountEl.clientWidth || (window.innerWidth - 48));
+  if (cbAmountEl && cbAmountEl.offsetParent !== null) fitFont(cbAmountEl, 58, 28, window.innerWidth - 32);
 }
-function fitBalance(){
-  var len = bal.textContent.length;
-  bal.style.fontSize = len > 12 ? '38px' : (len > 10 ? '46px' : '58px');
+function updateBalances(animate){
+  var text = formatBalance(storedBalance());
+  $$('[data-balance]').forEach(function(el){ el.textContent = text; });
+  fitBalanceAmounts();
+  if (animate) {
+    if (balanceAmountEl && !balanceHidden) restartAnim(balanceAmountEl, 'pop');
+    if (cbAmountEl && cbAmountEl.offsetParent !== null) restartAnim(cbAmountEl, 'pop');
+  }
 }
 function parseBalanceInput(v){
   v = (v || '').replace(/[$,\s]/g, '');
@@ -645,70 +1586,826 @@ function parseBalanceInput(v){
   if (!isFinite(n) || n < 0 || n > MAX_BALANCE) return null;
   return Math.round(n * 100) / 100;
 }
-applyBalance();
+updateBalances(false);
 
-var secretInput = document.getElementById('secret-balance-input');
-document.querySelectorAll('.open-secret-balance').forEach(function(b){
-  b.addEventListener('click', function(){
-    secretInput.value = formatBalance(storedBalance()).slice(1);
-    openOverlay('secret-balance');
+/* eye toggle */
+$('#eye-btn').addEventListener('click', function(e){
+  e.stopPropagation();
+  balanceHidden = !balanceHidden;
+  balanceAmountEl.classList.toggle('hidden', balanceHidden);
+  balanceDotsEl.classList.toggle('hidden', !balanceHidden);
+  var eyeSlash = $('#eye-btn [data-icon="eye.slash"]');
+  var eyeOpen = $('#eye-btn [data-icon="eye"]');
+  if (eyeSlash) eyeSlash.classList.toggle('hidden', balanceHidden);
+  if (eyeOpen) eyeOpen.classList.toggle('hidden', !balanceHidden);
+  this.setAttribute('aria-label', balanceHidden ? 'Show balance' : 'Hide balance');
+});
+
+/* ---------------- push overlay stack ---------------- */
+var pushStack = [];
+var pushHideTimers = {};
+function updateBarVisibility(){
+  var top = pushStack.length ? document.getElementById(pushStack[pushStack.length - 1].id) : null;
+  var hide = !!(top && !top.classList.contains('with-bar'));
+  document.body.classList.toggle('bar-hidden', hide);
+}
+function openPush(id){
+  var el = document.getElementById(id);
+  if (!el) return;
+  var existing = pushStack.find(function(x){ return x.id === id; });
+  if (existing) return;
+  if (pushHideTimers[id]) { clearTimeout(pushHideTimers[id]); delete pushHideTimers[id]; }
+  el.classList.remove('hidden');
+  el.style.zIndex = String(12 + pushStack.length);
+  // reset scroll position of the pushed screen
+  var sc = el.querySelector('.flow-scroll');
+  if (sc) sc.scrollTop = 0;
+  void el.offsetWidth;
+  el.classList.add('open');
+  pushStack.push({ id: id, el: el });
+  updateBarVisibility();
+  if (id === 'cashbal') requestAnimationFrame(fitBalanceAmounts);
+  if (id === 'addflow') resetAddFlow();
+  if (id === 'secret-balance') {
+    var input = $('#secret-balance-input');
+    input.value = formatBalance(storedBalance()).slice(1);
+    setTimeout(function(){ try { input.focus(); input.select(); } catch (e) {} }, 360);
+  }
+}
+function closePush(id){
+  if (!pushStack.length) return false;
+  var idx = pushStack.length - 1;
+  if (id) {
+    idx = -1;
+    for (var i = pushStack.length - 1; i >= 0; i--) { if (pushStack[i].id === id) { idx = i; break; } }
+    if (idx < 0) return false;
+  }
+  while (pushStack.length - 1 >= idx) {
+    var entry = pushStack.pop();
+    entry.el.classList.remove('open');
+    (function(el, eid){
+      if (pushHideTimers[eid]) clearTimeout(pushHideTimers[eid]);
+      pushHideTimers[eid] = setTimeout(function(){
+        if (!el.classList.contains('open')) el.classList.add('hidden');
+        delete pushHideTimers[eid];
+      }, 390);
+    })(entry.el, entry.id);
+  }
+  updateBarVisibility();
+  return true;
+}
+function closeAllPushes(){
+  if (!pushStack.length) return;
+  closePush(pushStack[0].id);
+}
+
+/* ---------------- loading overlay ---------------- */
+var loadingEl = $('#loading');
+var loadTimer = null, loadHideTimer = null, loadTarget = null;
+function startLoading(target){
+  loadTarget = target || null;
+  if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+  if (loadHideTimer) { clearTimeout(loadHideTimer); loadHideTimer = null; }
+  loadingEl.classList.remove('hidden');
+  void loadingEl.offsetWidth;
+  loadingEl.classList.add('open');
+  loadTimer = setTimeout(function(){
+    loadTimer = null;
+    finishLoading();
+  }, 1250);
+}
+function finishLoading(){
+  var target = loadTarget;
+  loadTarget = null;
+  if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+  loadingEl.classList.remove('open');
+  if (loadHideTimer) clearTimeout(loadHideTimer);
+  loadHideTimer = setTimeout(function(){ loadingEl.classList.add('hidden'); loadHideTimer = null; }, 200);
+  if (target) openPush(target);
+}
+function cancelLoading(){
+  loadTarget = null;
+  if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+  loadingEl.classList.remove('open');
+  if (loadHideTimer) clearTimeout(loadHideTimer);
+  loadHideTimer = setTimeout(function(){ loadingEl.classList.add('hidden'); loadHideTimer = null; }, 200);
+}
+$('#loading-x').addEventListener('click', cancelLoading);
+
+function handleOpenTrigger(el){
+  var target = el.dataset.open;
+  if (!target) return;
+  if (el.dataset.load === '1') startLoading(target);
+  else openPush(target);
+}
+
+/* ---------------- long press helper ---------------- */
+function attachLongPress(el, onLong, onClick){
+  if (!el) return;
+  var timer = null, fired = false, sx = 0, sy = 0;
+  function cancel(){ if (timer) { clearTimeout(timer); timer = null; } }
+  el.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    fired = false;
+    sx = e.clientX; sy = e.clientY;
+    cancel();
+    timer = setTimeout(function(){
+      timer = null;
+      fired = true;
+      onLong();
+    }, 650);
+  });
+  el.addEventListener('pointerup', cancel);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('pointerleave', cancel);
+  el.addEventListener('pointermove', function(e){
+    if (timer && (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9)) cancel();
+  });
+  el.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    if (fired) { fired = false; return; }
+    if (onClick) onClick(e);
+  });
+  el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+
+/* balance overlay: tap opens Cash balance, long-press opens secret editor */
+attachLongPress($('#balance-hp'), function(){ openPush('secret-balance'); }, function(){ openPush('cashbal'); });
+
+/* Auto reload rows: tap follows normal flow, long-press opens secret editor */
+$$('.autoreload-secret').forEach(function(el){
+  attachLongPress(el, function(){ openPush('secret-balance'); }, function(){ handleOpenTrigger(el); });
+});
+
+/* ---------------- delegated clicks ---------------- */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!(t instanceof Element)) return;
+
+  var sheetToastBtn = t.closest('[data-sheettoast]');
+  if (sheetToastBtn) {
+    var ov = sheetToastBtn.closest('.sheet-ov');
+    var msg = sheetToastBtn.getAttribute('data-sheettoast');
+    if (ov) closeSheet(ov.id);
+    if (msg) showToast(msg);
+    return;
+  }
+  var openBtn = t.closest('[data-open]');
+  if (openBtn && !openBtn.classList.contains('autoreload-secret')) { handleOpenTrigger(openBtn); return; }
+  var backBtn = t.closest('[data-back]');
+  if (backBtn) {
+    var closedId = null;
+    if (pushStack.length) closedId = pushStack[pushStack.length - 1].id;
+    closePush();
+    return;
+  }
+  var toastBtn = t.closest('[data-toast]');
+  if (toastBtn) {
+    var toastMsg = toastBtn.getAttribute('data-toast');
+    if (toastMsg) showToast(toastMsg);
+    return;
+  }
+});
+
+/* ---------------- tabs ---------------- */
+var tab = 'activity';
+var actTimer = null, moneyTimer = null;
+
+function runActivitySpin(delay){
+  var sp = $('#act-loading'), ct = $('#act-content');
+  if (!sp || !ct) return;
+  if (actTimer) { clearTimeout(actTimer); actTimer = null; }
+  ct.classList.add('hidden');
+  sp.classList.remove('hidden');
+  actTimer = setTimeout(function(){
+    actTimer = null;
+    if (tab !== 'activity' || !$('#act-search').classList.contains('hidden')) return;
+    sp.classList.add('hidden');
+    ct.classList.remove('hidden');
+  }, delay || 900);
+}
+function runMoneyLoad(){
+  var skel = $('#money-skel'), loaded = $('#money-loaded');
+  if (!skel || !loaded) return;
+  if (moneyTimer) { clearTimeout(moneyTimer); moneyTimer = null; }
+  loaded.classList.add('hidden');
+  loaded.classList.remove('reveal');
+  skel.classList.remove('hidden');
+  moneyTimer = setTimeout(function(){
+    moneyTimer = null;
+    skel.classList.add('hidden');
+    loaded.classList.remove('hidden');
+    updateBalances(false);
+    restartAnim(loaded, 'reveal');
+  }, 1250);
+}
+function activateTab(next){
+  if (next === 'activity') {
+    exitSearch(true);
+    runActivitySpin(900);
+  } else if (next === 'money') {
+    runMoneyLoad();
+  } else if (next === 'pay') {
+    renderPay();
+  }
+}
+function switchTab(next, forceReload){
+  var bg = next === 'pay' ? '#00A410' : '#000000';
+  tab = next;
+  document.body.dataset.tab = next;
+  document.documentElement.style.background = bg;
+  document.body.style.background = bg;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', bg);
+  ['activity', 'pay', 'money'].forEach(function(name){
+    var sc = document.getElementById('screen-' + name);
+    if (sc) sc.classList.toggle('hidden', name !== next);
+    if (name === next && sc) sc.scrollTop = 0;
+  });
+  $$('#bottombar button[data-tab]').forEach(function(b){
+    b.classList.toggle('sel', b.dataset.tab === next);
+  });
+  if (next === 'activity' && forceReload === false) {
+    // caller handles spinner
+  } else if (next === 'pay') {
+    requestAnimationFrame(fitPayAmount);
+  } else {
+    activateTab(next);
+  }
+}
+function setTab(next){
+  var hadOverlay = pushStack.length > 0;
+  if (hadOverlay) closeAllPushes();
+  if (next === tab) {
+    if (!hadOverlay) { showToast("It's a joke. Nothing happens."); return; }
+    // tapping the active tab while an overlay was open returns to that tab and refreshes it
+    if (next === 'activity') { exitSearch(false); runActivitySpin(650); }
+    else if (next === 'money') runMoneyLoad();
+    else renderPay();
+    return;
+  }
+  switchTab(next);
+}
+$('#bottombar').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tab]');
+  if (b) setTab(b.dataset.tab);
+});
+/* ---------------- Activity: search + fake keyboard ---------------- */
+var KBD_SVG = {
+  shift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 4.2 12.8h4.3v6.4h7V12.8h4.3z" fill="#fff"/></svg>',
+  back: '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M11 5h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11l-7-7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m14.4 9 6 6m0-6-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  emoji: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fff"/><circle cx="8.7" cy="10" r="1.25" fill="#1C1C1E"/><circle cx="15.3" cy="10" r="1.25" fill="#1C1C1E"/><path d="M7.6 14.2c1 2.1 2.7 3.2 4.4 3.2s3.4-1.1 4.4-3.2z" fill="#1C1C1E"/></svg>',
+  ret: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v7.4a3.6 3.6 0 0 1-3.6 3.6H5M9.4 12.4 5 17l4.4 4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M3.4 9.2h17.2M3.4 14.8h17.2" stroke="#fff" stroke-width="1.8" fill="none"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3" fill="none" stroke="#8E8E93" stroke-width="1.8"/><path d="M5.8 11.2v.6a6.2 6.2 0 0 0 12.4 0v-.6M12 18v3M8.8 21h6.4" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+function kbdRow(rowCls, keys){
+  return '<div class="kbd-row ' + rowCls + '">' + keys.map(function(k){
+    return '<button class="kbd-key ' + (k.cls || '') + '" data-k="' + k.k + '"' + (k.aria ? ' aria-label="' + k.aria + '"' : '') + '>' + k.html + '</button>';
+  }).join('') + '</div>';
+}
+function kbdLetterRows(){
+  var letters = function(s){ return s.split(' ').map(function(ch){ return { k: ch, html: ch }; }); };
+  return kbdRow('r1', letters('q w e r t y u i o p')) +
+         kbdRow('r2', letters('a s d f g h j k l')) +
+         kbdRow('r3', [{ k: 'shift', cls: 'fn', html: KBD_SVG.shift, aria: 'Shift' }].concat(letters('z x c v b n m')).concat([{ k: 'back', cls: 'fn', html: KBD_SVG.back, aria: 'Backspace' }]));
+}
+function kbdNumberRows(){
+  var keys = function(s){ return s.split(' ').map(function(ch){ return { k: ch, html: ch }; }); };
+  return kbdRow('r1', keys('1 2 3 4 5 6 7 8 9 0')) +
+         kbdRow('r2', keys('- / : ; ( ) $ & @ "')) +
+         kbdRow('r3', [{ k: 'layer', cls: 'wide', html: '#+=' }].concat(keys('. , ? ! \' "')).concat([{ k: 'back', cls: 'fn', html: KBD_SVG.back, aria: 'Backspace' }]));
+}
+function kbdBottomRow(layer){
+  var toggle = layer === 'letters' ? '123' : 'ABC';
+  return '<div class="kbd-row r4">' +
+    '<button class="kbd-key fn wide" data-k="layer" style="flex:.82">' + toggle + '</button>' +
+    '<button class="kbd-key fn" data-k="emoji" aria-label="Emoji">' + KBD_SVG.emoji + '</button>' +
+    '<button class="kbd-key space" data-k="space" aria-label="Space"></button>' +
+    '<button class="kbd-key fn wide" data-k="return" style="flex:1.55" aria-label="Return">' + KBD_SVG.ret + '</button>' +
+    '</div>';
+}
+var kbdLayer = 'letters';
+var kbdEl = $('#kbd');
+function renderKbd(){
+  kbdEl.innerHTML =
+    '<div class="kbd-suggest" aria-hidden="true"></div>' +
+    '<div id="kbd-rows">' + (kbdLayer === 'letters' ? kbdLetterRows() : kbdNumberRows()) + kbdBottomRow(kbdLayer) + '</div>' +
+    '<div class="kbd-foot"><button data-k="globe" aria-label="Next keyboard">' + KBD_SVG.globe + '</button><button data-k="mic" aria-label="Dictation">' + KBD_SVG.mic + '</button></div>';
+}
+renderKbd();
+
+var searchQuery = '';
+var searchOpen = false;
+var searchPh = $('#search-ph'), searchTxt = $('#search-txt'), searchCaret = $('#search-caret'),
+    searchHint = $('#search-hint'), searchEmpty = $('#search-empty');
+function updateSearchUI(){
+  if (searchQuery.length === 0) {
+    searchPh.classList.remove('hidden');
+    searchTxt.classList.add('hidden');
+    searchCaret.classList.add('hidden');
+    searchTxt.textContent = '';
+    searchHint.classList.remove('hidden');
+    searchEmpty.classList.add('hidden');
+    searchEmpty.textContent = '';
+  } else {
+    searchPh.classList.add('hidden');
+    searchTxt.classList.remove('hidden');
+    searchTxt.textContent = searchQuery;
+    searchCaret.classList.remove('hidden');
+    searchHint.classList.add('hidden');
+    searchEmpty.classList.remove('hidden');
+    searchEmpty.textContent = 'No results for \u201C' + searchQuery + '\u201D';
+  }
+}
+function openSearch(){
+  if (searchOpen) return;
+  searchOpen = true;
+  if (actTimer) { clearTimeout(actTimer); actTimer = null; }
+  $('#act-loading').classList.add('hidden');
+  $('#act-content').classList.add('hidden');
+  $('#act-normal').classList.add('hidden');
+  $('#act-search').classList.remove('hidden');
+  searchQuery = '';
+  kbdLayer = 'letters';
+  renderKbd();
+  updateSearchUI();
+  void kbdEl.offsetWidth;
+  kbdEl.classList.add('up');
+}
+function exitSearch(silent){
+  if (!searchOpen) return;
+  searchOpen = false;
+  kbdEl.classList.remove('up');
+  $('#act-search').classList.add('hidden');
+  $('#act-normal').classList.remove('hidden');
+  searchQuery = '';
+  if (!silent) runActivitySpin(750);
+}
+$('#act-search-btn').addEventListener('click', openSearch);
+$('#search-close').addEventListener('click', function(){
+  exitSearch(false);
+});
+$('.search-field').addEventListener('click', function(){
+  kbdEl.classList.add('up');
+});
+kbdEl.addEventListener('click', function(e){
+  var b = e.target.closest('[data-k]');
+  if (!b) return;
+  var k = b.dataset.k;
+  if (k === 'layer') {
+    kbdLayer = kbdLayer === 'letters' ? 'numbers' : 'letters';
+    renderKbd();
+    return;
+  }
+  if (k === 'back') {
+    if (searchQuery.length) searchQuery = Array.from(searchQuery).slice(0, -1).join('');
+  } else if (k === 'space') {
+    searchQuery += ' ';
+  } else if (k === 'return') {
+    // show results for whatever is typed (or the hint if empty)
+  } else if (k === 'emoji') {
+    searchQuery += '\uD83D\uDE00';
+  } else if (k === 'shift') {
+    b.classList.toggle('locked');
+  } else if (k === 'globe') {
+    showToast('No other keyboards. It\u2019s a joke.');
+    return;
+  } else if (k === 'mic') {
+    showToast('No dictation. It\u2019s a joke.');
+    return;
+  } else {
+    searchQuery += (kbdLayer === 'letters' && k.length === 1 && /[a-z]/.test(k)) ? k.toUpperCase() : k;
+    if (searchQuery.length > 44) searchQuery = Array.from(searchQuery).slice(0, 44).join('');
+  }
+  updateSearchUI();
+});
+// physical keyboard support while search is open
+document.addEventListener('keydown', function(e){
+  if (searchOpen) {
+    if (e.key === 'Backspace') { e.preventDefault(); if (searchQuery.length) searchQuery = Array.from(searchQuery).slice(0, -1).join(''); updateSearchUI(); }
+    else if (e.key === 'Escape') { exitSearch(false); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (searchQuery.length < 44) searchQuery += e.key; updateSearchUI(); }
+  } else if (e.key === 'Escape') {
+    if (!$('#addsheet').classList.contains('open') && !$('#getpaid').classList.contains('open') && !$('#paysheet').classList.contains('open') && !loadingEl.classList.contains('open')) {
+      if (pushStack.length) {
+        var top = pushStack[pushStack.length - 1].id;
+        var wasProfile = top === 'profile';
+        closePush();
+        if (wasProfile && tab === 'activity') runActivitySpin(650);
+      }
+    }
+  }
+});
+
+/* ---------------- Pay ---------------- */
+var payRaw = '';
+var payAmountEl = $('#pay-amount');
+function formatRawAmount(raw, dollarSign){
+  var neg = false;
+  if (raw.indexOf('.') >= 0) {
+    var parts = raw.split('.');
+    var intPart = parts[0] || '0';
+    var intNum = parseInt(intPart, 10) || 0;
+    return (dollarSign ? '$' : '') + intNum.toLocaleString('en-US') + '.' + parts[1];
+  }
+  var num = parseInt(raw || '0', 10) || 0;
+  return (dollarSign ? '$' : '') + num.toLocaleString('en-US');
+}
+function payValue(){
+  var n = parseFloat(payRaw || '0');
+  return isFinite(n) ? n : 0;
+}
+function fitPayAmount(){
+  fitFont(payAmountEl, 97, 42, window.innerWidth - 24);
+}
+function renderPay(){
+  payAmountEl.textContent = formatRawAmount(payRaw, true);
+  if (tab === 'pay') fitPayAmount();
+}
+renderPay();
+function payInput(key){
+  var parts, intDigits;
+  if (key === 'bs') {
+    payRaw = payRaw.slice(0, -1);
+    return;
+  }
+  if (key === '.') {
+    if (payRaw.indexOf('.') >= 0) return;
+    payRaw = (payRaw === '' ? '0' : payRaw) + '.';
+    return;
+  }
+  // digit
+  if (payRaw.indexOf('.') >= 0) {
+    parts = payRaw.split('.');
+    if (parts[1].length >= 2) return;
+    if (parts[0].replace(/^0+/, '').length >= 7) return;
+    payRaw += key;
+    return;
+  }
+  intDigits = payRaw.replace(/^0+/, '');
+  if (intDigits === '' ) {
+    payRaw = key;
+    return;
+  }
+  if (intDigits.length >= 7) return;
+  payRaw = intDigits + key;
+}
+$('#keypad').addEventListener('click', function(e){
+  var b = e.target.closest('.key');
+  if (!b) return;
+  var key = b.dataset.key;
+  if (key === '\u232B') key = 'bs';
+  payInput(key);
+  renderPay();
+  restartAnim(payAmountEl, 'pop');
+  b.classList.add('tap');
+  setTimeout(function(){ b.classList.remove('tap'); }, 170);
+});
+
+/* ---------------- sheets ---------------- */
+function openSheet(id){
+  var ov = document.getElementById(id);
+  if (!ov) return;
+  ov.classList.add('open');
+}
+function closeSheet(id){
+  var ov = document.getElementById(id);
+  if (!ov) return;
+  ov.classList.remove('open');
+  if (id === 'addsheet') resetAddSheet();
+}
+$$('.sheet-ov').forEach(function(ov){
+  ov.addEventListener('click', function(e){
+    if (e.target === ov) closeSheet(ov.id);
   });
 });
-document.getElementById('close-secret-balance').addEventListener('click', function(){ closeOverlay('secret-balance'); });
-document.getElementById('secret-balance-form').addEventListener('submit', function(e){
+
+/* Get paid sheet */
+$('#btn-getpaid').addEventListener('click', function(){
+  openSheet('getpaid');
+});
+/* Pay sheet */
+$('#btn-pay').addEventListener('click', function(){
+  $('#ps-amt').textContent = formatRawAmount(payRaw, true);
+  $('#ps-amt').style.color = '#fff';
+  $('#ps-bt').textContent = 'Turn on Bluetooth';
+  $('#ps-turn').textContent = 'Turn on';
+  openSheet('paysheet');
+});
+$('#paysheet-x').addEventListener('click', function(){ closeSheet('paysheet'); });
+$('#ps-turn').addEventListener('click', function(){
+  $('#ps-bt').textContent = 'No one is nearby';
+  this.textContent = 'On';
+  showToast('Bluetooth is pretend. No one is nearby.');
+});
+$('#ps-sync').addEventListener('click', function(){
+  this.textContent = 'No contacts to sync';
+  showToast('No contacts were synced. Nothing was shared.');
+});
+$('#ps-input').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    var v = this.value.trim();
+    showToast(v ? ('No one named ' + v + ' exists. It\u2019s a joke.') : 'Nobody to pay. No money exists.');
+  }
+});
+
+/* Add money sheet */
+var asSelected = null; // "10" etc, or "custom"
+var asCustomRaw = '';
+var addSheetTimer = null;
+var asPayBtns = [$('#as-apple'), $('#as-debit')];
+function asCurrentValue(){
+  if (asSelected === null) return 0;
+  if (asSelected === 'custom') {
+    var n = parseFloat(asCustomRaw || '0');
+    return isFinite(n) ? n : 0;
+  }
+  return parseFloat(asSelected) || 0;
+}
+function updateAsButtons(){
+  var on = asCurrentValue() > 0;
+  asPayBtns.forEach(function(b){ b.classList.toggle('off', !on); });
+}
+function resetAddSheet(){
+  if (addSheetTimer) { clearTimeout(addSheetTimer); addSheetTimer = null; }
+  asSelected = null;
+  asCustomRaw = '';
+  $('#as-presets').classList.remove('hidden');
+  $('#as-custom').classList.add('hidden');
+  $$('#as-grid .as-opt').forEach(function(b){ b.classList.remove('sel'); });
+  asPayBtns.forEach(function(b){
+    b.classList.remove('working', 'off');
+    b.textContent = b.id === 'as-apple' ? 'Add money with Apple Pay' : 'Add money from debit card';
+  });
+  // restore apple logo on apple button
+  asPayBtns[0].innerHTML = '<svg viewBox="0 0 19 22" fill="currentColor" aria-hidden="true"><path d="M15.9 11.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-1.9-1.6-.1-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.4 4.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.2-.6 3-1.5z"/></svg>Add money with Apple Pay';
+  $('#as-amount').textContent = '$0';
+  updateAsButtons();
+}
+$('#as-grid').addEventListener('click', function(e){
+  var b = e.target.closest('.as-opt');
+  if (!b) return;
+  var amt = b.dataset.amt;
+  if (amt === 'custom') {
+    asSelected = 'custom';
+    asCustomRaw = '';
+    $$('#as-grid .as-opt').forEach(function(x){ x.classList.remove('sel'); });
+    $('#as-presets').classList.add('hidden');
+    $('#as-custom').classList.remove('hidden');
+    $('#as-amount').textContent = '$0';
+    updateAsButtons();
+    return;
+  }
+  asSelected = amt;
+  $$('#as-grid .as-opt').forEach(function(x){ x.classList.toggle('sel', x === b); });
+  updateAsButtons();
+});
+function asInput(key){
+  if (key === 'bs') { asCustomRaw = asCustomRaw.slice(0, -1); return; }
+  if (key === '.') {
+    if (asCustomRaw.indexOf('.') >= 0) return;
+    asCustomRaw = (asCustomRaw === '' ? '0' : asCustomRaw) + '.';
+    return;
+  }
+  if (asCustomRaw.indexOf('.') >= 0) {
+    if (asCustomRaw.split('.')[1].length >= 2) return;
+    if ((asCustomRaw.split('.')[0].replace(/^0+/, '')).length >= 7) return;
+    asCustomRaw += key;
+    return;
+  }
+  var digits = asCustomRaw.replace(/^0+/, '');
+  if (digits === '') { asCustomRaw = key; return; }
+  if (digits.length >= 7) return;
+  asCustomRaw = digits + key;
+}
+$('#as-kpad').addEventListener('click', function(e){
+  var b = e.target.closest('.as-key');
+  if (!b) return;
+  asInput(b.dataset.ask);
+  $('#as-amount').textContent = formatRawAmount(asCustomRaw, true);
+  updateAsButtons();
+  restartAnim($('#as-amount'), 'pop');
+});
+$('#as-back').addEventListener('click', function(){
+  asSelected = null;
+  asCustomRaw = '';
+  $('#as-custom').classList.add('hidden');
+  $('#as-presets').classList.remove('hidden');
+  $$('#as-grid .as-opt').forEach(function(x){ x.classList.remove('sel'); });
+  updateAsButtons();
+});
+asPayBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if (btn.classList.contains('off') || btn.classList.contains('working') || addSheetTimer) return;
+    var label = btn.innerHTML;
+    asPayBtns.forEach(function(b){ b.classList.add('working'); });
+    btn.innerHTML = 'Adding money\u2026';
+    addSheetTimer = setTimeout(function(){
+      addSheetTimer = null;
+      closeSheet('addsheet');
+      showToast('No money exists. Nothing was added.');
+    }, 950);
+  });
+});
+
+/* ---------------- Add money full flow ---------------- */
+var afRaw = '20';
+var afFresh = true;
+var afTimer = null;
+var afAmountEl = $('#af-amount');
+var afBtns = [$('#af-apple'), $('#af-debit')];
+function renderAf(){
+  afAmountEl.textContent = formatRawAmount(afRaw, true);
+  fitFont(afAmountEl, 62, 34, window.innerWidth - 32);
+}
+function resetAddFlow(){
+  if (afTimer) { clearTimeout(afTimer); afTimer = null; }
+  afRaw = '20';
+  afFresh = true;
+  afBtns.forEach(function(b){
+    b.classList.remove('working');
+    b.innerHTML = b.id === 'af-apple'
+      ? '<svg viewBox="0 0 19 22" fill="currentColor" aria-hidden="true"><path d="M15.9 11.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-1.9-1.6-.1-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.4 4.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.2-.6 3-1.5z"/></svg>Add money with Apple Pay'
+      : 'Add money from debit card';
+  });
+  renderAf();
+}
+function afInput(key){
+  if (key === 'bs') {
+    if (afFresh) { afRaw = ''; afFresh = false; }
+    else afRaw = afRaw.slice(0, -1);
+    return;
+  }
+  if (key === '.') {
+    if (afFresh) { afRaw = '0.'; afFresh = false; return; }
+    if (afRaw.indexOf('.') >= 0) return;
+    afRaw = (afRaw === '' ? '0' : afRaw) + '.';
+    return;
+  }
+  if (afFresh) { afRaw = key; afFresh = false; return; }
+  if (afRaw.indexOf('.') >= 0) {
+    var p = afRaw.split('.');
+    if (p[1].length >= 2) return;
+    if (p[0].replace(/^0+/, '').length >= 7) return;
+    afRaw += key;
+    return;
+  }
+  var digits = afRaw.replace(/^0+/, '');
+  if (digits === '') { afRaw = key; return; }
+  if (digits.length >= 7) return;
+  afRaw = digits + key;
+}
+$('#af-kpad').addEventListener('click', function(e){
+  var b = e.target.closest('.af-key');
+  if (!b) return;
+  afInput(b.dataset.af);
+  renderAf();
+  restartAnim(afAmountEl, 'pop');
+});
+afBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    if (afTimer || btn.classList.contains('working')) return;
+    if (!(parseFloat(afRaw || '0') > 0)) { showToast('Enter an amount first.'); return; }
+    afBtns.forEach(function(b){ b.classList.add('working'); });
+    var orig = btn.innerHTML;
+    btn.innerHTML = 'Adding money\u2026';
+    afTimer = setTimeout(function(){
+      afTimer = null;
+      afBtns.forEach(function(b){ b.classList.remove('working'); });
+      btn.innerHTML = orig;
+      showToast('No money exists. Nothing was added.');
+    }, 950);
+  });
+});
+
+/* ---------------- push buttons & specific flows ---------------- */
+$('#banner-btn').addEventListener('click', function(e){
+  e.stopPropagation();
+  openPush('cards');
+});
+$('#m-banner').addEventListener('click', function(){
+  openPush('cards');
+});
+$('#order-card-btn').addEventListener('click', function(){ openPush('cards'); });
+$('#btn-addmoney').addEventListener('click', function(){ openSheet('addsheet'); });
+
+/* Back button on Add money full flow already handled by data-back. Reset timers when hidden. */
+$('#ar-start').addEventListener('click', function(){
+  openPush('autoreloadset');
+});
+$('#bk-cta').addEventListener('click', function(){
+  openPush('cards');
+});
+$('#ord-cta').addEventListener('click', function(){
+  showToast('No card will be ordered. It\u2019s a joke.');
+});
+$('#fam-cta').addEventListener('click', function(){
+  showToast('No family account was created. No money exists.');
+});
+$('#vf-continue').addEventListener('click', function(){
+  showToast('There\u2019s nothing to verify. It\u2019s a joke.');
+});
+$('#cards-hero-btn').addEventListener('click', function(){
+  openPush('order');
+});
+$('#tr-cta').addEventListener('click', function(){
+  openPush('cards');
+});
+$$('#tr-seg button').forEach(function(b){
+  b.addEventListener('click', function(){
+    $$('#tr-seg button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    if (b.dataset.tr === 'bank') {
+      $('#tr-h').textContent = 'Bank transfer';
+      $('#tr-p1').textContent = 'Received in 2-3 business days.';
+      $('#tr-p2').textContent = 'Order your Cash App Card to get your bank transfer details.';
+      $('#tr-cta').textContent = 'Order Cash App Card';
+    } else {
+      $('#tr-h').textContent = 'Wire transfer';
+      $('#tr-p1').textContent = 'Wires are usually received within 1-2 business days.';
+      $('#tr-p2').textContent = 'Order your Cash App Card to get your wire transfer details.';
+      $('#tr-cta').textContent = 'Order Cash App Card';
+    }
+  });
+});
+
+/* Profile opens from any avatar */
+$$('.open-profile').forEach(function(b){
+  b.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    openPush('profile');
+  });
+});
+$('#close-profile').addEventListener('click', function(){
+  closePush('profile');
+  if (tab === 'activity') runActivitySpin(650);
+});
+$$('.open-settings').forEach(function(b){
+  b.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    openPush('settings');
+  });
+});
+$('#close-settings').addEventListener('click', function(){
+  closePush('settings');
+});
+
+/* Secret balance editor */
+$('#close-secret-balance').addEventListener('click', function(){
+  closePush('secret-balance');
+});
+$('#secret-balance-form').addEventListener('submit', function(e){
   e.preventDefault();
-  var n = parseBalanceInput(secretInput.value);
-  if (n === null) { showToast('Enter a balance from $0 to $9,999,999.99.'); return; }
-  saveBalance(n);
-  closeOverlay('secret-balance');
+  var input = $('#secret-balance-input');
+  var n = parseBalanceInput(input.value);
+  if (n === null) {
+    showToast('Enter a balance from $0 to $9,999,999.99.');
+    return;
+  }
+  try { localStorage.setItem(BALANCE_KEY, String(n)); } catch (err) {}
+  updateBalances(true);
+  closePush('secret-balance');
   showToast('Balance saved.');
 });
-document.getElementById('secret-balance-reset').addEventListener('click', function(){
-  try { localStorage.removeItem(BALANCE_KEY); } catch (e) {}
-  applyBalance();
-  secretInput.value = formatBalance(DEFAULT_BALANCE).slice(1);
+$('#secret-balance-reset').addEventListener('click', function(){
+  try { localStorage.removeItem(BALANCE_KEY); } catch (err) {}
+  updateBalances(true);
+  $('#secret-balance-input').value = formatBalance(DEFAULT_BALANCE).slice(1);
   showToast('Balance reset.');
 });
 
-var pressTimer = null;
-function startPress(e){
-  if (e.type === 'pointerdown' && e.button && e.button !== 0) return;
-  if (pressTimer) clearTimeout(pressTimer);
-  pressTimer = setTimeout(function(){
-    showToast('Still ' + formatBalance(storedBalance()) + '. Still fake.');
-    pressTimer = null;
-  }, 550);
-}
-function cancelPress(){ if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } }
-bal.addEventListener('pointerdown', startPress);
-bal.addEventListener('pointerup', cancelPress);
-bal.addEventListener('pointerleave', cancelPress);
-bal.addEventListener('pointercancel', cancelPress);
-bal.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-
-// Pay keypad
-var amount = '';
-var payAmountEl = document.getElementById('pay-amount');
-function renderPay(){ payAmountEl.textContent = '$' + (amount === '' ? '0' : amount); }
-function tapKey(key){
-  if (key === '\u232B') {
-    if (amount.length) amount = amount.slice(0, -1);
-  } else if (key === '.') {
-    if (amount.indexOf('.') === -1 && amount.length > 0) amount += '.';
-  } else {
-    var dot = amount.indexOf('.');
-    if (dot >= 0 && amount.length - (dot + 1) >= 2) { renderPay(); return; }
-    if (amount === '0') amount = '';
-    if (amount.length >= 7) { renderPay(); return; }
-    amount += key;
-  }
-  renderPay();
-}
-document.getElementById('keypad').addEventListener('click', function(e){
-  var b = e.target.closest('[data-key]');
-  if (b) tapKey(b.dataset.key);
+/* ---------------- global safeguards ---------------- */
+document.addEventListener('contextmenu', function(e){
+  if (e.target instanceof Element && e.target.closest('input')) return;
+  e.preventDefault();
+});
+window.addEventListener('resize', function(){
+  fitBalanceAmounts();
+  fitPayAmount();
 });
 
+/* ---------------- boot ---------------- */
+(function boot(){
+  document.body.dataset.tab = 'activity';
+  // Paint icons inside cloned/static content again in case anything was missed.
+  paintIcons();
+  // Initial Activity spinner, exactly like the cold open in the reference video.
+  var sp = $('#act-loading'), ct = $('#act-content');
+  if (sp) sp.classList.remove('hidden');
+  if (ct) ct.classList.add('hidden');
+  runActivitySpin(900);
+  updateBalances(false);
+  // Make sure the service worker is refreshed.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
 </script>
 </body>
 </html>
