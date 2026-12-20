@@ -59,7 +59,7 @@ input{font-family:inherit}
 
 /* ============ BOTTOM BAR ============ */
 #bottombar{
-  position:absolute;left:50%;bottom:calc(5px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  position:absolute;left:50%;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px));transform:translateX(-50%);
   width:272px;height:62px;border-radius:31px;
   background:rgba(30,30,32,.82);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
   border:.5px solid rgba(255,255,255,.10);
@@ -67,12 +67,12 @@ input{font-family:inherit}
   box-shadow:0 6px 22px rgba(0,0,0,.35);
 }
 body.bar-hidden #bottombar{opacity:0;pointer-events:none}
-body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px))}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #bottombar button{flex:1;display:flex;align-items:center;justify-content:center;height:100%}
 .tb-icon{width:58px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:25px;color:#8E8E93;transition:background .22s,color .22s,width .22s}
 .tb-icon i.ic svg{stroke-width:2.1}
 #bottombar button.sel .tb-icon{background:rgba(120,120,128,.36);color:#fff}
-body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;bottom:max(0px,calc(env(safe-area-inset-bottom) - 36px))}
+body[data-tab="pay"] #bottombar{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 body[data-tab="pay"] #bottombar .tb-icon{color:rgba(0,0,0,.82);width:58px;background:transparent}
 body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--payDark);width:84px;border-radius:26px;height:52px}
 
@@ -530,7 +530,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
-<body data-tab="activity">
+<body data-tab="pay">
 
 <!-- ============ SVG SPRITE ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -719,7 +719,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 </svg>
 
 <!-- ============ ACTIVITY ============ -->
-<main id="screen-activity" class="screen">
+<main id="screen-activity" class="screen hidden">
   <div class="wrap" id="act-normal">
     <header class="topbar act-top">
       <h1>Activity</h1>
@@ -778,7 +778,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 </main>
 
 <!-- ============ PAY ============ -->
-<main id="screen-pay" class="screen hidden">
+<main id="screen-pay" class="screen">
   <div class="pay-wrap">
     <div class="pay-top">
       <button class="pay-circle" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
@@ -936,8 +936,8 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 <!-- ============ BOTTOM BAR ============ -->
 <nav id="bottombar">
   <button data-tab="money"><span class="tb-icon"><i class="ic" data-icon="house"></i></span></button>
-  <button data-tab="pay"><span class="tb-icon"><i class="ic" data-icon="dollarsign"></i></span></button>
-  <button data-tab="activity" class="sel"><span class="tb-icon"><i class="ic" data-icon="clock"></i></span></button>
+  <button data-tab="pay" class="sel"><span class="tb-icon"><i class="ic" data-icon="dollarsign"></i></span></button>
+  <button data-tab="activity"><span class="tb-icon"><i class="ic" data-icon="clock"></i></span></button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1769,7 +1769,7 @@ document.addEventListener('click', function(e){
 });
 
 /* ---------------- tabs ---------------- */
-var tab = 'activity';
+var tab = 'pay';
 var actTimer = null, moneyTimer = null;
 
 function runActivitySpin(delay){
@@ -2390,14 +2390,10 @@ window.addEventListener('resize', function(){
 
 /* ---------------- boot ---------------- */
 (function boot(){
-  document.body.dataset.tab = 'activity';
   // Paint icons inside cloned/static content again in case anything was missed.
   paintIcons();
-  // Initial Activity spinner, exactly like the cold open in the reference video.
-  var sp = $('#act-loading'), ct = $('#act-content');
-  if (sp) sp.classList.remove('hidden');
-  if (ct) ct.classList.add('hidden');
-  runActivitySpin(900);
+  // The app opens on the green Pay screen; Activity runs its spinner the first time it is opened.
+  switchTab('pay', false);
   updateBalances(false);
   // Make sure the service worker is refreshed.
   if ('serviceWorker' in navigator) {
