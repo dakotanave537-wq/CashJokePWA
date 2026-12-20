@@ -528,6 +528,286 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 
 /* misc anims */
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ============================================================
+   v11 — video 2 additions: banner cycle, gallery, promos,
+   taxes, USDC/phone, referral, activity results, profile
+   subscreens, get-paid sheets, camera/email/account sheets
+   ============================================================ */
+
+/* ---- Money banner autumn state ---- */
+.m-banner{transition:height .35s cubic-bezier(.2,.8,.2,1),background .5s ease}
+.m-banner .b-autumn{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.m-banner .b-autumn svg{position:absolute;display:block}
+.m-banner .b-lines,.m-banner .b-specks{transition:opacity .8s ease}
+.m-banner.autumn{background:linear-gradient(115deg,#20222A 0%,#17181D 42%,#26221B 72%,#3A2A14 100%);animation:none}
+.m-banner.autumn .b-lines,.m-banner.autumn .b-specks{opacity:0}
+.m-banner.autumn .b-autumn{opacity:1}
+
+/* ---- Card gallery (full-screen pages) ---- */
+#gallery .flow-scroll{overflow:hidden}
+.gal-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-page{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:calc(18px + env(safe-area-inset-top)) 0 calc(112px + env(safe-area-inset-bottom))}
+.gal-page::-webkit-scrollbar{display:none}
+.gal-x{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top));z-index:8}
+.gal-h{font-size:33px;font-weight:600;letter-spacing:-.9px;line-height:1.07;margin:0;padding:0 22px}
+.gal-art{position:relative;height:420px;margin:8px 0 0;overflow:hidden}
+.gal-art svg{position:absolute;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.ga-teal{right:-22px;top:-18px;width:178px;height:232px;transform:rotate(32deg)}
+.ga-pink{left:-18px;top:78px;width:136px;height:184px;transform:rotate(-22deg)}
+.ga-lime{right:-14px;top:206px;width:146px;height:188px;transform:rotate(18deg)}
+.ga-heart{left:34px;top:26px;width:110px;height:104px;transform:rotate(8deg)}
+.ga-wand{left:130px;top:96px;width:150px;height:264px;transform:rotate(-30deg)}
+.ga-dark{left:20px;top:296px;width:150px;height:116px;transform:rotate(-12deg)}
+.ga2-teal{left:-26px;top:58px;width:188px;height:244px;transform:rotate(-26deg)}
+.ga2-pink{right:-20px;top:30px;width:156px;height:208px;transform:rotate(24deg)}
+.ga2-lime{left:70px;top:150px;width:170px;height:214px;transform:rotate(10deg)}
+.ga2-heart{right:22px;top:214px;width:104px;height:98px;transform:rotate(12deg)}
+.ga2-wand{right:120px;top:94px;width:118px;height:202px;transform:rotate(26deg)}
+.ga2-dark{left:28px;top:322px;width:136px;height:104px;transform:rotate(14deg)}
+.gal-chips{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 16px;margin-top:-8px;position:relative;z-index:2}
+.gal-chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:22px;background:#1B1B1D;font-size:16px;font-weight:600;letter-spacing:-.15px;line-height:1.22;color:#fff;text-align:left}
+.gal-chip:active{background:#2A2A2C}
+.gal-chip .ic{font-size:17px;color:#00D632}
+.gal-chip.more{background:transparent;border:1.5px solid #333336}
+.gal-cta{position:absolute;left:16px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:6}
+.gal-note{font-size:15px;color:#8E8E93;padding:0 22px;margin-top:10px}
+.gal-dots{position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:7px;z-index:7;pointer-events:none}
+.gal-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .2s,transform .2s}
+.gal-dots span.on{background:#fff;transform:scale(1.15)}
+
+/* ---- Generic promo screen ---- */
+.pr-hero{height:250px;display:flex;align-items:center;justify-content:center;margin-top:6px;padding:0 16px}
+.pr-hero svg{display:block;max-width:100%;max-height:250px}
+.pr-inner{padding:0 16px}
+.pr-title{font-size:40px;font-weight:400;letter-spacing:-1.1px;line-height:1.06;margin:8px 0 0}
+.pr-p{font-size:18.5px;line-height:1.34;margin:14px 0 0;letter-spacing:-.2px;color:#F2F2F5}
+.pr-rows{margin-top:28px;display:flex;flex-direction:column;gap:24px}
+.pr-row{display:flex;gap:18px;align-items:flex-start}
+.pr-row > .ic{font-size:24px;width:26px;height:28px;margin-top:1px;flex:none}
+.pr-row i.ic svg{stroke-width:1.9}
+.pr-rt{font-size:19.5px;font-weight:600;letter-spacing:-.25px;line-height:1.22}
+.pr-rb{font-size:17px;line-height:1.32;margin-top:3px;color:#D9D9DE;letter-spacing:-.1px}
+.pr-earn{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.pr-big{font-size:58px;font-weight:700;letter-spacing:-2.2px;line-height:1;padding:0 16px}
+.pr-card{margin:18px 16px 0;border:1px solid #2D2D30;border-radius:22px;padding:14px 14px 16px;background:#0A0A0B}
+.pr-card-art{height:168px;border-radius:14px;background:#F4F4F5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pr-card-t{font-size:24px;font-weight:700;letter-spacing:-.4px;margin:16px 4px 0}
+.pr-card-p{font-size:17px;line-height:1.34;color:#D9D9DE;margin:6px 4px 0;letter-spacing:-.1px}
+.pr-card-btn{margin-top:16px}
+
+/* ---- Cash App Taxes ---- */
+.tx-chips{display:flex;gap:8px;overflow-x:auto;padding:20px 16px 0;scrollbar-width:none}
+.tx-chips::-webkit-scrollbar{display:none}
+.tx-chip{flex:none;height:38px;padding:0 16px;border-radius:19px;background:#1B1B1D;font-size:15px;font-weight:600;color:#C7C7CC;transition:background .2s,color .2s}
+.tx-chip.on{background:#fff;color:#000}
+.tx-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:6px}
+.tx-slides::-webkit-scrollbar{display:none}
+.tx-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 16px;scroll-snap-stop:always}
+.tx-art{height:236px;display:flex;align-items:center;justify-content:center}
+.tx-art svg{max-width:100%;max-height:230px;display:block}
+.tx-h{font-size:32px;font-weight:600;letter-spacing:-.8px;line-height:1.1;margin:12px 0 0}
+.tx-p{font-size:18px;line-height:1.34;color:#D9D9DE;margin:12px 0 0;letter-spacing:-.1px}
+.tx-tools-h{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:28px 0 6px}
+.tx-tool{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;text-align:left}
+.tx-tool + .tx-tool{border-top:1px solid #222224}
+.tx-tool .tx-ti{width:42px;height:42px;border-radius:50%;background:#1B1B1D;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.tx-tool .tx-tt{flex:1;min-width:0}
+.tx-tool .tx-tt b{display:block;font-size:18px;font-weight:600;letter-spacing:-.15px}
+.tx-tool .tx-tt span{display:block;font-size:15px;color:#9A9AA0;margin-top:2px;line-height:1.3}
+.tx-div{height:1px;background:#242426;margin:22px 0 0}
+
+/* ---- Phone entry (USDC flow) ---- */
+#phoneentry .flow-scroll{display:flex;flex-direction:column;padding-bottom:0}
+.pe-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.pe-title{font-size:32px;font-weight:700;letter-spacing:-.7px;line-height:1.1;margin:22px 16px 0}
+.pe-field{display:flex;align-items:center;height:58px;margin:26px 16px 0;border:1.6px solid #fff;border-radius:10px;padding:0 14px;font-size:22px;font-weight:500;letter-spacing:-.1px}
+.pe-plus{color:#fff}
+.pe-num{margin-left:1px}
+.pe-caret{width:2px;height:26px;background:#fff;margin-left:2px;border-radius:1px;animation:blink 1.05s steps(1) infinite}
+.pe-grow{flex:1;min-height:24px}
+.pe-next{margin:0 16px;height:54px;border-radius:27px;background:#fff;color:#000;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;width:calc(100% - 32px);transition:transform .12s,opacity .15s}
+.pe-next:active{transform:scale(.985);filter:brightness(.92)}
+.pe-kpad{margin-top:14px;background:#1A1A1C;border-radius:14px 14px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pe-key{height:52px;border-radius:8px;background:#333336;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.pe-key:active{background:#48484C}
+.pe-key b{font-size:24px;font-weight:500}
+.pe-key span{font-size:9.5px;font-weight:600;letter-spacing:1.2px;color:#D9D9DE;margin-top:3px;height:10px}
+.pe-key.blank{background:transparent;box-shadow:none;pointer-events:none}
+.pe-key svg{width:26px;height:26px}
+
+/* ---- Referral promo ---- */
+.rf-art{height:292px;display:flex;align-items:center;justify-content:center;margin-top:16px;padding-top:10px}
+.rf-art svg{width:280px;height:270px;display:block}
+.rf-inner{padding:0 20px}
+.rf-h{font-size:38px;font-weight:500;letter-spacing:-1px;line-height:1.08;margin:10px 0 0;color:#F2F2F5}
+.rf-sub{font-size:17px;font-weight:600;margin:26px 0 0;letter-spacing:-.15px}
+.rf-step{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.rf-num{width:24px;height:24px;border-radius:50%;background:#1F1F21;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#D9D9DE;flex:none;margin-top:1px}
+.rf-tx{font-size:17px;line-height:1.36;color:#D9D9DE;letter-spacing:-.1px}
+
+/* ---- Detail (settings subscreens) ---- */
+.dt-body{padding:6px 16px 70px}
+.dt-body .ov-top{position:relative;margin:0 -16px}
+.dt-h{font-size:25px;font-weight:700;letter-spacing:-.45px;line-height:1.16;margin:26px 0 0}
+.dt-h.first{margin-top:14px}
+.dt-p{font-size:17px;line-height:1.34;margin:10px 0 0;color:#F0F0F2;letter-spacing:-.1px}
+.dt-p.muted{color:#8E8E93}
+.dt-rows{margin-top:14px;display:flex;flex-direction:column}
+.dt-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;width:100%;text-align:left}
+.dt-row:active .dt-rt{opacity:.65}
+.dt-ri{width:26px;height:28px;font-size:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px;color:#fff}
+.dt-ri.inv{visibility:hidden}
+.dt-rtx{flex:1;min-width:0;padding-right:4px}
+.dt-rt{display:block;font-size:19px;font-weight:600;letter-spacing:-.2px;line-height:1.24}
+.dt-rs{display:block;font-size:15.5px;line-height:1.32;color:#E4E4E7;margin-top:2px;letter-spacing:-.05px}
+.dt-rs.dim{color:#8E8E93}
+.dt-right{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:#F2F2F5;flex:none;margin-top:2px;white-space:nowrap}
+.dt-right .lr-chev,.dt-row > .lr-chev{font-size:15px;color:#C7C7CC;margin-top:3px}
+.dt-pill{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:19px;background:#2A2A2D;font-size:16px;font-weight:600;color:#fff;flex:none;letter-spacing:-.1px}
+.dt-pill:active{background:#3A3A3D}
+.dt-pill.red{background:rgba(255,69,58,.16);color:#FF453A}
+.dt-pill.off{background:#1D1D1F;color:#636366}
+.dt-div{height:1px;background:#242426;margin:20px 0 0}
+.dt-card{border:1px solid #2C2C2E;border-radius:20px;margin-top:16px;overflow:hidden}
+.dt-card.center{padding:22px 20px 0;text-align:center}
+.dt-shield{width:62px;height:62px;border-radius:50%;background:#00D632;color:#000;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
+.dt-cardtx{font-size:17.5px;font-weight:600;line-height:1.32;letter-spacing:-.15px;margin:16px auto 0;max-width:300px}
+.dt-split{display:flex;margin:22px -20px 0;border-top:1px solid #2C2C2E}
+.dt-split button{flex:1;height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;letter-spacing:-.15px}
+.dt-split button + button{border-left:1px solid #2C2C2E;color:#fff}
+.dt-split button.dim{color:#8E8E93}
+.dt-fav-ic{width:68px;height:68px;border-radius:50%;background:#0FA31C;display:flex;align-items:center;justify-content:center;font-size:32px;color:#000;margin-top:26px}
+.dt-fav-h{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.08;color:#8E8E93;margin:14px 0 0}
+.dt-fav-p{font-size:18px;line-height:1.34;color:#E5E5EA;margin:12px 0 0}
+.dt-bottom{position:absolute;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6}
+.dt-bottom .cta-pill.off{background:#8E8E93;color:#1C1C1E;pointer-events:none}
+.dt-option{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;text-align:left}
+.dt-option + .dt-option{border-top:1px solid #222224}
+.dt-radio{width:24px;height:24px;border-radius:50%;border:2px solid #636366;display:flex;align-items:center;justify-content:center;flex:none}
+.dt-option.sel .dt-radio{border-color:#00D632;background:#00D632;color:#000}
+.dt-option.sel .dt-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:#000}
+.dt-opt-t{flex:1;font-size:19px;font-weight:600;letter-spacing:-.2px}
+.dt-mono{font-family:"Cash Sans Mono",ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.62;color:#A9A9AE;margin:18px 0 0;letter-spacing:-.1px}
+.dt-dev{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #242426}
+.dt-dev .ic{font-size:26px;flex:none}
+.dt-dev b{display:block;font-size:18px;font-weight:600}
+.dt-dev span{display:block;font-size:14.5px;color:#9A9AA0;margin-top:2px}
+.dt-link{color:#00D632}
+.dt-emailrow{display:flex;align-items:center;gap:12px;margin-top:16px}
+.dt-emailrow input{flex:1;min-width:0;height:52px;border-radius:14px;background:#1C1C1E;border:1px solid #333336;color:#fff;font-size:17px;padding:0 14px;outline:0;user-select:text;-webkit-user-select:text}
+.dt-emailrow input:focus{border-color:#fff}
+
+/* ---- Get paid flow sheet ---- */
+.gp-back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:8px 0 0 14px;color:#fff}
+.gp-back i.ic{font-size:22px}
+.gpf-inner{padding:0 20px}
+.gpf-title{font-size:31px;font-weight:700;letter-spacing:-.7px;line-height:1.12;margin:10px 0 0}
+.gpf-title .dim{color:#8E8E93}
+.gpf-amt{font-size:64px;font-weight:700;letter-spacing:-2.4px;line-height:1.1;margin:6px 0 0;white-space:nowrap}
+.gpf-search{display:flex;align-items:center;gap:9px;height:44px;border-radius:22px;background:#1C1C1E;padding:0 15px;margin:20px 0 0;color:#8E8E93;font-size:17px}
+.gpf-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:17px;height:100%;padding:0;user-select:text;-webkit-user-select:text}
+.gpf-search input::placeholder{color:#8E8E93}
+.gpf-kpad{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 12px 0}
+.gpf-key{height:64px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:400;color:#fff;border-radius:32px}
+.gpf-key:active{background:#1C1C1E}
+.gpf-key svg{width:25px;height:25px}
+.gpf-next{width:calc(100% - 32px);margin:10px 16px 0;height:56px;border-radius:28px;background:#fff;color:#000;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:transform .12s,filter .15s}
+#gpflow .ps-card{margin-left:0;margin-right:0}
+.gpf-next:active{transform:scale(.985);filter:brightness(.92)}
+.gpf-pad{height:26px}
+
+/* ---- Choose account sheet ---- */
+.acc-h{font-size:31px;font-weight:700;letter-spacing:-.7px;padding:14px 20px 0}
+.acc-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;text-align:left}
+.acc-av{position:relative;width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:600;color:#fff;flex:none}
+.acc-av .acc-chk{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#1C1C1E;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+.acc-plus{width:46px;height:46px;border-radius:50%;background:#1F1F21;display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.acc-name{font-size:19px;font-weight:600;letter-spacing:-.2px}
+.acc-tag{font-size:16px;color:#8E8E93;margin-top:1px}
+.acc-row.dim{opacity:.55}
+
+/* ---- Photo action sheet + camera alert ---- */
+#photosheet{background:rgba(0,0,0,.45);justify-content:center;align-items:center}
+#photosheet .sheet{width:calc(100% - 64px);max-width:330px;border-radius:24px;background:rgba(44,44,46,.92);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);padding:12px;transform:scale(1.06);opacity:0;transition:transform .24s cubic-bezier(.2,.9,.3,1),opacity .2s ease;max-height:none}
+#photosheet.open .sheet{transform:none;opacity:1}
+.ph-btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:18px;background:rgba(120,120,128,.32);font-size:19px;font-weight:600;letter-spacing:-.2px;color:#fff;margin-top:10px}
+.ph-btn:first-child{margin-top:0}
+.ph-btn:active{background:rgba(120,120,128,.48)}
+.ph-btn.bold{font-weight:700}
+#camalert{position:absolute;inset:0;z-index:140;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s ease;padding:0 28px}
+#camalert.open{opacity:1;visibility:visible}
+.ca-box{width:272px;border-radius:15px;background:rgba(44,44,46,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:hidden;text-align:center;transform:scale(1.05);transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+#camalert.open .ca-box{transform:none}
+.ca-in{padding:19px 16px 15px}
+.ca-title{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.ca-msg{font-size:13px;line-height:1.32;color:#E5E5EA;margin-top:4px}
+.ca-box button{display:flex;align-items:center;justify-content:center;width:100%;height:44px;font-size:17px;color:#fff;border-top:.5px solid rgba(255,255,255,.16)}
+.ca-box button:active{background:rgba(255,255,255,.08)}
+.ca-box button.bold{font-weight:600}
+
+/* ---- Email required sheet ---- */
+.em-inner{padding:0 20px}
+.em-h{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:14px 0 0}
+.em-p{font-size:16px;line-height:1.36;color:#C7C7CC;margin:10px 0 0}
+.em-field{display:flex;align-items:center;height:54px;border:1.5px solid #3A3A3D;border-radius:14px;background:#141416;padding:0 15px;margin-top:18px}
+.em-field:focus-within{border-color:#fff}
+.em-field input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:0;user-select:text;-webkit-user-select:text}
+.em-field input::placeholder{color:#636366}
+.em-btn{margin-top:16px;height:54px;border-radius:27px;background:#fff;color:#000;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;width:100%}
+.em-btn:active{filter:brightness(.9)}
+.em-note{font-size:12px;color:#636366;text-align:center;margin-top:12px}
+.em-pad{height:26px}
+
+/* ---- Activity search results ---- */
+.search-field{position:relative}
+.search-clear{width:24px;height:24px;border-radius:50%;background:#48484A;color:#1C1C1E;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:2px}
+.search-clear i.ic{font-size:10px;color:#1C1C1E}
+.search-clear:active{background:#636366}
+.sres{position:relative;padding:4px 16px calc(330px + env(safe-area-inset-bottom));max-height:calc(100% - 72px);overflow-y:auto;scrollbar-width:none}
+.sres::-webkit-scrollbar{display:none}
+.sres.loading{min-height:210px}
+.sres-spin{display:flex;justify-content:center;padding-top:74px}
+.sres-spin .dots-spinner{width:34px;height:34px}
+.sres-h{font-size:24px;font-weight:700;letter-spacing:-.4px;margin:18px 0 4px}
+.sres-person{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;text-align:left}
+.sres-person:active{opacity:.7}
+.sp-av{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#000;flex:none;overflow:hidden}
+.sp-av.grad{background:radial-gradient(circle at 30% 25%,#F25A6B 0%,#B0245C 38%,#3B1E6E 72%,#10131F 100%);color:#fff}
+.sp-name{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:600;letter-spacing:-.15px;line-height:1.22}
+.sp-name .bcase{font-size:13px;color:#00D632;display:inline-flex}
+.sp-tag{font-size:15px;color:#C7C7CC;margin-top:1px}
+.sres-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px 0 6px;font-size:17px;font-weight:500;color:#8E8E93}
+.sres-more i.ic{font-size:12px}
+.sres-empty{font-size:16px;color:#8E8E93;text-align:center;margin-top:34px;padding:0 30px;line-height:1.4}
+.kbd-suggest{gap:4px;padding:0 4px}
+.kbd-suggest button{flex:1;height:40px;border-radius:9px;background:transparent;color:#fff;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;display:flex;align-items:center;justify-content:center}
+.kbd-suggest button.sg-quote{color:#C7C7CC}
+.kbd-suggest button.on{background:#3A3A3C;color:#fff}
+.kbd-suggest button:active{background:#48484A}
+.kbd-suggest .sg-sep{width:1px;height:20px;background:#3A3A3C;flex:none}
+
+/* ---- Pay error notice ---- */
+.pay-error{display:none;align-items:center;justify-content:center;gap:7px;margin:0 auto 4px;padding:7px 15px;border-radius:17px;background:rgba(0,0,0,.22);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.1px;width:max-content;max-width:calc(100% - 32px)}
+.pay-error.show{display:flex;animation:errIn .26s cubic-bezier(.3,1.25,.5,1) both}
+.pay-error .ic{font-size:16px}
+@keyframes errIn{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+
+/* ---- v11 detail helpers ---- */
+.dt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px;padding:14px 16px 0}
+.dt-top-title{font-size:18px;font-weight:600;letter-spacing:-.2px;text-align:center;flex:1}
+.dt-sec{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:700;letter-spacing:-.25px;margin:26px 0 0}
+.dt-copy{width:34px;height:34px;border-radius:50%;background:#1C1C1E;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.dt-copy:active{background:#2C2C2E}
+.dt-plus{width:42px;height:42px;border-radius:50%;background:#1B1B1D;display:inline-flex;align-items:center;justify-content:center;font-size:19px;color:#fff;flex:none}
+.dt-note{font-size:14px;line-height:1.4;color:#8E8E93;margin:18px 0 0}
+.dt-title-lg{font-size:32px;font-weight:700;letter-spacing:-.8px;line-height:1.1;margin:22px 0 0}
+.dt-art{height:210px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.dt-art svg{max-width:100%;max-height:210px;display:block}
+.dt-card.blk{padding:0 16px 16px;text-align:left}
+.dt-card .pr-card-art{margin-top:14px}
+@media (max-width:360px){.gpf-amt{font-size:56px}.rf-h{font-size:34px}}
 </style>
 </head>
 <body data-tab="pay">
@@ -758,7 +1038,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       </svg>
       <div class="act-title">Nothing here!</div>
       <div class="act-sub">Your future activity will be organized here.</div>
-      <button class="act-invite" data-toast="No invite. No $5. It's a joke.">Invite friends, get $5!</button>
+      <button class="act-invite" data-open="referral">Invite friends, get $5!</button>
       <div style="height:calc(120px + env(safe-area-inset-bottom))"></div>
     </div>
   </div>
@@ -769,11 +1049,12 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <div class="search-field">
         <i class="ic" data-icon="search"></i>
         <span id="search-ph" class="search-ph">Search</span><span id="search-txt" class="search-txt hidden"></span><span id="search-caret" class="caret hidden"></span>
+        <button class="search-clear hidden" id="search-clear" aria-label="Clear search"><i class="ic" data-icon="xmark"></i></button>
       </div>
     </div>
     <div id="search-hint" class="search-hint">Try searching people, businesses, stocks, app features, or transactions</div>
     <div id="search-empty" class="search-empty hidden"></div>
-    <div style="height:calc(330px + env(safe-area-inset-bottom))"></div>
+    <div id="search-results" class="sres hidden"></div>
   </div>
 </main>
 
@@ -797,6 +1078,8 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <div class="krow"><button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button></div>
       <div class="krow"><button class="key" data-key=".">.</button><button class="key" data-key="0">0</button><button class="key bs" data-key="&#9003;"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.5 5 8 12l7.5 7" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
+
+    <div class="pay-error" id="pay-error"><i class="ic" data-icon="exclamationmark.circle" data-fill></i><span id="pay-error-txt">$1 is the minimum to send</span></div>
 
     <div class="pay-actions">
       <button id="btn-getpaid">Get paid</button>
@@ -842,6 +1125,28 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
           <path d="M18 14q9 7 0 14M36 14q-9 7 0 14" stroke="#6E6E76" stroke-width="1.3" fill="none"/>
         </svg>
         <button class="b-pill" id="banner-btn"><i class="ic" data-icon="creditcard.fill" data-fill style="font-size:16px"></i>Get your free card</button>
+        <div class="b-autumn" aria-hidden="true">
+          <svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <defs>
+              <radialGradient id="auDisc" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#6E6E74"/><stop offset=".45" stop-color="#2A2A2E"/><stop offset="1" stop-color="#0B0B0D"/></radialGradient>
+              <linearGradient id="auLime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D7FA63"/><stop offset="1" stop-color="#8FD420"/></linearGradient>
+              <linearGradient id="auSilver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0F0F2"/><stop offset="1" stop-color="#8D8D93"/></linearGradient>
+            </defs>
+            <rect width="360" height="64" fill="#1B1C21"/>
+            <g fill="#B4491E" opacity=".92"><path d="M20 38c8-14 22-20 34-18-2 6-4 12-10 16 6 2 8 8 6 14-10-2-22-6-30-12z"/><path d="M70 56c2-10 10-16 18-18 0 6-2 12-6 16 6 0 10 4 10 10-8 0-16-2-22-8z" fill="#D9752A"/></g>
+            <path d="M0 58c30-10 60-8 88-2 26 5 48 6 74 2v6H0z" fill="#0C0C0E"/>
+            <path d="M168 64 C176 36 192 14 216 0 L238 0 C214 18 198 40 190 64 Z" fill="url(#auSilver)"/>
+            <circle cx="268" cy="34" r="40" fill="url(#auDisc)" stroke="#4D4D53" stroke-width="1.4"/>
+            <circle cx="268" cy="34" r="31" fill="none" stroke="#8C8C94" stroke-width="1.2" opacity=".55"/>
+            <path d="M250 22 L286 40 L256 56 Z" fill="none" stroke="#A6A6AE" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M258 46 L278 34 M254 30 L270 50" stroke="#BDBDC5" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="318" y="-16" width="74" height="70" rx="15" fill="url(#auLime)" transform="rotate(18 352 16)"/>
+            <rect x="332" y="-10" width="46" height="48" rx="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" transform="rotate(18 352 16)"/>
+            <path d="M300 64c8-12 20-18 34-18 10 0 20 4 26 10v8z" fill="#0B0B0D"/>
+            <g fill="#C4682B" opacity=".85"><path d="M126 58c0-10 8-18 18-20 0 8-2 14-8 18 6 0 10 2 12 6-8 2-16 0-22-4z"/></g>
+            <g fill="#F0B23C" opacity=".8"><circle cx="110" cy="14" r="2.2"/><circle cx="238" cy="12" r="1.8"/><circle cx="308" cy="24" r="2"/></g>
+          </svg>
+        </div>
       </div>
       <div class="b-curve"></div>
 
@@ -880,36 +1185,32 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 
       <div class="products">
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48EA66"/><stop offset="1" stop-color="#00C93B"/></linearGradient></defs><rect x="14" y="4" width="22" height="40" rx="5" fill="url(#phGrad)"/><path d="M14 18c4 3 9-2 14 0s5 2 8 1v12c-5 2-8-2-13 0s-7 1-9 0z" fill="#B9F58A" opacity=".72"/><rect x="20" y="7" width="10" height="3.4" rx="1.7" fill="#0B2E16"/><circle cx="25" cy="39" r="1.5" fill="#0B2E16" opacity=".55"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Cash App Mobile</span><span class="p-sub" style="display:block">Bring your number and get 1 month free</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="promo" data-promo="mobile"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48EA66"/><stop offset="1" stop-color="#00C93B"/></linearGradient></defs><rect x="14" y="4" width="22" height="40" rx="5" fill="url(#phGrad)"/><path d="M14 18c4 3 9-2 14 0s5 2 8 1v12c-5 2-8-2-13 0s-7 1-9 0z" fill="#B9F58A" opacity=".72"/><rect x="20" y="7" width="10" height="3.4" rx="1.7" fill="#0B2E16"/><circle cx="25" cy="39" r="1.5" fill="#0B2E16" opacity=".55"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Cash App Mobile</span><span class="p-sub" style="display:block">Bring your number and get 1 month free</span></span></button>
+          <button class="start-pill" data-open="promo" data-promo="mobile">Start</button>
         </div>
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(24 24 24)"><rect x="10" y="15" width="28" height="14" rx="2.5" fill="#B7E62F"/><circle cx="33" cy="22" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M15 19h11M15 22h11M15 25h7" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 24 24)"><rect x="9" y="16" width="28" height="14" rx="2.5" fill="#D2F441"/><circle cx="15" cy="23" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M21 20h10M21 23h10M21 26h6" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Stocks</span><span class="p-sub" style="display:block">Invest with $1</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="promo" data-promo="stocks"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(24 24 24)"><rect x="10" y="15" width="28" height="14" rx="2.5" fill="#B7E62F"/><circle cx="33" cy="22" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M15 19h11M15 22h11M15 25h7" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g><g transform="rotate(-28 24 24)"><rect x="9" y="16" width="28" height="14" rx="2.5" fill="#D2F441"/><circle cx="15" cy="23" r="3.2" fill="none" stroke="#26330D" stroke-width="1.5"/><path d="M21 20h10M21 23h10M21 26h6" stroke="#26330D" stroke-width="1.5" stroke-linecap="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Stocks</span><span class="p-sub" style="display:block">Invest with $1</span></span></button>
+          <button class="start-pill" data-open="promo" data-promo="stocks">Start</button>
         </div>
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 42 15v17.5L24 43 6 32.5V15z" fill="#1B1D1E" stroke="#A9AEB4" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 15l18 10 18-10M24 25v18" stroke="#A9AEB4" stroke-width="1.4" fill="none"/><g fill="#E9F2E4" stroke="#9AA39A" stroke-width=".8"><rect x="13" y="22" width="15" height="7" rx="1.4" transform="rotate(-10 20 25)"/><rect x="15" y="26" width="15" height="7" rx="1.4" transform="rotate(8 22 29)"/><rect x="18" y="19" width="14" height="7" rx="1.4" transform="rotate(22 25 22)"/></g><circle cx="27" cy="29" r="7.2" fill="#5FD44A"/><path d="M27 24.8v8.4M29.3 26.7c-.5-.8-1.4-1.2-2.4-1.2-1.2 0-2.2.7-2.2 1.7 0 1 .8 1.4 2.4 1.8 1.7.4 2.4.9 2.4 1.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.3-2.7-1.1" stroke="#0E3A12" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Pools</span><span class="p-sub" style="display:block">Collect money with anyone</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="promo" data-promo="pools"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 42 15v17.5L24 43 6 32.5V15z" fill="#1B1D1E" stroke="#A9AEB4" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 15l18 10 18-10M24 25v18" stroke="#A9AEB4" stroke-width="1.4" fill="none"/><g fill="#E9F2E4" stroke="#9AA39A" stroke-width=".8"><rect x="13" y="22" width="15" height="7" rx="1.4" transform="rotate(-10 20 25)"/><rect x="15" y="26" width="15" height="7" rx="1.4" transform="rotate(8 22 29)"/><rect x="18" y="19" width="14" height="7" rx="1.4" transform="rotate(22 25 22)"/></g><circle cx="27" cy="29" r="7.2" fill="#5FD44A"/><path d="M27 24.8v8.4M29.3 26.7c-.5-.8-1.4-1.2-2.4-1.2-1.2 0-2.2.7-2.2 1.7 0 1 .8 1.4 2.4 1.8 1.7.4 2.4.9 2.4 1.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.3-2.7-1.1" stroke="#0E3A12" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Pools</span><span class="p-sub" style="display:block">Collect money with anyone</span></span></button>
+          <button class="start-pill" data-open="promo" data-promo="pools">Start</button>
         </div>
-        <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 43c4-9 10-18 19-29" stroke="#6FD05C" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23 31c-5 0-8-2-9-6 4-.5 8 1 9 6z" fill="#4FBF4A"/><path d="M29 22c4 0 7-2 8-5-4-.4-7 1-8 5z" fill="#4FBF4A"/><path d="M31 6c-5 0-9 3-9 7.5 0 4.5 4 8 9 8s9-4 9-8.5c0-4-4-7-9-7z" fill="#F7F7F2"/><path d="M31 9.5c-3 0-5.2 1.7-5.2 4.3 0 2.8 2.4 4.8 5.4 4.8 3 0 5.4-2 5.4-4.8 0-2.4-2-4.3-4.8-4.3-2.4 0-4 1.4-4 3.2 0 1.8 1.5 3 3.4 3 1.7 0 2.9-1 2.9-2.3 0-1.1-.8-1.9-2-1.9" fill="none" stroke="#B7B7AE" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Savings</span><span class="p-sub" style="display:block">Up to 3.75% interest</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
-        </div>
-        <div class="product">
+<div class="product">
           <button class="p-main" data-open="family"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="22" height="30" rx="3.2" fill="#EEF23A" transform="rotate(-16 17 28)"/><path d="M10 22h10M10 26h7" stroke="#C7CA22" stroke-width="1.6" stroke-linecap="round"/><rect x="21" y="9" width="22" height="31" rx="3.2" fill="#F456B8" transform="rotate(12 32 24)"/><path d="M27 18c2-3 4 3 6 0s4 3 6 0M28 24c2-3 4 3 6 0s4 3 6 0" stroke="#FFD5F0" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Family</span><span class="p-sub" style="display:block">Custom cards for your kids</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="start-pill" data-open="family">Start</button>
         </div>
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="btcSilver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F5F5F7"/><stop offset=".55" stop-color="#C9C9CE"/><stop offset="1" stop-color="#8E8E93"/></radialGradient></defs><circle cx="24" cy="24" r="19" fill="url(#btcSilver)" stroke="#A4A4AA" stroke-width="1"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#E3E3E7" stroke-width="1" opacity=".7"/><path d="M19.5 14h6.3c2.4 0 4 1.3 4 3.3 0 1.8-1.2 2.9-3 3.2 2.4.3 3.8 1.6 3.8 3.7 0 2.4-1.8 3.8-4.7 3.8h-6.4zM22 11.5V14M26 11.5V14M22 28v2.5M26 28v2.5M19.5 18.8h6.8M19.5 22.4h8" stroke="#6A6A70" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Bitcoin</span><span class="p-sub" style="display:block">Buy, use, and earn</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="promo" data-promo="bitcoin"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="btcSilver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F5F5F7"/><stop offset=".55" stop-color="#C9C9CE"/><stop offset="1" stop-color="#8E8E93"/></radialGradient></defs><circle cx="24" cy="24" r="19" fill="url(#btcSilver)" stroke="#A4A4AA" stroke-width="1"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#E3E3E7" stroke-width="1" opacity=".7"/><path d="M19.5 14h6.3c2.4 0 4 1.3 4 3.3 0 1.8-1.2 2.9-3 3.2 2.4.3 3.8 1.6 3.8 3.7 0 2.4-1.8 3.8-4.7 3.8h-6.4zM22 11.5V14M26 11.5V14M22 28v2.5M26 28v2.5M19.5 18.8h6.8M19.5 22.4h8" stroke="#6A6A70" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="p-text"><span class="p-title" style="display:block">Bitcoin</span><span class="p-sub" style="display:block">Buy, use, and earn</span></span></button>
+          <button class="start-pill" data-open="promo" data-promo="bitcoin">Start</button>
         </div>
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9AA09A" stroke-width=".9"><rect x="5" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="30" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="32" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="11.8" y="19" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="25.2" y="19" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="8" width="11" height="12" rx="1.6" fill="#F7F9F5"/></g><g fill="#B9C1B7"><ellipse cx="10.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="24" cy="36" rx="2.3" ry="4.6"/><ellipse cx="37.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="17.3" cy="25" rx="2.3" ry="4.6"/><ellipse cx="30.7" cy="25" rx="2.3" ry="4.6"/><ellipse cx="24" cy="14" rx="2.3" ry="4.6"/></g><g fill="#6B726A"><circle cx="24" cy="14" r="1.6"/><circle cx="17.3" cy="25" r="1.6"/><circle cx="30.7" cy="25" r="1.6"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Earnings</span><span class="p-sub" style="display:block">$0.00 this month</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="promo" data-promo="earnings"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9AA09A" stroke-width=".9"><rect x="5" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="30" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="32" y="30" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="11.8" y="19" width="11" height="12" rx="1.6" fill="#F5F7F3"/><rect x="25.2" y="19" width="11" height="12" rx="1.6" fill="#E9EDE6"/><rect x="18.5" y="8" width="11" height="12" rx="1.6" fill="#F7F9F5"/></g><g fill="#B9C1B7"><ellipse cx="10.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="24" cy="36" rx="2.3" ry="4.6"/><ellipse cx="37.5" cy="36" rx="2.3" ry="4.6"/><ellipse cx="17.3" cy="25" rx="2.3" ry="4.6"/><ellipse cx="30.7" cy="25" rx="2.3" ry="4.6"/><ellipse cx="24" cy="14" rx="2.3" ry="4.6"/></g><g fill="#6B726A"><circle cx="24" cy="14" r="1.6"/><circle cx="17.3" cy="25" r="1.6"/><circle cx="30.7" cy="25" r="1.6"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Earnings</span><span class="p-sub" style="display:block">$0.00 this month</span></span></button>
+          <button class="start-pill" data-open="promo" data-promo="earnings">Start</button>
         </div>
         <div class="product">
-          <button class="p-main" data-toast="Nothing to start. It's a joke."><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="7" y="13" width="28" height="19" rx="2" fill="#F7F4E8" stroke="#C9C5B2" stroke-width="1"/><path d="M11 18h13M11 22h20M11 26h9" stroke="#8F8C7A" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(15 24 24)"><rect x="14" y="13" width="27" height="19" rx="2" fill="#E5E1D1" stroke="#B9B5A2" stroke-width="1"/><path d="M19 19h10M19 23h15M19 27h7" stroke="#7F7C6A" stroke-width="1.4" stroke-linecap="round"/><path d="M32 25.5l2 2 3.5-4" stroke="#4DBE49" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Taxes</span><span class="p-sub" style="display:block">Estimate refund</span></span></button>
-          <button class="start-pill" data-toast="Nothing to start. It's a joke.">Start</button>
+          <button class="p-main" data-open="taxes"><span class="p-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="7" y="13" width="28" height="19" rx="2" fill="#F7F4E8" stroke="#C9C5B2" stroke-width="1"/><path d="M11 18h13M11 22h20M11 26h9" stroke="#8F8C7A" stroke-width="1.4" stroke-linecap="round"/></g><g transform="rotate(15 24 24)"><rect x="14" y="13" width="27" height="19" rx="2" fill="#E5E1D1" stroke="#B9B5A2" stroke-width="1"/><path d="M19 19h10M19 23h15M19 27h7" stroke="#7F7C6A" stroke-width="1.4" stroke-linecap="round"/><path d="M32 25.5l2 2 3.5-4" stroke="#4DBE49" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="p-text"><span class="p-title" style="display:block">Taxes</span><span class="p-sub" style="display:block">Estimate refund</span></span></button>
+          <button class="start-pill" data-open="taxes">Start</button>
         </div>
       </div>
 
@@ -922,7 +1223,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
         <button class="mrow autoreload-secret" data-open="autoreload" data-load="1"><i class="ic lr-ic" data-icon="reload"></i><span class="lr-title">Auto reload</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
         <button class="mrow" data-open="banking" data-load="1"><i class="ic lr-ic" data-icon="directdeposit"></i><span class="lr-title">Direct deposit</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
         <button class="mrow" data-open="transfers"><i class="ic lr-ic" data-icon="wire"></i><span class="lr-title">Get bank or wire transfer</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="mrow" data-open="verify" data-load="1"><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="mrow" data-open="usdc" data-load="1"><i class="ic lr-ic" data-icon="usdc"></i><span class="lr-title">Deposit USDC</span><span class="spacer"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       </div>
 
       <div class="legal-block" style="margin-top:24px;padding-bottom:6px">
@@ -963,7 +1264,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="banknote"></i></span><span class="dr-text"><span class="dr-title">Deposit paper money</span><span class="dr-sub">Find a nearby retailer</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
       <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="depositcheck"></i></span><span class="dr-text"><span class="dr-title">Deposit check</span><span class="dr-sub">Scan with your phone</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
       <button class="drow autoreload-secret" data-open="autoreload" data-load="1"><span class="dr-ic"><i class="ic" data-icon="reload"></i></span><span class="dr-text"><span class="dr-title">Auto reload</span><span class="dr-sub">Add money automatically</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
-      <button class="drow" data-open="verify" data-load="1"><span class="dr-ic"><i class="ic" data-icon="usdc"></i></span><span class="dr-text"><span class="dr-title">Deposit USDC</span><span class="dr-sub">Add stablecoins, fast and free</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
+      <button class="drow" data-open="usdc" data-load="1"><span class="dr-ic"><i class="ic" data-icon="usdc"></i></span><span class="dr-text"><span class="dr-title">Deposit USDC</span><span class="dr-sub">Add stablecoins, fast and free</span></span><i class="ic dr-chev" data-icon="chevron.right"></i></button>
     </div>
     <div class="cb-div"></div>
     <h2 class="cb-h">Withdraw from your balance</h2>
@@ -1049,7 +1350,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 </section>
 
 <!-- ============ TRANSFERS ============ -->
-<section id="transfers" class="push hidden">
+<section id="transfers" class="push with-bar hidden">
   <div class="flow-scroll">
     <div class="ov-top rel">
       <button class="circle-btn light" data-back><i class="ic" data-icon="chevron.left" style="font-size:18px"></i></button>
@@ -1204,70 +1505,47 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
         <button class="circle-btn light" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
       </div>
 
-      <div class="profile-avatar" data-toast="Changing the photo does nothing.">
+      <button class="profile-avatar" id="profile-avatar-btn" aria-label="Change profile photo">
         <div class="pa-circle">D</div>
         <div class="pa-cam"><i class="ic" data-icon="camera.fill" data-fill></i></div>
-      </div>
+      </button>
 
       <div class="profile-name">Dakota Nave</div>
 
       <div class="profile-handles">
-        <button class="chip-btn" data-toast="The cashtag is cosmetic.">$DakotaNave4 <i class="ic" data-icon="chevron.down"></i></button>
+        <button class="chip-btn" id="cashtag-chip">$DakotaNave4 <i class="ic" data-icon="chevron.down"></i></button>
         <button class="chip-btn" data-toast="Editing does nothing.">Edit profile</button>
       </div>
 
       <div class="big-rows">
-        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="lock.fill" data-fill style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Verify your identity</span><span class="br-sub">Help prevent fraud</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="camera.fill" data-fill style="font-size:20px"></i></span><span class="br-text"><span class="br-title">Add a profile photo</span><span class="br-sub">Help people find you</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-neutral"><i class="ic" data-icon="shield" style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Account safety</span><span class="br-sub">Tools and tips to stay in control</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="big-row" data-toast="Nothing happens here."><span class="br-circle br-green"><i class="ic" data-icon="cashbills" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Invite friends</span><span class="br-sub">Get $5</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-open="verify"><span class="br-circle br-green"><i class="ic" data-icon="lock.fill" data-fill style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Verify your identity</span><span class="br-sub">Help prevent fraud</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" id="add-photo-row"><span class="br-circle br-neutral"><i class="ic" data-icon="camera.fill" data-fill style="font-size:20px"></i></span><span class="br-text"><span class="br-title">Add a profile photo</span><span class="br-sub">Help people find you</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-detail="security"><span class="br-circle br-neutral"><i class="ic" data-icon="shield" style="font-size:21px"></i></span><span class="br-text"><span class="br-title">Account safety</span><span class="br-sub">Tools and tips to stay in control</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="big-row" data-open="referral"><span class="br-circle br-green"><i class="ic" data-icon="cashbills" style="font-size:22px"></i></span><span class="br-text"><span class="br-title">Invite friends</span><span class="br-sub">Get $5</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       </div>
 
       <div class="prof-div"></div>
       <h2 class="prof-h">Account &amp; settings</h2>
 
       <div class="plist">
-        <button class="plist-row open-settings"><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row open-settings"><i class="ic lr-ic" data-icon="bank"></i><span class="lr-title">Linked banks</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="personal"><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="banks"><i class="ic lr-ic" data-icon="bank"></i><span class="lr-title">Linked banks</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="security"><i class="ic lr-ic" data-icon="shield"></i><span class="lr-title">Security</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="privacy"><i class="ic lr-ic" data-icon="eye.slash"></i><span class="lr-title">Privacy</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="favorites"><i class="ic lr-ic" data-icon="star"></i><span class="lr-title">Favorites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-open="family"><i class="ic lr-ic" data-icon="person.2"></i><span class="lr-title">Families</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="promos"><i class="ic lr-ic" data-icon="sparkles"></i><span class="lr-title">Promos &amp; invites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="shopping"><i class="ic lr-ic" data-icon="shoppingbag"></i><span class="lr-title">Shopping</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="limits"><i class="ic lr-ic" data-icon="triangle"></i><span class="lr-title">Limits</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="passkeys"><i class="ic lr-ic" data-icon="key"></i><span class="lr-title">Passkeys</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="devices"><i class="ic lr-ic" data-icon="display"></i><span class="lr-title">Your devices</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="notifications"><i class="ic lr-ic" data-icon="bell"></i><span class="lr-title">Notifications</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="themes"><i class="ic lr-ic" data-icon="paintpalette"></i><span class="lr-title">Themes</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="documents"><i class="ic lr-ic" data-icon="doc.text"></i><span class="lr-title">Documents &amp; statements</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="plist-row" data-detail="support"><i class="ic lr-ic" data-icon="questionmark"></i><span class="lr-title">Support</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
       </div>
 
-      <div style="height:calc(100px + env(safe-area-inset-bottom))"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ACCOUNT & SETTINGS ============ -->
-<section id="settings" class="push with-bar hidden">
-  <div class="flow-scroll">
-    <div class="wrap">
-      <div class="ov-top" style="padding-left:0;padding-right:0">
-        <button class="circle-btn light" id="close-settings"><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button>
-        <div class="spacer"></div>
-        <button class="circle-btn light" data-toast="No QR code exists."><i class="ic" data-icon="qrcode" style="font-size:20px"></i></button>
-        <button class="circle-btn light" data-toast="Nothing to share."><i class="ic" data-icon="share" style="font-size:19px"></i></button>
-      </div>
-
-      <h1 class="settings-title">Account &amp; settings</h1>
-
-      <div class="plist" style="margin-top:10px">
-        <button class="plist-row" data-toast="Nothing stored."><i class="ic lr-ic" data-icon="person"></i><span class="lr-title">Personal information</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No banks linked."><i class="ic lr-ic" data-icon="bank"></i><span class="lr-title">Linked banks</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="Nothing to secure."><i class="ic lr-ic" data-icon="shield"></i><span class="lr-title">Security</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="Nothing tracked."><i class="ic lr-ic" data-icon="eye.slash"></i><span class="lr-title">Privacy</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No favorites."><i class="ic lr-ic" data-icon="star"></i><span class="lr-title">Favorites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No family. It's a joke."><i class="ic lr-ic" data-icon="person.2"></i><span class="lr-title">Families</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No promos."><i class="ic lr-ic" data-icon="sparkles"></i><span class="lr-title">Promos &amp; invites</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="Nothing to shop."><i class="ic lr-ic" data-icon="shippingbox"></i><span class="lr-title">Shopping</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No limits. No money."><i class="ic lr-ic" data-icon="triangle"></i><span class="lr-title">Limits</span><span class="badge"></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No passkeys."><i class="ic lr-ic" data-icon="key"></i><span class="lr-title">Passkeys</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="This phone only."><i class="ic lr-ic" data-icon="display"></i><span class="lr-title">Your devices</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No notifications."><i class="ic lr-ic" data-icon="bell"></i><span class="lr-title">Notifications</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="One theme. Black."><i class="ic lr-ic" data-icon="paintpalette"></i><span class="lr-title">Themes</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No documents."><i class="ic lr-ic" data-icon="doc.text"></i><span class="lr-title">Documents &amp; statements</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-        <button class="plist-row" data-toast="No support. It's a joke."><i class="ic lr-ic" data-icon="questionmark"></i><span class="lr-title">Support</span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
-      </div>
-
-      <div class="divider" style="margin-top:14px"></div>
+      <div class="divider" style="margin-top:16px"></div>
 
       <div class="settings-buttons">
         <button class="wide-btn" data-toast="Nothing to create.">Create a business account</button>
@@ -1278,7 +1556,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
 
       <div class="legal-block" style="margin-top:26px;text-align:center">
         <p class="legal">If you don't have a Cash App Card, a sponsored account, or sponsor an account, your Cash App and savings balances are not deposit products and therefore are not protected by FDIC pass-through insurance.</p>
-        <p class="legal">Banking services provided by Cash App's bank partner(s). Brokerage services by Cash App Investing LLC, member FINRA/SIPC, a subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. <span class="underline">Disclosures</span></p>
+        <p class="legal">Brokerage services by Cash App Investing LLC, member FINRA/SIPC, a subsidiary of Block, Inc. Bitcoin services by Block, Inc. Tax filing services by Cash App Taxes. Banking services provided by Cash App's bank partner(s). <span class="underline">Disclosures</span></p>
       </div>
 
       <div class="settings-links">Cash App's <span class="underline">Privacy Notice</span>, <span class="underline">Terms of Service</span> and <span class="underline">Open Source Software</span></div>
@@ -1288,7 +1566,7 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
       </div>
 
-      <div class="version">Version 5.82.0 (5820160)</div>
+      <div class="version">Version 5.82.0 (5820161)</div>
       <div style="height:calc(100px + env(safe-area-inset-bottom))"></div>
     </div>
   </div>
@@ -1318,17 +1596,310 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
     </div>
   </div>
 </section>
+<!-- ============ CARD GALLERY (full-screen pages) ============ -->
+<section id="gallery" class="push with-bar hidden">
+  <button class="circle-btn light gal-x" id="gallery-x" aria-label="Close"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+  <div class="gal-track" id="gal-track">
+    <div class="gal-page">
+      <h1 class="gal-h" style="margin-top:48px">Turn your everyday spending into Green status</h1>
+      <div class="gal-art">
+        <svg class="ga-teal" viewBox="0 0 180 240"><use href="#sym-card-teal"/></svg>
+        <svg class="ga-pink" viewBox="0 0 160 220"><use href="#sym-card-pink"/></svg>
+        <svg class="ga-lime" viewBox="0 0 160 210"><use href="#sym-card-lime"/></svg>
+        <svg class="ga-heart" viewBox="0 0 120 110"><use href="#sym-heart"/></svg>
+        <svg class="ga-wand" viewBox="0 0 120 210"><use href="#sym-wand"/></svg>
+        <svg class="ga-dark" viewBox="0 0 160 120"><use href="#sym-card-dark"/></svg>
+      </div>
+      <div class="gal-chips">
+        <div class="gal-chip"><i class="ic" data-icon="checkmark.circle.fill" data-fill></i>Spend $500 each month on your Cash App Card or Cash App Pay</div>
+        <div class="gal-chip"><i class="ic" data-icon="checkmark.circle.fill" data-fill></i>Get free overdraft coverage when you get paid to Cash App</div>
+        <button class="gal-chip more" data-toast="No Green benefits. It's a joke.">Explore Green benefits <i class="ic" data-icon="chevron.right"></i></button>
+      </div>
+    </div>
+    <div class="gal-page">
+      <h1 class="gal-h" style="margin-top:48px">Tap to pay with Cash App Card and Tags</h1>
+      <div class="gal-art">
+        <svg class="ga2-teal" viewBox="0 0 180 240"><use href="#sym-card-teal"/></svg>
+        <svg class="ga2-pink" viewBox="0 0 160 220"><use href="#sym-card-pink"/></svg>
+        <svg class="ga2-lime" viewBox="0 0 160 210"><use href="#sym-card-lime"/></svg>
+        <svg class="ga2-heart" viewBox="0 0 120 110"><use href="#sym-heart"/></svg>
+        <svg class="ga2-wand" viewBox="0 0 120 210"><use href="#sym-wand"/></svg>
+        <svg class="ga2-dark" viewBox="0 0 160 120"><use href="#sym-card-dark"/></svg>
+      </div>
+      <div class="gal-note">No hidden fees and built-in security</div>
+      <div class="gal-chips" style="margin-top:12px">
+        <div class="gal-chip">New custom cash back offers every Friday</div>
+        <div class="gal-chip">Earn benefits from everyday spending</div>
+      </div>
+      <button class="cta-pill gal-cta" id="gal-order">Order your card or tag</button>
+    </div>
+  </div>
+  <div class="gal-dots" id="gal-dots"><span class="on"></span><span></span></div>
+</section>
+
+<!-- ============ PRODUCT PROMO (dynamic) ============ -->
+<section id="promo" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div id="promo-body"></div>
+    <div class="flow-pad-b"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="promo-cta">Get started</button></div>
+</section>
+
+<!-- ============ CASH APP TAXES ============ -->
+<section id="taxes" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top rel">
+      <button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <span class="ov-title">Cash App Taxes</span>
+    </div>
+
+    <div id="taxes-onboard">
+      <div class="tx-chips" id="tx-chips">
+        <button class="tx-chip on" data-slide="0">Today</button>
+        <button class="tx-chip" data-slide="1">Late Jan</button>
+        <button class="tx-chip" data-slide="2">Feb 15</button>
+        <button class="tx-chip" data-slide="3">Apr 15</button>
+      </div>
+      <div class="tx-slides" id="tx-slides">
+        <div class="tx-slide">
+          <div class="tx-art">
+            <svg viewBox="0 0 240 200" aria-hidden="true">
+              <defs><linearGradient id="txG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F6F7"/><stop offset="1" stop-color="#C9C9CF"/></linearGradient></defs>
+              <rect x="44" y="30" width="122" height="150" rx="12" fill="url(#txG1)" transform="rotate(-7 105 105)"/>
+              <g transform="rotate(-7 105 105)" stroke="#A5A5AC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M64 62h58M64 84h78M64 106h50M64 128h66M64 150h38"/></g>
+              <circle cx="176" cy="132" r="40" fill="#00D632" stroke="#0A0A0A" stroke-width="5"/>
+              <text x="176" y="147" text-anchor="middle" font-size="46" font-weight="700" font-family="Cash Sans, Arial, sans-serif" fill="#000">$</text>
+              <circle cx="52" cy="40" r="7" fill="#00D632"/><circle cx="208" cy="46" r="4" fill="#fff" opacity=".8"/>
+            </svg>
+          </div>
+          <h1 class="tx-h">Find out what you could get back</h1>
+          <p class="tx-p">Answer a few simple questions and estimate your refund in minutes. It's a joke — no taxes are filed here.</p>
+        </div>
+        <div class="tx-slide">
+          <div class="tx-art">
+            <svg viewBox="0 0 240 200" aria-hidden="true">
+              <rect x="42" y="40" width="156" height="140" rx="18" fill="#17181B" stroke="#8E8E93" stroke-width="4"/>
+              <path d="M42 76h156" stroke="#8E8E93" stroke-width="4"/>
+              <rect x="86" y="26" width="14" height="28" rx="7" fill="#00D632"/><rect x="140" y="26" width="14" height="28" rx="7" fill="#00D632"/>
+              <text x="120" y="142" text-anchor="middle" font-size="42" font-weight="700" font-family="Cash Sans, Arial, sans-serif" fill="#fff">TAX</text>
+              <g fill="#00D632"><circle cx="66" cy="100" r="6"/><circle cx="174" cy="100" r="6"/></g>
+              <path d="M196 34l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff"/>
+            </svg>
+          </div>
+          <h1 class="tx-h">Tax season officially starts</h1>
+          <p class="tx-p">The IRS starts accepting returns in late January. Get a head start and file early with Cash App Taxes.</p>
+        </div>
+        <div class="tx-slide">
+          <div class="tx-art">
+            <svg viewBox="0 0 240 200" aria-hidden="true">
+              <rect x="30" y="60" width="180" height="122" rx="14" fill="#F2F2F4"/>
+              <path d="M30 84 120 136 210 84" fill="none" stroke="#B9B9C0" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="58" y="26" width="84" height="102" rx="8" fill="#fff" stroke="#C9C9CF" stroke-width="4" transform="rotate(-9 100 77)"/>
+              <g transform="rotate(-9 100 77)" stroke="#C2C2C8" stroke-width="4" stroke-linecap="round"><path d="M74 54h48M74 72h52M74 90h34"/></g>
+              <circle cx="172" cy="42" r="21" fill="#F7931A" stroke="#0A0A0A" stroke-width="4"/>
+              <text x="172" y="51" text-anchor="middle" font-size="25" font-weight="700" font-family="Cash Sans, Arial, sans-serif" fill="#fff">&#8383;</text>
+              <circle cx="50" cy="44" r="17" fill="#B7E62F" stroke="#0A0A0A" stroke-width="4"/>
+              <path d="M43 49l5-11 5 6 4-3 3 8z" fill="#0A0A0A"/>
+            </svg>
+          </div>
+          <h1 class="tx-h">Tax forms for stocks and bitcoin will arrive</h1>
+          <p class="tx-p">If you invested, sold, or got paid in bitcoin, your tax forms will show up here as soon as they're ready.</p>
+        </div>
+        <div class="tx-slide">
+          <div class="tx-art">
+            <svg viewBox="0 0 240 200" aria-hidden="true">
+              <rect x="46" y="30" width="148" height="146" rx="18" fill="#17181B" stroke="#8E8E93" stroke-width="4"/>
+              <path d="M46 72h148" stroke="#8E8E93" stroke-width="4"/>
+              <rect x="92" y="18" width="14" height="26" rx="7" fill="#fff"/><rect x="134" y="18" width="14" height="26" rx="7" fill="#fff"/>
+              <text x="120" y="140" text-anchor="middle" font-size="58" font-weight="700" font-family="Cash Sans, Arial, sans-serif" fill="#fff">15</text>
+              <circle cx="192" cy="42" r="16" fill="#00D632"/><path d="m185 42 5 5 9-10" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="tx-h">The last day of tax season is April 15</h1>
+          <p class="tx-p">File before the deadline to avoid penalties. Or don't — none of this is real, it's a joke.</p>
+        </div>
+      </div>
+      <div class="tx-pad" style="height:14px"></div>
+    </div>
+
+    <div id="taxes-tools" class="hidden">
+      <div style="padding:0 16px">
+        <h1 class="tx-tools-h" style="font-size:32px;margin-top:24px">Taxes</h1>
+        <h2 class="tx-tools-h">Tools for tax season</h2>
+        <button class="tx-tool" data-open="verify"><span class="tx-ti"><i class="ic" data-icon="chart"></i></span><span class="tx-tt"><b>Estimate your refund</b><span>See what you could get back</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="tx-tool" data-toast="No return filed. It's a joke."><span class="tx-ti"><i class="ic" data-icon="doc.text"></i></span><span class="tx-tt"><b>Free tax filing</b><span>File federal and state returns for $0</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="tx-tool" data-toast="No tax tips. It's a joke."><span class="tx-ti"><i class="ic" data-icon="sparkles"></i></span><span class="tx-tt"><b>Tax planning tips</b><span>Make the most of your money this year</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <div class="tx-div"></div>
+        <h2 class="tx-tools-h">Understanding your taxes</h2>
+        <button class="tx-tool" data-toast="No glossary. It's a joke."><span class="tx-ti"><i class="ic" data-icon="questionmark"></i></span><span class="tx-tt"><b>Tax terms, explained</b><span>W-2, 1099, withholding and more</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="tx-tool" data-toast="No refunds exist. It's a joke."><span class="tx-ti"><i class="ic" data-icon="reload"></i></span><span class="tx-tt"><b>How refunds work</b><span>Timing, tracking, and status</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+        <button class="tx-tool" data-toast="Nothing to check off. It's a joke."><span class="tx-ti"><i class="ic" data-icon="checklist"></i></span><span class="tx-tt"><b>Filing checklist</b><span>Everything you need before you file</span></span><i class="ic lr-chev" data-icon="chevron.right"></i></button>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <div style="height:calc(120px + env(safe-area-inset-bottom))"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="tx-cta">Get started</button></div>
+</section>
+
+<!-- ============ PHONE ENTRY (USDC) ============ -->
+<section id="phoneentry" class="push hidden">
+  <div class="flow-scroll">
+    <div class="pe-top">
+      <button class="circle-btn light" data-back aria-label="Close"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button>
+      <button class="circle-btn light" data-toast="No help exists. It's a joke." aria-label="Help"><i class="ic" data-icon="questionmark" style="font-size:20px"></i></button>
+    </div>
+    <h1 class="pe-title">Enter your phone number</h1>
+    <div class="pe-field"><span class="pe-plus">+1</span><span id="pe-num"></span><span class="pe-caret"></span></div>
+    <div class="pe-grow"></div>
+    <button class="pe-next" id="pe-next">Next</button>
+    <div class="pe-kpad" id="pe-kpad">
+      <button class="pe-key" data-pe="1"><b>1</b><span></span></button>
+      <button class="pe-key" data-pe="2"><b>2</b><span>ABC</span></button>
+      <button class="pe-key" data-pe="3"><b>3</b><span>DEF</span></button>
+      <button class="pe-key" data-pe="4"><b>4</b><span>GHI</span></button>
+      <button class="pe-key" data-pe="5"><b>5</b><span>JKL</span></button>
+      <button class="pe-key" data-pe="6"><b>6</b><span>MNO</span></button>
+      <button class="pe-key" data-pe="7"><b>7</b><span>PQRS</span></button>
+      <button class="pe-key" data-pe="8"><b>8</b><span>TUV</span></button>
+      <button class="pe-key" data-pe="9"><b>9</b><span>WXYZ</span></button>
+      <div class="pe-key blank"></div>
+      <button class="pe-key" data-pe="0"><b>0</b><span>+</span></button>
+      <button class="pe-key" data-pe="bs" aria-label="Backspace"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M11 5h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11l-7-7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m14.4 9 6 6m0-6-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERRAL PROMO ============ -->
+<section id="referral" class="push hidden">
+  <div class="flow-scroll">
+    <div class="ov-top"><button class="circle-btn light" data-back><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>
+    <div class="rf-art">
+      <svg viewBox="0 0 300 280" aria-hidden="true">
+        <defs>
+          <linearGradient id="rfWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A5866"/><stop offset=".55" stop-color="#3B3A44"/><stop offset="1" stop-color="#22222A"/></linearGradient>
+          <linearGradient id="rfBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B94C"/><stop offset=".5" stop-color="#8C9A3E"/><stop offset="1" stop-color="#3E5A3A"/></linearGradient>
+          <linearGradient id="rfBill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EAD9"/><stop offset="1" stop-color="#9DAA8F"/></linearGradient>
+        </defs>
+        <!-- back wing -->
+        <path d="M118 112 C90 68 52 38 22 30 C36 62 58 96 98 132 Z" fill="#2B2A33"/>
+        <g stroke="#46454F" stroke-width="2" fill="none" opacity=".8"><path d="M104 110 C82 78 56 52 32 40M108 116 C84 86 58 62 32 48M112 122 C88 96 62 74 40 60"/></g>
+        <!-- tail -->
+        <path d="M214 188 L276 236 L254 244 L228 222 L224 240 L206 220 Z" fill="#2E2D36"/>
+        <!-- body -->
+        <ellipse cx="160" cy="156" rx="76" ry="40" transform="rotate(26 160 156)" fill="url(#rfBody)"/>
+        <ellipse cx="128" cy="150" rx="34" ry="24" transform="rotate(26 128 150)" fill="#B98A4A" opacity=".85"/>
+        <!-- front wing raised -->
+        <path d="M170 142 C190 94 232 54 286 44 C272 84 246 126 202 162 Z" fill="url(#rfWing)"/>
+        <g stroke="#6B6976" stroke-width="2" fill="none" opacity=".8"><path d="M190 142 C210 104 240 76 274 56M198 148 C220 112 248 86 278 68M180 136 C196 100 226 68 268 48"/></g>
+        <!-- head -->
+        <ellipse cx="96" cy="118" rx="30" ry="25" fill="#7C6DA8"/>
+        <ellipse cx="88" cy="112" rx="12" ry="8" fill="#9C8CC4" opacity=".6"/>
+        <circle cx="86" cy="112" r="5" fill="#15131B"/><circle cx="87.6" cy="110.4" r="1.6" fill="#fff"/>
+        <path d="M70 128 L48 138 L72 140 Z" fill="#2A2A30"/>
+        <!-- feet -->
+        <path d="M176 196 C174 208 182 214 190 216 M188 202 C188 214 196 220 204 222" stroke="#D97F9A" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- banknote in beak -->
+        <g transform="rotate(-26 58 172)">
+          <rect x="8" y="146" width="104" height="52" rx="4" fill="url(#rfBill)" stroke="#5E6A58" stroke-width="3"/>
+          <rect x="15" y="152" width="90" height="40" rx="2" fill="none" stroke="#7C8874" stroke-width="2"/>
+          <circle cx="60" cy="172" r="14" fill="none" stroke="#5E6A58" stroke-width="2.4"/>
+          <text x="60" y="179" text-anchor="middle" font-size="19" font-weight="700" font-family="Cash Sans, Arial, sans-serif" fill="#3E4A3A">5</text>
+          <g fill="#7C8874"><circle cx="22" cy="159" r="2"/><circle cx="22" cy="185" r="2"/><circle cx="98" cy="159" r="2"/><circle cx="98" cy="185" r="2"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="rf-inner">
+      <h1 class="rf-h">Get $5 for you, $5 for a friend</h1>
+      <div class="rf-sub">How to get your bonus</div>
+      <div class="rf-step"><span class="rf-num">1</span><span class="rf-tx">Your friend joins Cash App with your invite.</span></div>
+      <div class="rf-step"><span class="rf-num">2</span><span class="rf-tx">They link a debit card or bank account. People under 18 can activate a Cash App Card instead.</span></div>
+      <div class="rf-step"><span class="rf-num">3</span><span class="rf-tx">They send $5 or more to a friend within 14 days.</span></div>
+    </div>
+    <div class="flow-pad-b"></div>
+  </div>
+  <div class="flow-cta"><button class="cta-pill" id="rf-continue">Continue</button></div>
+</section>
+
+<!-- ============ SETTINGS DETAIL (dynamic) ============ -->
+<section id="detail" class="push hidden">
+  <div class="flow-scroll">
+    <div class="dt-body" id="detail-body"></div>
+  </div>
+</section>
+
+<!-- ============ GET PAID FLOW SHEET (dynamic) ============ -->
+<div id="gpflow" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Get paid">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div id="gpflow-body"></div>
+  </div>
+</div>
+
+<!-- ============ CHOOSE ACCOUNT SHEET ============ -->
+<div id="accountsheet" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Choose an account">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="acc-h">Choose an account</div>
+    <button class="acc-row" data-toast="Same account. Same joke.">
+      <span class="acc-av">D<span class="acc-chk"><i class="ic" data-icon="checkmark" style="font-size:9px"></i></span></span>
+      <span><span class="acc-name" style="display:block">Dakota Nave</span><span class="acc-tag" style="display:block">$dakotanave4</span></span>
+    </button>
+    <button class="acc-row dim" data-toast="No other accounts exist. It's a joke.">
+      <span class="acc-plus"><i class="ic" data-icon="plus" style="font-size:21px"></i></span>
+      <span class="acc-name">Add account</span>
+      <i class="ic gp-chev" data-icon="chevron.right" style="margin-left:auto"></i>
+    </button>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- ============ PHOTO ACTION SHEET ============ -->
+<div id="photosheet" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Profile photo">
+  <div class="sheet">
+    <button class="ph-btn bold" data-photo="choose">Choose Photo</button>
+    <button class="ph-btn bold" data-photo="take">Take Photo</button>
+    <button class="ph-btn bold" data-photo="cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- ============ CAMERA ALERT ============ -->
+<div id="camalert" role="alertdialog" aria-modal="true" aria-label="Camera Unavailable">
+  <div class="ca-box">
+    <div class="ca-in"><div class="ca-title">Camera Unavailable</div><div class="ca-msg">Please allow Cash to access your camera.</div></div>
+    <button data-cam="settings">Settings</button>
+    <button class="bold" data-cam="cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- ============ EMAIL REQUIRED SHEET ============ -->
+<div id="emailsheet" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Email required">
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="em-inner">
+      <div class="em-h">Email required</div>
+      <div class="em-p">Add an email address to help secure your account and get important updates. Nothing is ever sent or stored — it's a joke.</div>
+      <div class="em-field"><input id="em-input" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-label="Email"></div>
+      <button class="em-btn" id="em-confirm">Confirm</button>
+      <div class="em-note">No email is stored or sent anywhere. This app is a joke.</div>
+    </div>
+    <div class="em-pad"></div>
+  </div>
+</div>
 <!-- ============ GET PAID SHEET ============ -->
 <div id="getpaid" class="sheet-ov" role="dialog" aria-modal="true" aria-label="Get paid">
   <div class="sheet">
     <div class="sheet-grab"></div>
     <div style="height:16px"></div>
-    <button class="gp-row" data-sheettoast="Requesting money does nothing. There's no money.">
+    <button class="gp-row" data-gp="request">
       <span class="gp-circle"><i class="ic" data-icon="dollarsign" style="font-size:22px"></i></span>
       <span class="gp-title">Request on Cash App</span>
       <i class="ic gp-chev" data-icon="chevron.right"></i>
     </button>
-    <button class="gp-row" data-sheettoast="No link. No money. It's a joke.">
+    <button class="gp-row" data-gp="link">
       <span class="gp-circle"><i class="ic" data-icon="link" style="font-size:22px"></i></span>
       <span class="gp-title">Share a link
         <span class="badge-store"><svg viewBox="0 0 13 16" fill="#000" aria-hidden="true"><path d="M10.9 8.4c0-1.8 1.5-2.7 1.6-2.7-.9-1.2-2.2-1.4-2.7-1.4-1.2-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.4-.7-1.3 0-2.4.7-3 1.8-1.3 2.3-.3 5.6 1 7.4.6.9 1.4 1.9 2.3 1.8.9-.1 1.3-.6 2.5-.6s1.5.6 2.4.6c1 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1-.1 0-2.1-.8-2.1-3zM9.1 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.2-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.2-1.1z"/></svg>Pay</span>
@@ -1336,13 +1907,13 @@ body[data-tab="pay"] #bottombar button.sel .tb-icon{color:#000;background:var(--
       </span>
       <i class="ic gp-chev" data-icon="chevron.right"></i>
     </button>
-    <button class="gp-row" data-sheettoast="No QR code exists.">
+    <button class="gp-row" data-gp="qr">
       <span class="gp-circle"><i class="ic" data-icon="qrcode" style="font-size:22px"></i></span>
       <span class="gp-title">Show QR</span>
       <i class="ic gp-chev" data-icon="chevron.right"></i>
     </button>
     <div class="gp-div"></div>
-    <button class="gp-row" data-sheettoast="No pool. No group. No money.">
+    <button class="gp-row" data-gp="pool">
       <span class="gp-circle"><i class="ic" data-icon="pool" style="font-size:23px"></i></span>
       <span class="gp-title">Start a pool with a group</span>
       <i class="ic gp-chev" data-icon="chevron.right"></i>
@@ -1491,6 +2062,20 @@ Object.assign(ICONS, {
   'contactless': '<path d="M7.2 8.8a4.6 4.6 0 0 1 0 6.4M11 6.6a8.2 8.2 0 0 1 0 10.8M14.8 4.4a11.8 11.8 0 0 1 0 15.2"/><circle cx="4.3" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
   'wand': '<path d="m4.5 19.5 9.2-9.2M15.4 4.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9zM18.4 13.2l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6zM7.6 3.2l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z"/>'
 });
+Object.assign(ICONS, {
+  'checkmark.circle.fill': '<circle cx="12" cy="12" r="10.5"/><path d="m7.2 12.4 3.2 3.2 6.4-6.8" stroke="#000" stroke-width="2.4" fill="none"/>',
+  'checkmark': '<path d="m5 12.5 4.6 4.6L19 7.5"/>',
+  'plus': '<path d="M12 5v14M5 12h14"/>',
+  'exclamationmark.circle': '<path fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6zm0 4.6a1.35 1.35 0 0 1 1.35 1.35v4.9a1.35 1.35 0 0 1-2.7 0v-4.9A1.35 1.35 0 0 1 12 6.8zm0 11.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>',
+  'faceid': '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M9 9.5v2.2M15 9.5v2.2M12 9v4.4h-1M9.4 16.2c1.6 1.3 3.6 1.3 5.2 0"/>',
+  'location': '<path d="M12 21.2c4-4.1 7-7.7 7-11.2a7 7 0 1 0-14 0c0 3.5 3 7.1 7 11.2z"/><circle cx="12" cy="10" r="2.6"/>',
+  'envelope': '<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7.5 8 5.8 8-5.8"/>',
+  'phone': '<path d="M7.2 3.6 9.8 4.8c.6.3.9 1 .7 1.6L9.6 9c-.2.5-.1 1 .3 1.4l4.7 4.7c.4.4.9.5 1.4.3l2.6-.9c.6-.2 1.3.1 1.6.7l1.2 2.6c.4.9 0 2-.9 2.3-2.2.8-4.6 1.1-6.9.4-5.5-1.6-9.9-6-11.5-11.5-.7-2.3-.4-4.7.4-6.9.3-.9 1.4-1.3 2.3-.9z"/>',
+  'asterisk': '<path d="M12 4v16M5.1 8l13.8 8M18.9 8 5.1 16"/>',
+  'shoppingbag': '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M8.8 10V7a3.2 3.2 0 0 1 6.4 0v3"/>',
+  'checklist': '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="m3.5 6.3 1.6 1.6 2.8-3M3.5 11.8l1.6 1.6 2.8-3M3.5 17.3l1.6 1.6 2.8-3"/>',
+  'briefcase.fill': '<path d="M9 5.5V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6v.9h3.4A2.1 2.1 0 0 1 20.5 7.6v2H3.5v-2a2.1 2.1 0 0 1 2.1-2.1H9zm1.8 0h2.4V4.8h-2.4zM3.5 11h17v7.4a2.1 2.1 0 0 1-2.1 2.1H5.6a2.1 2.1 0 0 1-2.1-2.1z"/>'
+});
 function paintIcons(root){
   (root || document).querySelectorAll('[data-icon]').forEach(function(el){
     if (el.dataset.painted) return;
@@ -1626,6 +2211,11 @@ function openPush(id){
   updateBarVisibility();
   if (id === 'cashbal') requestAnimationFrame(fitBalanceAmounts);
   if (id === 'addflow') resetAddFlow();
+  if (id === 'gallery') resetGallery();
+  if (id === 'taxes') resetTaxes();
+  if (id === 'phoneentry') resetPhoneEntry();
+  if (id === 'detail') { var ds = el.querySelector('.flow-scroll'); if (ds) ds.scrollTop = 0; }
+  if (id === 'promo') { var ps = el.querySelector('.flow-scroll'); if (ps) ps.scrollTop = 0; }
   if (id === 'secret-balance') {
     var input = $('#secret-balance-input');
     input.value = formatBalance(storedBalance()).slice(1);
@@ -1695,6 +2285,9 @@ $('#loading-x').addEventListener('click', cancelLoading);
 function handleOpenTrigger(el){
   var target = el.dataset.open;
   if (!target) return;
+  if (target === 'promo') { fillPromo(el.dataset.promo || 'mobile'); }
+  if (target === 'usdc') { fillPromo('usdc'); target = 'promo'; }
+  if (target === 'earnings') { fillPromo('earnings'); target = 'promo'; }
   if (el.dataset.load === '1') startLoading(target);
   else openPush(target);
 }
@@ -1753,16 +2346,28 @@ document.addEventListener('click', function(e){
   }
   var openBtn = t.closest('[data-open]');
   if (openBtn && !openBtn.classList.contains('autoreload-secret')) { handleOpenTrigger(openBtn); return; }
+  var detailBtn = t.closest('[data-detail]');
+  if (detailBtn) {
+    openDetail(detailBtn.dataset.detail);
+    openPush('detail');
+    return;
+  }
+  var popToastBtn = t.closest('[data-back-toast]');
+  if (popToastBtn) {
+    closePush();
+    showToast(popToastBtn.getAttribute('data-back-toast'));
+    return;
+  }
   var backBtn = t.closest('[data-back]');
   if (backBtn) {
-    var closedId = null;
-    if (pushStack.length) closedId = pushStack[pushStack.length - 1].id;
-    closePush();
+    if (pushStack.length) closePush();
     return;
   }
   var toastBtn = t.closest('[data-toast]');
   if (toastBtn) {
     var toastMsg = toastBtn.getAttribute('data-toast');
+    var ownerSheet = toastBtn.closest('.sheet-ov');
+    if (ownerSheet) closeSheet(ownerSheet.id);
     if (toastMsg) showToast(toastMsg);
     return;
   }
@@ -1890,7 +2495,7 @@ var kbdLayer = 'letters';
 var kbdEl = $('#kbd');
 function renderKbd(){
   kbdEl.innerHTML =
-    '<div class="kbd-suggest" aria-hidden="true"></div>' +
+    '<div class="kbd-suggest" aria-hidden="true">' + kbdSuggestHTML() + '</div>' +
     '<div id="kbd-rows">' + (kbdLayer === 'letters' ? kbdLetterRows() : kbdNumberRows()) + kbdBottomRow(kbdLayer) + '</div>' +
     '<div class="kbd-foot"><button data-k="globe" aria-label="Next keyboard">' + KBD_SVG.globe + '</button><button data-k="mic" aria-label="Dictation">' + KBD_SVG.mic + '</button></div>';
 }
@@ -1900,7 +2505,15 @@ var searchQuery = '';
 var searchOpen = false;
 var searchPh = $('#search-ph'), searchTxt = $('#search-txt'), searchCaret = $('#search-caret'),
     searchHint = $('#search-hint'), searchEmpty = $('#search-empty');
+function escHtml(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function updateSuggestBar(){
+  var bar = kbdEl.querySelector('.kbd-suggest');
+  if (bar) bar.innerHTML = kbdSuggestHTML();
+}
 function updateSearchUI(){
+  var resultsEl = $('#search-results');
   if (searchQuery.length === 0) {
     searchPh.classList.remove('hidden');
     searchTxt.classList.add('hidden');
@@ -1909,15 +2522,28 @@ function updateSearchUI(){
     searchHint.classList.remove('hidden');
     searchEmpty.classList.add('hidden');
     searchEmpty.textContent = '';
+    if (resultsEl) { resultsEl.classList.add('hidden'); resultsEl.innerHTML = ''; resultsEl.classList.remove('loading'); }
+    searchClearBtn.classList.add('hidden');
+    updateSuggestBar();
+    return;
+  }
+  searchPh.classList.add('hidden');
+  searchTxt.classList.remove('hidden');
+  searchTxt.textContent = searchQuery;
+  searchCaret.classList.remove('hidden');
+  searchHint.classList.add('hidden');
+  searchClearBtn.classList.remove('hidden');
+  var res = buildSearchResults(searchQuery);
+  if (res.count > 0) {
+    searchEmpty.classList.add('hidden');
+    searchEmpty.textContent = '';
+    if (resultsEl) { resultsEl.innerHTML = res.html; paintIcons(resultsEl); resultsEl.classList.remove('hidden'); resultsEl.scrollTop = 0; }
   } else {
-    searchPh.classList.add('hidden');
-    searchTxt.classList.remove('hidden');
-    searchTxt.textContent = searchQuery;
-    searchCaret.classList.remove('hidden');
-    searchHint.classList.add('hidden');
+    if (resultsEl) { resultsEl.classList.add('hidden'); resultsEl.innerHTML = ''; }
     searchEmpty.classList.remove('hidden');
     searchEmpty.textContent = 'No results for \u201C' + searchQuery + '\u201D';
   }
+  updateSuggestBar();
 }
 function openSearch(){
   if (searchOpen) return;
@@ -1928,6 +2554,7 @@ function openSearch(){
   $('#act-normal').classList.add('hidden');
   $('#act-search').classList.remove('hidden');
   searchQuery = '';
+  showMorePeople = false;
   kbdLayer = 'letters';
   renderKbd();
   updateSearchUI();
@@ -1941,6 +2568,7 @@ function exitSearch(silent){
   $('#act-search').classList.add('hidden');
   $('#act-normal').classList.remove('hidden');
   searchQuery = '';
+  showMorePeople = false;
   if (!silent) runActivitySpin(750);
 }
 $('#act-search-btn').addEventListener('click', openSearch);
@@ -1951,6 +2579,12 @@ $('.search-field').addEventListener('click', function(){
   kbdEl.classList.add('up');
 });
 kbdEl.addEventListener('click', function(e){
+  var sg = e.target.closest('[data-sg]');
+  if (sg) {
+    searchQuery = sg.dataset.sg;
+    updateSearchUI();
+    return;
+  }
   var b = e.target.closest('[data-k]');
   if (!b) return;
   var k = b.dataset.k;
@@ -1988,7 +2622,7 @@ document.addEventListener('keydown', function(e){
     else if (e.key === 'Escape') { exitSearch(false); }
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (searchQuery.length < 44) searchQuery += e.key; updateSearchUI(); }
   } else if (e.key === 'Escape') {
-    if (!$('#addsheet').classList.contains('open') && !$('#getpaid').classList.contains('open') && !$('#paysheet').classList.contains('open') && !loadingEl.classList.contains('open')) {
+    if (!document.querySelector('.sheet-ov.open') && !loadingEl.classList.contains('open')) {
       if (pushStack.length) {
         var top = pushStack[pushStack.length - 1].id;
         var wasProfile = top === 'profile';
@@ -2059,6 +2693,8 @@ $('#keypad').addEventListener('click', function(e){
   if (key === '\u232B') key = 'bs';
   payInput(key);
   renderPay();
+  var perr = $('#pay-error');
+  if (perr) perr.classList.remove('show');
   restartAnim(payAmountEl, 'pop');
   b.classList.add('tap');
   setTimeout(function(){ b.classList.remove('tap'); }, 170);
@@ -2084,10 +2720,17 @@ $$('.sheet-ov').forEach(function(ov){
 
 /* Get paid sheet */
 $('#btn-getpaid').addEventListener('click', function(){
+  var perr = $('#pay-error'); if (perr) perr.classList.remove('show');
   openSheet('getpaid');
 });
 /* Pay sheet */
 $('#btn-pay').addEventListener('click', function(){
+  if (!(payValue() >= 1)) {
+    $('#pay-error').classList.add('show');
+    restartAnim($('#pay-error'), 'show');
+    return;
+  }
+  $('#pay-error').classList.remove('show');
   $('#ps-amt').textContent = formatRawAmount(payRaw, true);
   $('#ps-amt').style.color = '#fff';
   $('#ps-bt').textContent = 'Turn on Bluetooth';
@@ -2284,13 +2927,22 @@ afBtns.forEach(function(btn){
 /* ---------------- push buttons & specific flows ---------------- */
 $('#banner-btn').addEventListener('click', function(e){
   e.stopPropagation();
-  openPush('cards');
+  openPush('gallery');
 });
 $('#m-banner').addEventListener('click', function(){
-  openPush('cards');
+  openPush('gallery');
 });
-$('#order-card-btn').addEventListener('click', function(){ openPush('cards'); });
+$('#order-card-btn').addEventListener('click', function(){ openPush('gallery'); });
 $('#btn-addmoney').addEventListener('click', function(){ openSheet('addsheet'); });
+/* banner artwork cycles between themes like the real app */
+(function(){
+  var mb = $('#m-banner');
+  if (!mb) return;
+  setInterval(function(){
+    if (document.hidden) return;
+    mb.classList.toggle('autumn');
+  }, 6200);
+})();
 
 /* Back button on Add money full flow already handled by data-back. Reset timers when hidden. */
 $('#ar-start').addEventListener('click', function(){
@@ -2343,17 +2995,6 @@ $('#close-profile').addEventListener('click', function(){
   closePush('profile');
   if (tab === 'activity') runActivitySpin(650);
 });
-$$('.open-settings').forEach(function(b){
-  b.addEventListener('click', function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    openPush('settings');
-  });
-});
-$('#close-settings').addEventListener('click', function(){
-  closePush('settings');
-});
-
 /* Secret balance editor */
 $('#close-secret-balance').addEventListener('click', function(){
   closePush('secret-balance');
@@ -2401,6 +3042,740 @@ window.addEventListener('resize', function(){
       navigator.serviceWorker.register('sw.js').catch(function(){});
     });
   }
+})();
+
+
+/* =====================================================================
+   v11 — video 2 additions (part 1): activity search, gallery, taxes,
+   phone entry, referral, Get paid flow sheets, profile action sheets
+   ===================================================================== */
+var searchClearBtn = $('#search-clear');
+var showMorePeople = false;
+
+/* ---------------- Activity search: people + businesses ---------------- */
+var SEARCH_PEOPLE = [
+  { name: 'Jerry Guy', tag: '$poopoo721', initial: 'J', color: '#E8E337', fg: '#111' },
+  { name: 'Anthony Ross', tag: '$Poopa10', initial: 'A', color: '#E8404A', fg: '#fff' },
+  { name: 'Fredrick Rivera', tag: '$poopzilla77363', initial: 'F', photo: true },
+  { name: 'Peter Poopatelli', tag: '$peterpoop', initial: 'P', color: '#16A34A', fg: '#fff' },
+  { name: 'Priscilla Poopkins', tag: '$priscillapoops', initial: 'P', color: '#EC4899', fg: '#fff' },
+  { name: 'Gena Floyd', tag: '$genafloyd', initial: 'G', color: '#2F7CF6', fg: '#fff' },
+  { name: 'Kayla Davis', tag: '$kaygen22', initial: 'K', color: '#F2A11B', fg: '#111' },
+  { name: 'Genaro Islas', tag: '$genaroislas', initial: 'G', color: '#8B5CF6', fg: '#fff' },
+  { name: 'Dakota Nave', tag: '$DakotaNave4', initial: 'D', color: '#4F5BD5', fg: '#fff' },
+  { name: 'Taylor Reed', tag: '$taylorreed', initial: 'T', color: '#12B8A6', fg: '#fff' },
+  { name: 'Morgan Lee', tag: '$morganlee', initial: 'M', color: '#EC4899', fg: '#fff' }
+];
+var SEARCH_BIZ = [
+  { name: 'Pool Party Rentals', sub: 'Business · Phoenix, AZ', initial: 'P', color: '#2563EB' },
+  { name: 'Pools & Spas Supply', sub: 'Business · Tampa, FL', initial: 'P', color: '#0284C7' },
+  { name: 'Poop Scoop Pros', sub: 'Business · Austin, TX', initial: 'P', color: '#16A34A' },
+  { name: 'General Store', sub: 'Business · Denver, CO', initial: 'G', color: '#D97706' },
+  { name: 'Green Garden Co.', sub: 'Business · Seattle, WA', initial: 'G', color: '#059669' }
+];
+function kbdSuggestHTML(){
+  var q = (typeof searchQuery === 'string') ? searchQuery : '';
+  if (!q) return '';
+  var ql = q.toLowerCase();
+  var pool = ['Pool', 'Pools', 'Podcast', 'Pop', 'Pay', 'Payment'];
+  var sug = pool.filter(function(w){ return w.toLowerCase().indexOf(ql) === 0 && w.toLowerCase() !== ql; }).slice(0, 2);
+  if (!sug.length) sug = pool.filter(function(w){ return w.toLowerCase() !== ql; }).slice(0, 2);
+  var html = '<button class="sg-quote" data-sg="' + escHtml(q) + '">\u201C' + escHtml(q) + '\u201D</button>';
+  html += '<span class="sg-sep"></span>';
+  html += sug.map(function(w){ return '<button data-sg="' + escHtml(w) + '">' + escHtml(w) + '</button>'; }).join('');
+  return html;
+}
+function buildSearchResults(raw){
+  var q = raw.trim().toLowerCase();
+  if (!q) return { count: 0, html: '' };
+  var people = SEARCH_PEOPLE.filter(function(p){
+    return p.name.toLowerCase().indexOf(q) >= 0 || p.tag.toLowerCase().indexOf(q) >= 0;
+  });
+  var biz = SEARCH_BIZ.filter(function(b){
+    return b.name.toLowerCase().indexOf(q) >= 0 || b.sub.toLowerCase().indexOf(q) >= 0;
+  });
+  var html = '', count = 0;
+  if (people.length) {
+    count += people.length;
+    html += '<div class="sres-h">People</div>';
+    var list = showMorePeople ? people : people.slice(0, 3);
+    html += list.map(function(p){
+      var av = p.photo
+        ? '<span class="sp-av grad" aria-hidden="true"><svg viewBox="0 0 50 50" width="50" height="50"><circle cx="25" cy="25" r="25" fill="url(#none)"/><path d="M25 8c6 0 10 4 10 10s-4 11-10 11-10-5-10-11 4-10 10-10z" fill="#E8404A"/><path d="M25 30c9 0 16 5 18 12-5 4-11 6-18 6s-13-2-18-6c2-7 9-12 18-12z" fill="#2A2A2E"/><path d="M15 20h20" stroke="#F2CE2B" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="26" r="3" fill="#7CE08A"/><path d="M31 44c4-10 4-22-2-32" stroke="#3B82F6" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>'
+        : '<span class="sp-av" style="background:' + p.color + ';color:' + (p.fg || '#111') + '" aria-hidden="true">' + p.initial + '</span>';
+      return '<button class="sres-person" data-person="' + escHtml(p.name) + '">' + av +
+        '<span style="flex:1;min-width:0;text-align:left"><span class="sp-name">' + escHtml(p.name) + '</span><span class="sp-tag" style="display:block">' + escHtml(p.tag) + '</span></span></button>';
+    }).join('');
+    html += '<button class="sres-more" data-show-more="1">' + (showMorePeople ? 'Show Less' : 'Show More') + ' <i class="ic" data-icon="chevron.down"></i></button>';
+  }
+  if (biz.length) {
+    count += biz.length;
+    html += '<div class="sres-h" style="margin-top:' + (people.length ? '6px' : '18px') + '">Businesses</div>';
+    var blist = showMorePeople ? biz : biz.slice(0, 3);
+    html += blist.map(function(b){
+      return '<button class="sres-person" data-biz="' + escHtml(b.name) + '">' +
+        '<span class="sp-av" style="background:' + b.color + ';color:#fff;border-radius:14px" aria-hidden="true">' + b.initial + '</span>' +
+        '<span style="flex:1;min-width:0;text-align:left"><span class="sp-name">' + escHtml(b.name) + '</span><span class="sp-tag" style="display:block">' + escHtml(b.sub) + '</span></span></button>';
+    }).join('');
+    if (biz.length > 3) html += '<button class="sres-more" data-show-more="1">' + (showMorePeople ? 'Show Less' : 'Show More') + ' <i class="ic" data-icon="chevron.down"></i></button>';
+  }
+  return { count: count, html: html };
+}
+(function(){
+  var sr = $('#search-results');
+  if (sr) sr.addEventListener('click', function(e){
+    var more = e.target.closest('[data-show-more]');
+    if (more) { showMorePeople = !showMorePeople; updateSearchUI(); return; }
+    var person = e.target.closest('[data-person]');
+    if (person) { showToast('No payments. ' + person.dataset.person + ' can\u2019t be paid here. It\u2019s a joke.'); return; }
+    var bz = e.target.closest('[data-biz]');
+    if (bz) showToast('No business exists. It\u2019s a joke.');
+  });
+  if (searchClearBtn) searchClearBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    searchQuery = '';
+    showMorePeople = false;
+    updateSearchUI();
+  });
+})();
+
+/* ---------------- Card gallery (banner tap) ---------------- */
+var galTrack = $('#gal-track'), galDots = $('#gal-dots');
+function updateGalDots(){
+  if (!galTrack || !galDots) return;
+  var w = galTrack.clientWidth || 1;
+  var idx = Math.round(galTrack.scrollLeft / w);
+  $$('span', galDots).forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+}
+function resetGallery(){
+  if (!galTrack) return;
+  galTrack.scrollLeft = 0;
+  updateGalDots();
+}
+(function(){
+  if (!galTrack) return;
+  galTrack.addEventListener('scroll', function(){ requestAnimationFrame(updateGalDots); }, { passive: true });
+  var down = false, startX = 0, startScroll = 0;
+  galTrack.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('button')) return;
+    down = true; startX = e.clientX; startScroll = galTrack.scrollLeft;
+    galTrack.style.scrollSnapType = 'none';
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!down) return;
+    galTrack.scrollLeft = startScroll - (e.clientX - startX);
+  });
+  window.addEventListener('pointerup', function(){
+    if (!down) return;
+    down = false;
+    galTrack.style.scrollSnapType = '';
+    var w = galTrack.clientWidth || 1;
+    var target = Math.round(galTrack.scrollLeft / w) * w;
+    try { galTrack.scrollTo({ left: target, behavior: 'smooth' }); } catch (err) { galTrack.scrollLeft = target; }
+  });
+  var gx = $('#gallery-x'); if (gx) gx.addEventListener('click', function(){ closePush('gallery'); });
+  var go = $('#gal-order'); if (go) go.addEventListener('click', function(){ openPush('order'); });
+})();
+
+/* ---------------- Cash App Taxes ---------------- */
+var taxStage = 0;
+function resetTaxes(){
+  taxStage = 0;
+  var on = $('#taxes-onboard'), tl = $('#taxes-tools'), cta = $('#tx-cta');
+  if (on) on.classList.remove('hidden');
+  if (tl) tl.classList.add('hidden');
+  if (cta) cta.textContent = 'Get started';
+  $$('#tx-chips .tx-chip').forEach(function(c){ c.classList.toggle('on', c.dataset.slide === '0'); });
+  var sl = $('#tx-slides'); if (sl) sl.scrollLeft = 0;
+}
+function setTaxSlide(i){
+  var sl = $('#tx-slides'); if (!sl) return;
+  var slide = sl.children[i]; if (!slide) return;
+  try { sl.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' }); } catch (e) { sl.scrollLeft = slide.offsetLeft; }
+  $$('#tx-chips .tx-chip').forEach(function(c){ c.classList.toggle('on', parseInt(c.dataset.slide, 10) === i); });
+}
+(function(){
+  var chips = $('#tx-chips'), slides = $('#tx-slides'), cta = $('#tx-cta');
+  if (chips) chips.addEventListener('click', function(e){
+    var c = e.target.closest('.tx-chip'); if (!c) return;
+    setTaxSlide(parseInt(c.dataset.slide, 10) || 0);
+  });
+  if (slides) slides.addEventListener('scroll', function(){
+    var w = slides.clientWidth || 1;
+    var idx = Math.max(0, Math.min(3, Math.round(slides.scrollLeft / w)));
+    $$('#tx-chips .tx-chip').forEach(function(c){ c.classList.toggle('on', parseInt(c.dataset.slide, 10) === idx); });
+  }, { passive: true });
+  if (cta) cta.addEventListener('click', function(){
+    if (taxStage === 0) {
+      taxStage = 1;
+      $('#taxes-onboard').classList.add('hidden');
+      $('#taxes-tools').classList.remove('hidden');
+      cta.textContent = 'Estimate your refund';
+      var sc = $('#taxes .flow-scroll'); if (sc) sc.scrollTop = 0;
+    } else {
+      openPush('verify');
+    }
+  });
+})();
+
+/* ---------------- Phone entry (USDC flow) ---------------- */
+var peDigits = '';
+function resetPhoneEntry(){
+  peDigits = '';
+  var n = $('#pe-num'); if (n) n.textContent = '';
+}
+(function(){
+  var kp = $('#pe-kpad'), next = $('#pe-next');
+  if (kp) kp.addEventListener('click', function(e){
+    var b = e.target.closest('[data-pe]'); if (!b) return;
+    var k = b.dataset.pe;
+    if (k === 'bs') peDigits = peDigits.slice(0, -1);
+    else if (peDigits.length < 10) peDigits += k;
+    var n = $('#pe-num'); if (n) n.textContent = peDigits;
+  });
+  if (next) next.addEventListener('click', function(){
+    if (peDigits.length < 10) { showToast('Enter a 10-digit phone number.'); return; }
+    showToast('No USDC or phone verification exists. It\u2019s a joke.');
+  });
+})();
+
+/* ---------------- Referral ---------------- */
+(function(){
+  var rf = $('#rf-continue');
+  if (rf) rf.addEventListener('click', function(){ showToast('No invite sent. No $5. It\u2019s a joke.'); });
+})();
+
+/* ---------------- Get paid flow sheets ---------------- */
+var gpKind = 'request', gpRaw = '';
+var GP_META = {
+  link: { title: 'Paylink', cta: 'No link was shared. It\u2019s a joke.' },
+  qr: { title: 'QR code', cta: 'No QR code exists.' },
+  pool: { title: 'Pool goal', cta: 'No pool. No group. No money exists.' }
+};
+function gpBackBtn(){
+  return '<button class="gp-back" data-gpback aria-label="Back"><i class="ic" data-icon="arrow.left"></i></button>';
+}
+function renderGpRequest(){
+  $('#gpflow-body').innerHTML = gpBackBtn() +
+    '<div class="gpf-inner">' +
+      '<div class="gpf-title">Request <span class="dim">from</span></div>' +
+      '<div class="gpf-search"><i class="ic" data-icon="search" style="font-size:18px"></i><input id="gpf-q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, $cashtag, email, phone, USDC" aria-label="Request from"></div>' +
+      '<div class="ps-card" style="margin:22px 0 0">' +
+        '<div class="ps-pluses"><span class="ps-plus">+</span><span class="ps-plus">+</span><span class="ps-plus">+</span></div>' +
+        '<div class="ps-ct">Find people you know on Cash App</div>' +
+        '<div class="ps-cb">Allow access to your contacts to find friends and request money. This won\u2019t notify anyone.</div>' +
+        '<button class="ps-sync" id="gpf-sync">Sync contacts</button>' +
+      '</div>' +
+    '</div><div class="gpf-pad"></div>';
+  var q = $('#gpf-q');
+  if (q) q.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var v = this.value.trim();
+      showToast(v ? ('No one named ' + v + ' can be requested from. It\u2019s a joke.') : 'No one to request from. It\u2019s a joke.');
+    }
+  });
+  var sy = $('#gpf-sync');
+  if (sy) sy.addEventListener('click', function(){
+    this.textContent = 'No contacts to sync';
+    showToast('No contacts were synced. Nothing was shared.');
+  });
+}
+function renderGpKeypad(){
+  var meta = GP_META[gpKind] || GP_META.link;
+  var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'bs'];
+  var kp = keys.map(function(k){
+    if (k === 'bs') return '<button class="gpf-key" data-gpk="bs" aria-label="Backspace"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M11 5h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H11l-7-7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m14.4 9 6 6m0-6-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
+    return '<button class="gpf-key" data-gpk="' + k + '">' + k + '</button>';
+  }).join('');
+  $('#gpflow-body').innerHTML = gpBackBtn() +
+    '<div class="gpf-inner"><div class="gpf-title">' + meta.title + '</div><div class="gpf-amt" id="gpf-amt">' + formatRawAmount(gpRaw, true) + '</div></div>' +
+    '<div class="gpf-kpad">' + kp + '</div>' +
+    '<button class="gpf-next" id="gpf-next">Next</button><div class="gpf-pad"></div>';
+  var next = $('#gpf-next');
+  if (next) next.addEventListener('click', function(){
+    var v = parseFloat(gpRaw || '0');
+    if (!(v > 0)) { showToast('Enter an amount first.'); return; }
+    closeSheet('gpflow');
+    showToast(meta.cta);
+  });
+}
+function gpInput(key){
+  if (key === 'bs') { gpRaw = gpRaw.slice(0, -1); return; }
+  if (key === '.') {
+    if (gpRaw.indexOf('.') >= 0) return;
+    gpRaw = (gpRaw === '' ? '0' : gpRaw) + '.';
+    return;
+  }
+  if (gpRaw.indexOf('.') >= 0) {
+    var p = gpRaw.split('.');
+    if (p[1].length >= 2) return;
+    if (p[0].replace(/^0+/, '').length >= 7) return;
+    gpRaw += key;
+    return;
+  }
+  var d = gpRaw.replace(/^0+/, '');
+  if (d === '') { gpRaw = key; return; }
+  if (d.length >= 7) return;
+  gpRaw = d + key;
+}
+function openGpFlow(kind){
+  closeSheet('getpaid');
+  gpKind = kind;
+  gpRaw = '';
+  if (kind === 'request') renderGpRequest(); else renderGpKeypad();
+  paintIcons($('#gpflow-body'));
+  openSheet('gpflow');
+}
+(function(){
+  var g = $('#getpaid'), gf = $('#gpflow');
+  if (g) g.addEventListener('click', function(e){
+    var row = e.target.closest('[data-gp]');
+    if (!row) return;
+    openGpFlow(row.dataset.gp);
+  });
+  if (gf) gf.addEventListener('click', function(e){
+    var back = e.target.closest('[data-gpback]');
+    if (back) { closeSheet('gpflow'); openSheet('getpaid'); return; }
+    var k = e.target.closest('[data-gpk]');
+    if (k) {
+      gpInput(k.dataset.gpk);
+      var el = $('#gpf-amt');
+      if (el) { el.textContent = formatRawAmount(gpRaw, true); restartAnim(el, 'pop'); }
+    }
+  });
+})();
+
+/* ---------------- Profile action sheets: account, photo, camera ---------------- */
+var camAlertEl = $('#camalert');
+function openCamAlert(){ if (camAlertEl) camAlertEl.classList.add('open'); }
+function closeCamAlert(){ if (camAlertEl) camAlertEl.classList.remove('open'); }
+var emSheet = $('#emailsheet');
+function openEmailsheet(){
+  var inp = $('#em-input'); if (inp) inp.value = '';
+  openSheet('emailsheet');
+  setTimeout(function(){ try { if (inp) inp.focus(); } catch (e) {} }, 430);
+}
+(function(){
+  var chip = $('#cashtag-chip');
+  if (chip) chip.addEventListener('click', function(e){ e.stopPropagation(); openSheet('accountsheet'); });
+  var pa = $('#profile-avatar-btn'), ap = $('#add-photo-row');
+  if (pa) pa.addEventListener('click', function(){ openSheet('photosheet'); });
+  if (ap) ap.addEventListener('click', function(){ openSheet('photosheet'); });
+  var ph = $('#photosheet');
+  if (ph) ph.addEventListener('click', function(e){
+    var b = e.target.closest('[data-photo]'); if (!b) return;
+    var act = b.dataset.photo;
+    closeSheet('photosheet');
+    if (act === 'take') setTimeout(openCamAlert, 180);
+    else if (act === 'choose') showToast('No photo library here. It\u2019s a joke.');
+  });
+  if (camAlertEl) camAlertEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-cam]'); if (!b) return;
+    var act = b.dataset.cam;
+    closeCamAlert();
+    if (act === 'settings') showToast('No settings to open. It\u2019s a joke.');
+  });
+  var emc = $('#em-confirm');
+  if (emc) emc.addEventListener('click', function(){
+    var inp = $('#em-input'); var v = (inp.value || '').trim();
+    if (!v) { showToast('Enter an email address.'); try { inp.focus(); } catch (e) {} return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { showToast('Enter a valid email address.'); return; }
+    closeSheet('emailsheet');
+    showToast('No email saved. Nothing was sent. It\u2019s a joke.');
+  });
+})();
+
+/* =====================================================================
+   v11 — part 2: product promos, generic detail subscreens
+   ===================================================================== */
+
+/* ---------------- promo helpers ---------------- */
+function promoRows(rows){
+  return '<div class="pr-rows">' + rows.map(function(r){
+    return '<div class="pr-row"><i class="ic" data-icon="' + r.i + '"' + (r.fill ? ' data-fill' : '') + '></i><div><div class="pr-rt">' + r.t + '</div>' + (r.b ? '<div class="pr-rb">' + r.b + '</div>' : '') + '</div></div>';
+  }).join('') + '</div>';
+}
+function btcArt(){
+  var petals = '', holes = '';
+  for (var i = 0; i < 20; i++) {
+    petals += '<ellipse cx="0" cy="-102" rx="16" ry="26" transform="rotate(' + (i * 18) + ')"/>';
+    holes += '<circle cx="0" cy="-84" r="4" transform="rotate(' + (i * 18 + 9) + ')"/>';
+  }
+  var lat1 = '', lat2 = '';
+  for (var k = -5; k <= 5; k++) {
+    lat1 += '<rect x="-104" y="' + (k * 17 - 4) + '" width="208" height="9" rx="4.5"/>';
+    lat2 += '<rect x="-104" y="' + (k * 17 - 4) + '" width="208" height="9" rx="4.5"/>';
+  }
+  return '<svg viewBox="0 0 320 280" width="306" height="268" aria-hidden="true">' +
+    '<defs>' +
+      '<radialGradient id="btcCrust" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#F4C873"/><stop offset=".55" stop-color="#D9953F"/><stop offset="1" stop-color="#9E5A1E"/></radialGradient>' +
+      '<radialGradient id="btcFill" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#D9662E"/><stop offset=".6" stop-color="#A83B16"/><stop offset="1" stop-color="#6E210B"/></radialGradient>' +
+      '<linearGradient id="btcDish" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B4341A"/><stop offset=".5" stop-color="#E85A30"/><stop offset="1" stop-color="#8E2610"/></linearGradient>' +
+      '<radialGradient id="btcShade" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>' +
+    '</defs>' +
+    '<g transform="translate(160 144)">' +
+      '<g fill="#F6ECD9" stroke="#CDB799" stroke-width=".8">' + petals + '</g>' +
+      '<g fill="#CDB799" opacity=".8">' + holes + '</g>' +
+      '<circle r="94" fill="#EFE2CA" stroke="#C7B08E" stroke-width="1.5"/>' +
+      '<circle r="86" fill="none" stroke="#D3BE9F" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>' +
+      '<circle r="74" fill="none" stroke="#D8C4A6" stroke-width="1.2"/>' +
+      '<circle r="98" fill="url(#btcShade)"/>' +
+      '<path d="M-98 8 C-88 74 88 74 98 8 Z" fill="url(#btcDish)"/>' +
+      '<path d="M-88 2 C-84 56 84 56 88 2 Z" fill="#C27A2C"/>' +
+      '<ellipse cx="0" cy="-6" rx="90" ry="43" fill="url(#btcCrust)"/>' +
+      '<ellipse cx="0" cy="-6" rx="88" ry="42" fill="none" stroke="#F4D08A" stroke-width="3" stroke-dasharray="7 6" opacity=".85"/>' +
+      '<ellipse cx="0" cy="-6" rx="76" ry="33" fill="url(#btcFill)"/>' +
+      '<clipPath id="btcLatticeClip"><ellipse cx="0" cy="-6" rx="76" ry="33"/></clipPath>' +
+      '<g clip-path="url(#btcLatticeClip)" transform="translate(0 -6)">' +
+        '<g transform="rotate(38)" fill="#E9B25A" stroke="#B9792F" stroke-width="1.6">' + lat1 + '</g>' +
+        '<g transform="rotate(-38)" fill="#EDBC68" stroke="#B9792F" stroke-width="1.6">' + lat2 + '</g>' +
+      '</g>' +
+      '<g transform="rotate(-6)"><text x="0" y="14" text-anchor="middle" font-size="58" font-weight="700" fill="#F6E7CE" stroke="#A8672A" stroke-width="1.5" font-family="Cash Sans, Arial, sans-serif">&#8383;</text></g>' +
+      '<ellipse cx="0" cy="-6" rx="76" ry="33" fill="none" stroke="#7A3A16" stroke-width="2" opacity=".6"/>' +
+    '</g>' +
+  '</svg>';
+}
+var PROMO_ART = {
+  mobile: '<svg viewBox="0 0 240 250" width="230" height="240" aria-hidden="true"><defs><linearGradient id="pmBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DF05E"/><stop offset="1" stop-color="#00B92E"/></linearGradient><linearGradient id="pmShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8FFA0" stop-opacity=".85"/><stop offset="1" stop-color="#C8FFA0" stop-opacity="0"/></linearGradient></defs><ellipse cx="120" cy="236" rx="72" ry="8" fill="#000"/><g transform="rotate(-8 120 124)"><rect x="66" y="18" width="110" height="212" rx="24" fill="#0E1A10" stroke="#2A2D2B" stroke-width="3"/><rect x="74" y="26" width="94" height="196" rx="18" fill="url(#pmBody)"/><path d="M74 122c18-16 34 6 50-6s24-22 44-10v116H74z" fill="url(#pmShine)"/><rect x="100" y="34" width="42" height="10" rx="5" fill="#08240E"/><circle cx="121" cy="64" r="14" fill="#08240E" opacity=".22"/></g></svg>',
+  stocks: '<svg viewBox="0 0 280 220" width="272" height="214" aria-hidden="true"><g transform="rotate(-22 100 122)"><rect x="40" y="74" width="122" height="80" rx="12" fill="#B7E62F"/><circle cx="138" cy="114" r="13" fill="none" stroke="#26330D" stroke-width="3"/><path d="M58 96h52M58 108h40M58 120h54M58 132h28" stroke="#26330D" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(18 176 122)"><rect x="118" y="80" width="124" height="80" rx="12" fill="#D2F441"/><circle cx="138" cy="120" r="14" fill="none" stroke="#26330D" stroke-width="3"/><path d="M164 100h58M164 114h62M164 128h46M164 142h28" stroke="#26330D" stroke-width="4" stroke-linecap="round"/></g><circle cx="224" cy="48" r="24" fill="#0E0F0F" stroke="#B7E62F" stroke-width="3"/><path d="M212 54l9-10 7 5 10-13" fill="none" stroke="#B7E62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pools: '<svg viewBox="0 0 250 220" width="242" height="214" aria-hidden="true"><path d="M44 86 125 44l81 42v88l-81 42-81-42z" fill="#15171A" stroke="#9AA0A8" stroke-width="3" stroke-linejoin="round"/><path d="M44 86l81 42 81-42M125 128v88" stroke="#9AA0A8" stroke-width="3" fill="none"/><g transform="rotate(-12 108 96)"><rect x="64" y="70" width="86" height="48" rx="8" fill="#DDF3D8" stroke="#8FA08C" stroke-width="2"/><circle cx="107" cy="94" r="14" fill="#67D94F"/><text x="107" y="101" text-anchor="middle" font-size="19" font-weight="700" fill="#0F3A12" font-family="Cash Sans, Arial, sans-serif">$</text></g><g transform="rotate(10 144 142)"><rect x="98" y="118" width="92" height="50" rx="8" fill="#F0F6EE" stroke="#8FA08C" stroke-width="2"/><circle cx="144" cy="143" r="15" fill="#3ECB45"/><text x="144" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#0B2E0E" font-family="Cash Sans, Arial, sans-serif">$</text></g></svg>',
+  savings: '<svg viewBox="0 0 260 240" width="252" height="232" aria-hidden="true"><defs><linearGradient id="svLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF06B"/><stop offset="1" stop-color="#16A61F"/></linearGradient><linearGradient id="svCoin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F7E4"/><stop offset="1" stop-color="#9DB596"/></linearGradient></defs><ellipse cx="130" cy="218" rx="70" ry="8" fill="#000"/><path d="M130 150V76" stroke="#39B93F" stroke-width="7" stroke-linecap="round"/><path d="M130 110C100 112 78 96 70 68c32-2 56 12 60 42z" fill="url(#svLeaf)"/><path d="M130 132c32 2 56-14 64-44-34-2-60 14-64 44z" fill="url(#svLeaf)"/><path d="M130 84c-6-24 4-44 28-56 8 26-2 48-28 56z" fill="url(#svLeaf)"/><path d="M112 106c10 2 24-4 34-16M146 130c2-14 14-26 30-32M134 82c2-12 8-24 18-34" stroke="#0D6B15" stroke-width="2.4" fill="none" opacity=".45" stroke-linecap="round"/><ellipse cx="130" cy="188" rx="54" ry="16" fill="#8E9E89"/><ellipse cx="130" cy="172" rx="54" ry="18" fill="url(#svCoin)"/><ellipse cx="130" cy="172" rx="41" ry="13" fill="none" stroke="#7E9A78" stroke-width="2.2"/><text x="130" y="182" text-anchor="middle" font-size="31" font-weight="700" fill="#2F6B33" font-family="Cash Sans, Arial, sans-serif">$</text></svg>',
+  bitcoin: btcArt(),
+  usdc: '<svg viewBox="0 0 250 230" width="240" height="220" aria-hidden="true"><defs><linearGradient id="usdcRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F9FC"/><stop offset=".35" stop-color="#B9C3D6"/><stop offset=".65" stop-color="#EEF2F9"/><stop offset="1" stop-color="#7E8AA3"/></linearGradient><linearGradient id="usdcFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D5DCEA"/><stop offset="1" stop-color="#9BA8C2"/></linearGradient></defs><ellipse cx="124" cy="212" rx="66" ry="8" fill="#000"/><g transform="rotate(-10 124 112)"><ellipse cx="132" cy="122" rx="82" ry="82" fill="#6E7A94"/><ellipse cx="124" cy="112" rx="82" ry="82" fill="url(#usdcRim)"/><ellipse cx="124" cy="110" rx="67" ry="67" fill="url(#usdcFace)"/><circle cx="124" cy="110" r="67" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M96 118c0 26 14 40 40 44M152 102c0-22-12-36-36-42" fill="none" stroke="#6C7994" stroke-width="9" stroke-linecap="round" opacity=".5"/><text x="124" y="127" text-anchor="middle" font-size="47" font-weight="700" fill="#5E6B85" font-family="Cash Sans, Arial, sans-serif">$</text><path d="M78 78c14-22 40-32 66-26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/></g></svg>',
+  earnings: '<svg viewBox="0 0 300 168" width="100%" height="168" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="168" fill="#F1F1F3"/><g transform="translate(150 94)"><g transform="rotate(-18)"><rect x="-58" y="-30" width="116" height="60" rx="7" fill="#DDF3D8" stroke="#8FA08C" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#5ED44A"/></g><g transform="rotate(4)"><rect x="-58" y="-30" width="116" height="60" rx="7" fill="#EAF6E7" stroke="#8FA08C" stroke-width="2"/><circle cx="0" cy="0" r="15" fill="#3ECB45"/><text x="0" y="6" text-anchor="middle" font-size="20" font-weight="700" fill="#0B2E0E" font-family="Cash Sans, Arial, sans-serif">$</text></g><g transform="rotate(22) translate(40 -8)"><circle r="30" fill="#F7F7F2" stroke="#B9C1B7" stroke-width="2"/><circle r="23" fill="none" stroke="#B9C1B7" stroke-width="2"/><text x="0" y="9" text-anchor="middle" font-size="28" font-weight="700" fill="#6B726A" font-family="Cash Sans, Arial, sans-serif">$</text></g></g></svg>'
+};
+var PROMO_PAGES = {
+  mobile: {
+    cta: 'Get started', toast: 'No mobile plan exists. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero">' + PROMO_ART.mobile + '</div><div class="pr-inner"><h1 class="pr-title">Cash App Mobile</h1><p class="pr-p">Bring your number and get 1 month free.</p>' +
+        promoRows([
+          { i: 'iphone', t: 'Keep your number', b: 'Transfer your existing number in minutes.' },
+          { i: 'dollarsign', t: '1 month free', b: 'No fees for your first month of service.' },
+          { i: 'shield', t: 'Built for Cash App', b: 'Manage your plan right from the app.' }
+        ]) + '</div>';
+    }
+  },
+  stocks: {
+    cta: 'Get started', toast: 'No stocks exist here. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero">' + PROMO_ART.stocks + '</div><div class="pr-inner"><h1 class="pr-title">Invest with as little as $1</h1><p class="pr-p">Buy and sell stocks and ETFs, commission-free.</p>' +
+        promoRows([
+          { i: 'chart', t: 'Fractional shares', b: 'Own a piece of a company for as little as $1.' },
+          { i: 'clock', t: 'Real-time trades', b: 'Buy and sell instantly during market hours.' },
+          { i: 'shield', t: 'No account minimums', b: 'No fees, no minimums, no real stocks.' }
+        ]) + '</div>';
+    }
+  },
+  pools: {
+    cta: 'Start a pool', toast: 'No pool exists. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero">' + PROMO_ART.pools + '</div><div class="pr-inner"><h1 class="pr-title">Collect money with anyone</h1><p class="pr-p">Pool money with friends for gifts, trips, or anything else.</p>' +
+        promoRows([
+          { i: 'pool', t: 'Start a pool in seconds', b: 'Set a goal and invite anyone with a link.' },
+          { i: 'person.2', t: 'Everyone chips in', b: 'Friends can add money right from their phone.' },
+          { i: 'eye', t: 'Track it together', b: 'See how close you are to your goal in real time.' }
+        ]) + '</div>';
+    }
+  },
+  savings: {
+    cta: 'Continue', toast: 'No savings exist here. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero">' + PROMO_ART.savings + '</div><div class="pr-inner"><h1 class="pr-title">A better way to save</h1>' +
+        promoRows([
+          { i: 'dollarsign', t: '3.75% APY', b: '3.75% savings interest with Cash App Green.' },
+          { i: 'star', t: 'Savings goals', b: 'Set money aside for the things you\u2019re saving for.' },
+          { i: 'shield', t: 'Built-in security', b: 'Your savings are protected with bank-level security.' },
+          { i: 'banknote', t: 'No minimum balance or fees', b: 'Start saving with any amount, with no monthly fees.' }
+        ]) + '</div>';
+    }
+  },
+  bitcoin: {
+    cta: 'Get started', toast: 'No bitcoin exists here. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero" style="height:300px;margin-top:2px">' + PROMO_ART.bitcoin + '</div><div class="pr-inner"><h1 class="pr-title" style="font-size:46px;font-weight:500;letter-spacing:-1.3px">Bitcoin made<br>simple</h1>' +
+        promoRows([
+          { i: 'dollarsign', t: 'Start with as little as $1', b: '' },
+          { i: 'chart', t: 'Buy bitcoin and track your balance', b: '' },
+          { i: 'arrow.triangle.2.circlepath', t: 'Sell, send, or withdraw when you want', b: '' }
+        ]) + '</div>';
+    }
+  },
+  usdc: {
+    cta: 'Get started', toast: 'No USDC exists here. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-hero">' + PROMO_ART.usdc + '</div><div class="pr-inner"><h1 class="pr-title">Deposit stablecoins.<br>Spend dollars.<br>Instantly.</h1><p class="pr-p">Deposit USDC to your Cash App balance and spend it anywhere Cash App is accepted.</p>' +
+        promoRows([
+          { i: 'usdc', t: 'Fast and free', b: 'Deposit USDC with no fees.' },
+          { i: 'dollarsign', t: '1 USDC = $1', b: 'Your balance always equals the dollar.' },
+          { i: 'creditcard.fill', fill: true, t: 'Spend it anywhere', b: 'Use your balance with Cash App Card, Pay, and more.' }
+        ]) + '</div>';
+    }
+  },
+  earnings: {
+    cta: 'Set up direct deposit', toast: 'No earnings exist here. It\u2019s a joke.',
+    html: function(){
+      return '<div class="pr-inner" style="margin-top:14px"><h1 class="pr-title" style="font-size:34px">Earnings</h1></div>' +
+        '<div class="pr-big" style="margin-top:24px">$0.00</div>' +
+        '<div class="pr-inner" style="margin-top:4px"><div class="pr-p" style="color:#8E8E93;font-size:16px">This month</div></div>' +
+        '<div class="pr-card"><div class="pr-card-art">' + PROMO_ART.earnings + '</div>' +
+        '<div class="pr-card-t">Set up direct deposit</div><div class="pr-card-p">Get your paycheck deposited to Cash App and access it up to two days early.</div>' +
+        '<button class="cta-pill pr-card-btn" data-open="banking">Set up direct deposit</button></div>' +
+        '<div class="pr-inner" style="margin-top:18px"><p class="pr-p" style="color:#8E8E93;font-size:15px;line-height:1.4">No earnings exist here. This app is a joke.</p></div>';
+    }
+  }
+};
+var currentPromo = '';
+function fillPromo(key){
+  var p = PROMO_PAGES[key] || PROMO_PAGES.mobile;
+  currentPromo = key;
+  $('#promo-body').innerHTML = p.html();
+  $('#promo-cta').textContent = p.cta || 'Get started';
+  paintIcons($('#promo-body'));
+}
+(function(){
+  var cta = $('#promo-cta');
+  if (!cta) return;
+  cta.addEventListener('click', function(){
+    var p = PROMO_PAGES[currentPromo];
+    if (currentPromo === 'usdc') { openPush('phoneentry'); return; }
+    if (currentPromo === 'earnings') { openPush('banking'); return; }
+    if (currentPromo === 'pools') { openGpFlow('pool'); return; }
+    showToast(p && p.toast ? p.toast : 'It\u2019s a joke.');
+  });
+})();
+
+/* ---------------- Settings detail subscreens ---------------- */
+function dtChev(){ return '<i class="ic lr-chev" data-icon="chevron.right"></i>'; }
+function dtTopBtn(title){
+  return '<div class="dt-top"><button class="circle-btn light" data-back aria-label="Back"><i class="ic" data-icon="arrow.left" style="font-size:19px"></i></button><span class="dt-top-title">' + title + '</span><span style="width:40px"></span></div>';
+}
+function dtTopX(){
+  return '<div class="ov-top"><button class="circle-btn light" data-back aria-label="Close"><i class="ic" data-icon="xmark" style="font-size:17px"></i></button></div>';
+}
+function dtRow(o){
+  var attrs = 'class="dt-row"';
+  if (o.open) attrs += ' data-open="' + o.open + '"' + (o.load ? ' data-load="1"' : '');
+  else if (o.detail) attrs += ' data-detail="' + o.detail + '"';
+  else if (o.email) attrs += ' data-open-email="1"';
+  else if (o.toggle) attrs += ' data-toggle="' + o.toggle + '" data-on="' + (o.on || 'On') + '" data-off="' + (o.off || 'Off') + '"';
+  else attrs += ' data-toast="' + escHtml(o.toast || 'It\u2019s a joke. Nothing happens.') + '"';
+  var left = o.icon ? '<i class="ic dt-ri" data-icon="' + o.icon + '"' + (o.fill ? ' data-fill' : '') + '></i>' : '<span class="dt-ri inv"></span>';
+  var right = '';
+  if (o.toggle) right = '<span class="dt-right" data-tg>' + (o.on || 'On') + '</span>';
+  else if (o.pill) right = '<span class="dt-pill ' + (o.pillCls || '') + '">' + o.pill + '</span>';
+  else if (o.right) right = '<span class="dt-right">' + o.right + (o.rightChev ? dtChev() : '') + '</span>';
+  else if (o.chev) right = dtChev();
+  return '<button ' + attrs + '>' + left +
+    '<span class="dt-rtx"><span class="dt-rt">' + o.t + '</span>' + (o.s ? '<span class="dt-rs' + (o.dim ? ' dim' : '') + '">' + o.s + '</span>' : '') + '</span>' + right + '</button>';
+}
+function dtThemeOpt(label, sel){
+  return '<button class="dt-option' + (sel ? ' sel' : '') + '" data-theme-opt="' + label + '"><span class="dt-radio"></span><span class="dt-opt-t">' + label + '</span></button>';
+}
+var DETAIL_PAGES = {
+  personal: { html: function(){
+    return dtTopBtn('Personal information') +
+      '<div class="dt-card center" style="margin-left:-4px;margin-right:-4px">' +
+        '<div class="dt-shield"><i class="ic" data-icon="lock.fill" data-fill style="font-size:26px"></i></div>' +
+        '<div class="dt-cardtx">Protect access to your Cash App and help friends find you by adding a phone number.</div>' +
+        '<div class="dt-split"><button class="dim" data-toast="No phone added. It\u2019s a joke.">Not Now</button><button data-open="phoneentry">Add Phone</button></div>' +
+      '</div>' +
+      '<div class="dt-sec">Personal <button class="dt-copy" data-toast="Nothing to copy. It\u2019s a joke." aria-label="Copy"><i class="ic" data-icon="doc.text" style="font-size:15px"></i></button></div>' +
+      '<div class="dt-rows" style="margin-top:2px">' +
+        dtRow({ icon: 'shield', t: 'Identity verification', s: 'Unverified', right: 'Verify', rightChev: true, open: 'verify' }) +
+        dtRow({ icon: 'location', t: 'Address', s: 'No address on file', right: 'Add Address', rightChev: true, toast: 'No address exists. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-sec">Contact <button class="dt-copy" data-toast="Nothing to copy. It\u2019s a joke." aria-label="Copy"><i class="ic" data-icon="doc.text" style="font-size:15px"></i></button></div>' +
+      '<div class="dt-rows" style="margin-top:2px">' +
+        dtRow({ icon: 'envelope', t: 'Email', s: 'No email added', pill: 'Remove', pillCls: 'red', toast: 'No email to remove. It\u2019s a joke.' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  banks: { html: function(){
+    return dtTopBtn('Linked banks') +
+      '<div class="dt-rows" style="margin-top:10px">' +
+        '<button class="dt-row" data-detail="banks-onboard"><span class="dt-plus"><i class="ic" data-icon="plus" style="font-size:19px"></i></span><span class="dt-rtx"><span class="dt-rt">Link new debit card</span><span class="dt-rs">Transfer instantly, send payments</span></span>' + dtChev() + '</button>' +
+      '</div>' +
+      '<div class="dt-div"></div>' +
+      '<p class="dt-note">No banks are linked. Nothing can be transferred. This app is a joke.</p>' +
+      '<div style="height:40px"></div>';
+  } },
+  'banks-onboard': { html: function(){
+    return dtTopX() +
+      '<div class="dt-art"><svg viewBox="0 0 280 200" width="270" height="195" aria-hidden="true">' +
+        '<defs><linearGradient id="boCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DF05E"/><stop offset="1" stop-color="#00B92E"/></linearGradient></defs>' +
+        '<ellipse cx="140" cy="186" rx="90" ry="8" fill="#000" opacity=".7"/>' +
+        '<rect x="52" y="128" width="176" height="52" rx="16" fill="#1B1C1F" stroke="#3A3B40" stroke-width="2"/>' +
+        '<rect x="74" y="130" width="132" height="10" rx="5" fill="#050506"/>' +
+        '<g transform="rotate(-14 132 84)"><rect x="80" y="28" width="104" height="66" rx="10" fill="url(#boCard)" stroke="#0C3E15" stroke-width="1.6"/><rect x="92" y="46" width="24" height="17" rx="4" fill="#E9E9EC" opacity=".85"/><path d="M92 72h56M92 81h34" stroke="#0C3E15" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>' +
+        '<path d="M196 54c14 2 24 10 26 24 2 14-4 26-16 34l-10-14c6-4 8-9 7-14-1-6-6-9-13-10z" fill="#F2C7A0" stroke="#8A5A3C" stroke-width="2"/>' +
+        '<rect x="184" y="94" width="34" height="20" rx="9" fill="#2B2C31" transform="rotate(28 201 104)"/>' +
+        '<path d="M44 46l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff" opacity=".85"/>' +
+      '</svg></div>' +
+      '<div style="padding:0 4px"><h1 class="dt-title-lg" style="padding:0 12px">You can now link multiple cards to your account</h1>' +
+        promoRows([
+          { i: 'creditcard.fill', fill: true, t: 'Transfer seamlessly with multiple debit cards', b: 'Choose which card to use when adding money.' },
+          { i: 'lock.fill', fill: true, t: 'Secured with 256-bit encryption', b: 'Your card details are encrypted and protected.' }
+        ]) +
+      '</div>' +
+      '<div class="dt-bottom" style="position:static;margin-top:28px;padding:0 4px"><button class="cta-pill" data-back-toast="No new bank features. It\u2019s a joke.">Continue</button></div>' +
+      '<div style="height:40px"></div>';
+  } },
+  security: { html: function(){
+    return dtTopBtn('Security') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'lock.fill', fill: true, t: 'Security lock', s: 'Require your passcode to open Cash App', right: 'Off', rightChev: true, toast: 'No security lock exists. It\u2019s a joke.' }) +
+        dtRow({ icon: 'asterisk', t: 'Cash App PIN', s: 'Use a PIN when sending money', pill: 'Change', toast: 'No PIN exists to change. It\u2019s a joke.' }) +
+        dtRow({ icon: 'person.2', t: 'Investing trusted contact', s: 'Someone we can contact if we\u2019re worried about you', right: 'Off', rightChev: true, toast: 'No trusted contact exists. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-div"></div>' +
+      '<h2 class="dt-h">Taxes access</h2>' +
+      '<p class="dt-p muted" style="font-size:15.5px">Control how you access and secure your tax info.</p>' +
+      '<div class="dt-rows" style="margin-top:6px">' +
+        dtRow({ icon: 'key', t: 'Password', s: 'Sign in to Cash App Taxes', pill: 'Set up', toast: 'No password exists. It\u2019s a joke.' }) +
+        dtRow({ icon: 'faceid', t: 'Taxes authenticator app', s: 'Get a code from an app instead', right: 'Off', rightChev: true, toast: 'No authenticator exists. It\u2019s a joke.' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  privacy: { html: function(){
+    return dtTopBtn('Privacy') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'eye.slash', t: 'Privacy settings', s: 'Control who can find you and how your info is used', chev: true, toast: 'No privacy to set. It\u2019s a joke.' }) +
+        dtRow({ icon: 'person.2', t: 'Blocked accounts', s: 'Blocked people can\u2019t pay you or find you', chev: true, toast: 'No blocked accounts. It\u2019s a joke.' }) +
+        dtRow({ icon: 'doc.text', t: 'Data sharing', s: 'Choose whether Cash App shares data with partners', pill: 'Manage', toast: 'No data is shared. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-div"></div>' +
+      '<p class="dt-note">Cash App doesn\u2019t sell your personal information. Nothing on this screen is real — it\u2019s a joke.</p>' +
+      '<div style="height:40px"></div>';
+  } },
+  favorites: { html: function(){
+    return dtTopBtn('Favorites') +
+      '<div style="text-align:center;padding:44px 16px 0">' +
+        '<div class="dt-fav-ic" style="margin:0 auto"><i class="ic" data-icon="star" data-fill style="font-size:32px;color:#000"></i></div>' +
+        '<h1 class="dt-fav-h">Create a Favorites list</h1>' +
+        '<p class="dt-fav-p">Your Favorites list helps you find the people you need to pay faster.</p>' +
+      '</div>' +
+      '<div class="dt-bottom" style="position:static;margin-top:34px;padding:0 4px"><button class="cta-pill off" data-toast="No favorites to add. It\u2019s a joke.">Add favorites</button></div>' +
+      '<div style="height:40px"></div>';
+  } },
+  promos: { html: function(){
+    return dtTopBtn('Promos &amp; invites') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'cashbills', t: 'Invite friends, get $5', s: 'Earn $5 for each friend who joins and sends $5', chev: true, open: 'referral' }) +
+        dtRow({ icon: 'sparkles', t: 'Promo codes', s: 'Enter a code for offers and rewards', chev: true, toast: 'No promo codes exist. It\u2019s a joke.' }) +
+        dtRow({ icon: 'leaf.fill', fill: true, t: 'Cash App Green', s: 'Track your status and benefits', chev: true, toast: 'Green status is decorative. It\u2019s a joke.' }) +
+        dtRow({ icon: 'shoppingbag', t: 'Offers', s: 'No offers right now', chev: true, toast: 'No offers exist. It\u2019s a joke.' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  shopping: { html: function(){
+    return dtTopBtn('Shopping') +
+      '<h2 class="dt-h" style="margin-top:22px">Saved addresses</h2>' +
+      '<p class="dt-p muted" style="font-size:15.5px">Automatically fill in your info for faster checkout when you shop in Cash App. No saved addresses yet — this is a joke, nothing ships.</p>' +
+      '<div class="dt-rows" style="margin-top:8px">' +
+        dtRow({ icon: 'location', t: 'Autofill address', s: 'Use your saved address at checkout', toggle: true, on: 'On', off: 'Off' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  limits: { html: function(){
+    return dtTopBtn('Limits') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'creditcard.fill', fill: true, t: 'Cash App Card', s: 'ATM withdrawals and spending limits', chev: true, toast: 'No card limits exist. It\u2019s a joke.' }) +
+        dtRow({ icon: 'bank', t: 'Cash withdrawals', s: 'Daily withdrawal limits', chev: true, toast: 'No cash exists to withdraw. It\u2019s a joke.' }) +
+        dtRow({ icon: 'arrow.right', t: 'Peer payments', s: 'Weekly sending limits', chev: true, toast: 'No payments are sent here. It\u2019s a joke.' }) +
+        dtRow({ icon: 'banknote', t: 'Check deposits', s: 'Daily deposit limits', chev: true, toast: 'No checks are deposited. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-div"></div>' +
+      '<p class="dt-note">Limits are a joke. No real limits or money exist.</p>' +
+      '<div style="height:40px"></div>';
+  } },
+  passkeys: { html: function(){
+    return dtTopBtn('Passkeys') +
+      '<p class="dt-p muted" style="margin-top:18px;font-size:16px">Manage your passkeys for secure sign-in. These credentials allow you to access your account without a password.</p>' +
+      '<div class="dt-rows" style="margin-top:8px">' +
+        dtRow({ icon: 'questionmark', t: 'What is a passkey?', s: 'A passkey lets you sign in with Face ID or Touch ID instead of a password.', toast: 'No passkeys explain anything. It\u2019s a joke.' }) +
+        dtRow({ icon: 'faceid', t: 'No password required', s: 'Use Face ID or your device passcode to sign in securely.', toast: 'No passkey exists. It\u2019s a joke.' }) +
+        dtRow({ icon: 'iphone', t: 'Works across devices', s: 'Passkeys sync securely with your iCloud Keychain.', toast: 'No devices are synced. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-bottom" style="position:static;margin-top:30px;padding:0 4px"><button class="cta-pill" data-toast="No passkey created. It\u2019s a joke.">Create passkey</button></div>' +
+      '<div style="height:40px"></div>';
+  } },
+  devices: { html: function(){
+    return dtTopBtn('Your devices') +
+      '<h2 class="dt-h" style="margin-top:22px">This device</h2>' +
+      '<div class="dt-dev" style="margin-top:8px"><i class="ic" data-icon="iphone"></i><div><b>iPhone</b><span>Location unavailable \u00B7 Active now</span></div></div>' +
+      '<p class="dt-mono">Devices that appear here only need a one-time code to access your account.</p>' +
+      '<p class="dt-mono">For security, we\u2019ll automatically log out mobile devices after 1 year of inactivity and web devices after 7 days of inactivity. You can log out devices you don\u2019t use or recognize at any time.</p>' +
+      '<div class="dt-rows" style="margin-top:8px">' +
+        dtRow({ icon: 'xmark', t: 'Log out of this device', s: 'You\u2019ll need to sign in again next time', toast: 'Staying signed in forever. It\u2019s a joke.' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  notifications: { html: function(){
+    return dtTopBtn('Notifications') +
+      '<h2 class="dt-h" style="margin-top:22px">Contact preferences</h2>' +
+      '<p class="dt-p muted" style="font-size:15.5px">Choose how Cash App can reach you about your account, payments, and features.</p>' +
+      '<div class="dt-rows" style="margin-top:8px">' +
+        dtRow({ icon: 'phone', t: 'Phone', s: '+1 (555) 010-0140', toggle: true, on: 'On', off: 'Off' }) +
+        dtRow({ icon: 'envelope', t: 'Email', s: 'No email added', pill: 'Add email', email: true }) +
+        dtRow({ icon: 'bell', t: 'Push notifications', s: 'Payment and account alerts', toggle: true, on: 'On', off: 'Off' }) +
+      '</div><div style="height:40px"></div>';
+  } },
+  themes: { html: function(){
+    return dtTopBtn('Themes') +
+      '<h2 class="dt-h" style="margin-top:22px">Choose a theme</h2>' +
+      '<p class="dt-p muted" style="font-size:15.5px">Pick how Cash App looks on this device. Only dark mode is real here — it\u2019s a joke.</p>' +
+      '<div class="dt-rows" style="margin-top:8px">' + dtThemeOpt('Dark', true) + dtThemeOpt('Light', false) + dtThemeOpt('System', false) + '</div>' +
+      '<div style="height:40px"></div>';
+  } },
+  documents: { html: function(){
+    return dtTopBtn('Documents &amp; statements') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'doc.text', t: 'Monthly statements', s: 'View and download your account statements', chev: true, toast: 'No statements exist. It\u2019s a joke.' }) +
+        dtRow({ icon: 'chart', t: 'Tax documents', s: '1099-B, 1099-INT, and tax forms', chev: true, toast: 'No tax documents exist. It\u2019s a joke.' }) +
+        dtRow({ icon: 'envelope', t: 'Account letters', s: 'Notices and letters about your account', chev: true, toast: 'No letters exist. It\u2019s a joke.' }) +
+      '</div>' +
+      '<div class="dt-div"></div>' +
+      '<p class="dt-note">No documents are stored or generated. This app is a joke.</p>' +
+      '<div style="height:40px"></div>';
+  } },
+  support: { html: function(){
+    return dtTopBtn('Support') +
+      '<div class="dt-rows" style="margin-top:12px">' +
+        dtRow({ icon: 'questionmark', t: 'Chat with support', s: 'Usually replies in a few minutes', chev: true, toast: 'No support exists. It\u2019s a joke.' }) +
+        dtRow({ icon: 'phone', t: 'Call support', s: 'Toll-free, 24/7', chev: true, toast: 'No one is standing by. It\u2019s a joke.' }) +
+        dtRow({ icon: 'doc.text', t: 'Help center', s: 'Browse articles and guides', chev: true, toast: 'No help articles exist. It\u2019s a joke.' }) +
+        dtRow({ icon: 'exclamationmark.circle', fill: true, t: 'Report a problem', s: 'Something wrong? Tell us about it', chev: true, toast: 'Nothing was reported. It\u2019s a joke.' }) +
+      '</div><div style="height:40px"></div>';
+  } }
+};
+var currentDetail = '';
+function openDetail(key){
+  var p = DETAIL_PAGES[key];
+  if (!p) { showToast('That screen is a joke.'); return; }
+  currentDetail = key;
+  var body = $('#detail-body');
+  body.innerHTML = p.html();
+  paintIcons(body);
+  var sc = $('#detail .flow-scroll'); if (sc) sc.scrollTop = 0;
+}
+(function(){
+  var body = $('#detail-body');
+  if (!body) return;
+  body.addEventListener('click', function(e){
+    var em = e.target.closest('[data-open-email]');
+    if (em) { openEmailsheet(); return; }
+    var tg = e.target.closest('[data-toggle]');
+    if (tg) {
+      var span = tg.querySelector('[data-tg]');
+      var toOn = span && span.textContent.trim() !== tg.dataset.on;
+      if (span) span.textContent = toOn ? tg.dataset.on : tg.dataset.off;
+      showToast('No settings changed. It\u2019s a joke.');
+      return;
+    }
+    var th = e.target.closest('[data-theme-opt]');
+    if (th) {
+      $$('.dt-option', body).forEach(function(x){ x.classList.toggle('sel', x === th); });
+      showToast('Only dark mode is real. It\u2019s a joke.');
+    }
+  });
 })();
 </script>
 </body>
